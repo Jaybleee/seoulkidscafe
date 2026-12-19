@@ -54,7 +54,7 @@ export function createNaverLoader(win,doc,timeout=12000){
  };
 }
 
-export function createMapAdapter(maps,host,picked){
+export function createMapAdapter(maps,host,picked,viewport=host){
  const xy=(lat,lng)=>new maps.LatLng(lat,lng);
  const position=p=>xy(p.lat,p.lng);
  const map=new maps.Map(host,{center:xy(...center),zoom:11,minZoom:8,zoomControl:true,scrollWheel:false});
@@ -62,14 +62,15 @@ export function createMapAdapter(maps,host,picked){
  function remove(entry){maps.Event.removeListener(entry.listener);entry.marker.setMap(null)}
  let previousSize="";
  function refresh(){
-  const width=host.clientWidth,height=host.clientHeight,key=width+"x"+height;
+  // The SDK mutates its surface on setSize(); the observed CSS frame must be independent.
+  const width=viewport.clientWidth,height=viewport.clientHeight,key=width+"x"+height;
   if(width&&height&&key!==previousSize){
    previousSize=key;
    map.setSize(new maps.Size(width,height));
   }
  }
  const resize=typeof ResizeObserver==="function"?new ResizeObserver(refresh):null;
- resize?.observe(host);
+ resize?.observe(viewport);
  return {
   name:"네이버지도",
   refresh,
@@ -89,12 +90,13 @@ export function createMapAdapter(maps,host,picked){
 }
 
 let sdk;
-export async function mountMap(host,picked,{onFailure=()=>{},isCurrent=()=>true,clientId=NAVER_MAP_CLIENT_ID}={}){
+export async function mountMap(host,picked,{onFailure=()=>{},isCurrent=()=>true,clientId=NAVER_MAP_CLIENT_ID,viewport=host}={}){
  sdk??=createNaverLoader(window,document);
  const maps=await sdk.load(clientId);
  if(!isCurrent())return null;
+ viewport.hidden=false;
  host.hidden=false;
- const adapter=createMapAdapter(maps,host,picked);
+ const adapter=createMapAdapter(maps,host,picked,viewport);
  const unwatch=sdk.watchAuthFailure(onFailure);
  const destroy=adapter.destroy;
  return {...adapter,destroy(){unwatch();destroy()}};
