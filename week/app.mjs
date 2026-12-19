@@ -11,7 +11,7 @@ const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return 
 const F=read(FAVORITES_KEY), E=read("kidsWeekEventFavorites");
 const save=(k,set)=>{try{localStorage.setItem(k,JSON.stringify([...set]));return true}catch{return false}};
 const sync=familyEnabled?createFamilyClient():null;
-let family={connected:false,items:[],devices:0},familyBusy=false,inviteCode="",createdInvite="",syncHadError=false;
+let family={connected:false,items:[],devices:0},familyBusy=false,inviteCode="",createdInvite="",syncHadError=false,familyManageOpen=false;
 const familyMarker="kidsWeekFamilyLinked";
 function rememberFamily(on){try{if(on)localStorage.setItem(familyMarker,"1");else localStorage.removeItem(familyMarker)}catch{}}
 function wasLinked(){try{return localStorage.getItem(familyMarker)==="1"}catch{return false}}
@@ -31,11 +31,26 @@ function setFamily(data){
 function familyPanel(){
  if(!sync)return "";
  const section='<section class="family-panel" aria-label="가족 즐겨찾기">';
- if(!family.connected)return section+'<div><strong>가족 즐겨찾기</strong><p class="meta">'+(inviteCode?"가족 초대를 받았어요. 이 브라우저를 연결할 수 있어요.":syncHadError?"서버에 연결하지 못했어요. 기존 목록은 이 기기에 남아 있어요.":"이메일 없이 초대 링크로 가족과 저장 목록을 공유하세요.")+'</p></div><button class="quiet" data-family-action="'+(inviteCode?"join":wasLinked()?"retry":"create")+'"'+(familyBusy?" disabled":"")+'>'+(inviteCode?"초대 수락":wasLinked()?"연결 다시 확인":"가족 목록 만들기")+'</button></section>';
- return section+'<div><strong>가족 즐겨찾기</strong><p class="meta">'+(syncHadError?"갱신을 확인하지 못했어요. 다시 새로고침할 수 있어요.":"연결된 기기 "+family.devices+"대")+'</p></div>'+
- '<button class="quiet" data-family-action="invite"'+(familyBusy?" disabled":"")+'>초대 링크 만들기</button>'+
- (createdInvite?'<div class="family-invite"><p class="meta">24시간 동안 한 번만 열 수 있어요. 가족에게만 보내 주세요.</p><input type="text" aria-label="가족 초대 링크" readonly value="'+esc(createdInvite)+'"><button class="quiet" data-family-action="copy">복사</button></div>':'')+
- '<details class="family-options"><summary>관리</summary><div class="links"><button class="quiet" data-family-action="import"'+(familyBusy?" disabled":"")+'>이 기기의 기존 즐겨찾기 합치기</button><button class="quiet" data-family-action="retry"'+(familyBusy?" disabled":"")+'>새로고침</button><button class="quiet" data-family-action="confirm-leave"'+(familyBusy?" disabled":"")+'>연결 끊기</button></div></details></section>';
+ const head='<div class="family-bar"><div class="family-label"><strong>가족 즐겨찾기</strong>';
+ const disabled=familyBusy?" disabled":"";
+ const action=(key,label,full=label,attrs="")=>'<button type="button" class="family-text-action" data-family-action="'+key+'" aria-label="'+esc(full)+'"'+attrs+disabled+'>'+esc(label)+'</button>';
+ if(!family.connected){
+  const existing=wasLinked();
+  return section+head+(inviteCode?'<span class="family-state">초대 도착</span>':existing&&!syncHadError?'<span class="family-state">연결 확인 중</span>':"")+'</div><div class="family-controls">'+
+   (inviteCode?action("join","초대 수락"):existing?action("retry","다시 확인","연결 다시 확인"):action("create","가족 목록 만들기"))+'</div></div>'+
+   (syncHadError?'<p class="meta family-note">서버에 연결하지 못했어요. 기존 목록은 이 기기에 남아 있어요.</p>':"")+'</section>';
+ }
+ return section+head+'<span class="family-state" aria-label="연결된 기기 '+family.devices+'대">'+family.devices+'대</span></div><div class="family-controls">'+
+ action("invite","초대","초대 링크 만들기")+action("toggle-manage","관리","관리",' aria-expanded="'+familyManageOpen+'" aria-controls="family-management"')+'</div></div>'+
+ (syncHadError?'<p class="meta family-note">갱신을 확인하지 못했어요. 관리에서 새로고침할 수 있어요.</p>':"")+
+ (createdInvite?'<div class="family-invite"><p class="meta">24시간 동안 한 번만 열 수 있어요. 가족에게만 보내 주세요.</p><input type="text" aria-label="가족 초대 링크" readonly value="'+esc(createdInvite)+'">'+
+ action("copy","복사")+action("dismiss-invite","닫기","초대 링크 표시 닫기")+'</div>':'')+
+ '<div id="family-management" class="family-options"'+(familyManageOpen?'':' hidden')+'><div class="links"><button class="quiet" data-family-action="import"'+disabled+'>이 기기의 기존 즐겨찾기 합치기</button><button class="quiet" data-family-action="retry"'+disabled+'>새로고침</button><button class="quiet" data-family-action="confirm-leave"'+disabled+'>연결 끊기</button></div></div></section>';
+}
+function repaintFamilyPanel(focusKey){
+ const panel=root.querySelector(".family-panel");if(!panel)return;
+ panel.outerHTML=familyPanel();
+ root.querySelector('.family-panel [data-family-action="'+focusKey+'"]')?.focus({preventScroll:true});
 }
 function repaintFamily(){
  if(tab==="map"){showMapList(only);focusPlace(find(pick),{pan:false})}else if(!dlg.open)render();
@@ -58,6 +73,8 @@ function familyError(error){
 }
 async function familyAction(action){
  if(!sync)return;
+ if(action==="toggle-manage"){familyManageOpen=!familyManageOpen;repaintFamilyPanel("toggle-manage");return}
+ if(action==="dismiss-invite"){createdInvite="";repaintFamilyPanel("invite");return}
  if(action==="copy"){
   try{await navigator.clipboard.writeText(createdInvite);msg("초대 링크를 복사했어요.")}
   catch{document.querySelector(".family-invite input")?.select();msg("선택된 링크를 복사해 주세요.")}
@@ -82,7 +99,7 @@ async function familyAction(action){
    if(!items.length){msg("이 기기에 합칠 즐겨찾기가 없어요.");return}
    setFamily(await sync.import(items));msg("내 즐겨찾기를 가족 목록에 합쳤어요.");
   }
-  if(action==="leave"){setFamily(await sync.leave());createdInvite="";if(dlg.open)dlg.close();msg("이 기기 연결을 끊었어요.")}
+  if(action==="leave"){setFamily(await sync.leave());createdInvite="";familyManageOpen=false;if(dlg.open)dlg.close();msg("이 기기 연결을 끊었어요.")}
   syncHadError=false;
  }catch(error){msg(familyError(error))}
  finally{familyBusy=false;repaintFamily()}
