@@ -99,8 +99,8 @@ function branchCandidates(slug){
  const all=recoPools.flat(),fresh=normalizeDiscoveries(discoveryFeed,slug),index=knownIndex(localStorage);
  if(slug==='english-maru')return mergeCandidates(fresh,englishBranchPicks,index);
  const starter=Object.entries(fallbackReasons).map(([title,reason])=>({...all.find(x=>x.title===title),title,reason}));
- const mixed=[], order=[3,4,0,2,1], max=Math.max(...recoPools.map(lane=>lane.length));
- for(let i=0;i<max;i++)for(const lane of order)if(recoPools[lane][i])mixed.push(recoPools[lane][i]);
+ const mixed=[], order=[3,4,0,2,1,6,7], max=Math.max(...recoPools.map(lane=>lane.length));
+ for(let i=0;i<max;i++)for(const lane of order)if(recoPools[lane]?.[i])mixed.push(recoPools[lane][i]);
  return mergeCandidates(fresh,[...starter,...mixed],index);
 }
 function directLinkFor(row,preferred='',label='대출 가능'){

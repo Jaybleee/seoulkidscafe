@@ -35,6 +35,7 @@ dialog::backdrop{background:#12233377}progress{width:100%;accent-color:var(--gre
 const $=id=>document.getElementById(id), keys=['log','shelf','goal'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
 let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
 const pane=$('panel'), dlg=$('edit');let current='log',filter='all',editing=null;
+const stageFromLink=new URLSearchParams(location.search||'').get('stage');if(Object.hasOwn(stages,stageFromLink))filter=stageFromLink;
 const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
 function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
 function button(s,f,c){const b=el('button',s,c);b.type='button';b.onclick=f;return b}
@@ -50,7 +51,7 @@ $('bookform').onsubmit=e=>{e.preventDefault();const title=tidy($('title').value)
  const same=books.find(b=>b.id!==editing&&(isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!tidy($('author').value)||tidy(b.author)===tidy($('author').value))));
  if(same){$('msg').textContent='이미 담은 책이라 기존 기록을 열었어요.';dlg.close();openBook(same);return}
  const idx=books.findIndex(b=>b.id===editing), stage=$('stage').value;
- const item={id:editing||crypto.randomUUID(),title,author:tidy($('author').value),isbn,stage,finish:stage==='done'?$('finish').value||day():'',note:$('note').value.trim(),owned:$('owned').checked};
+ const item={...(idx>=0?books[idx]:{}),id:editing||crypto.randomUUID(),title,author:tidy($('author').value),isbn,stage,finish:stage==='done'?$('finish').value||day():'',note:$('note').value.trim(),owned:$('owned').checked};
  if(idx<0)books.unshift(item);else books[idx]=item;
  if(!save()){if(idx<0)books.shift();return}dlg.close();$('msg').textContent='저장했어요.';if(current==='shelf'&&!item.owned)change('log');else{filter='all';render()}
 };

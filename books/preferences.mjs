@@ -11,7 +11,7 @@ export function exclusions(storage){
 export function knownIndex(storage){
   const data=readStored(storage,SHELF_KEY,{});
   const marked=exclusions(storage);
-  return new Set([...marked,...(Array.isArray(data.books)?data.books.filter(b=>b?.owned===true||b?.stage==='done'):[])].flatMap(b=>[
+  return new Set([...marked,...(Array.isArray(data.books)?data.books.filter(b=>b?.owned===true||b?.stage==='done'||b?.fromRecommendation===true):[])].flatMap(b=>[
     recKey(b.title), /^97[89]\d{10}$/.test(b.isbn||'')?b.isbn:''
   ]).filter(Boolean));
 }
@@ -43,4 +43,22 @@ export function mergeCandidates(fresh,familiar,index){
   }
  }
  return merged;
+}
+
+export function libraryMark(storage,book,stage){
+ if(!['want','done'].includes(stage))return null;
+ const trim=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
+ const title=trim(book.title,180),author=trim(book.author,100);
+ if(!recKey(title))return null;
+ const isbn=/^\d{10}(?:\d{3})?$/.test(book.isbn||'')?String(book.isbn):'';
+ const data=readStored(storage,SHELF_KEY,{});
+ const books=Array.isArray(data.books)?data.books.slice():[];
+ const i=books.findIndex(b=>isbn&&b?.isbn?isbn===b.isbn:recKey(title)===recKey(b?.title)&&(!author||!b.author||recKey(author)===recKey(b.author)));
+ const old=i>=0?books[i]:null;
+ const resolved=stage==='done'?'done':old?.stage||'want';
+ const entry={...(old||{id:crypto.randomUUID(),owned:false,finish:'',note:''}),
+   title:old?.title||title,author:old?.author||author,isbn:old?.isbn||isbn,stage:resolved,fromRecommendation:true};
+ if(i>=0)books[i]=entry;else books.unshift(entry);
+ storage.setItem(SHELF_KEY,JSON.stringify({...data,books,goals:data.goals||{}}));
+ return entry;
 }

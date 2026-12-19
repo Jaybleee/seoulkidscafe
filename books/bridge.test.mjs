@@ -121,3 +121,30 @@ test('not interested persists separately from already read and excludes only the
  assert.equal(isKnown({title:'Goodnight Moon'},knownIndex(storage)),false);
  assert.match(readFileSync(new URL('./index.html',import.meta.url),'utf8'),/관심 없어요/);
 });
+
+test('one tap marks a book in the shelf without replacing notes or inventing a completion date',async()=>{
+ const {SHELF_KEY,libraryMark,knownIndex,isKnown}=await import('./preferences.mjs');
+ const records={ [SHELF_KEY]:JSON.stringify({books:[{id:'old-id',title:'아무튼, 메모',author:'정혜윤',stage:'reading',note:'기존 메모',owned:true,finish:''}],goals:{2026:12}}) };
+ const store={getItem:key=>records[key]||null,setItem:(key,value)=>{records[key]=value}};
+ const marked=libraryMark(store,{title:'아무튼, 메모',author:'정혜윤'},'done');
+ assert.deepEqual([marked.id,marked.stage,marked.note,marked.owned,marked.finish],['old-id','done','기존 메모',true,'']);
+ const added=libraryMark(store,{title:'좋은 전략 나쁜 전략',author:'리처드 루멜트'},'want');
+ assert.equal(added.stage,'want');
+ assert.equal(libraryMark(store,{title:'아무튼, 메모'},'want').stage,'done');
+ assert.equal(isKnown(added,knownIndex(store)),true);
+ assert.equal(JSON.parse(records[SHELF_KEY]).goals[2026],12);
+ assert.match(readFileSync(new URL('./library/index.html',import.meta.url),'utf8'),/get\('stage'\)/);
+});
+
+test('business and essay have separate pools of real titles with original recommendation notes',async()=>{
+ const {businessPicks,essayPicks}=await import('./src/business-essay.mjs');
+ for(const pool of [businessPicks,essayPicks]){
+  assert.equal(pool.length,16);
+  assert.equal(new Set(pool.map(x=>x.title)).size,16);
+  assert(pool.every(b=>b.reason.length>15&&b.src.startsWith('https://store.kyobobook.co.kr')));
+ }
+ const finder=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ assert.match(finder,/'경제 · 경영','에세이'/);
+ assert.match(finder,/관심책에 담기/);
+ assert.doesNotMatch(finder,/id="known-form"/);
+});

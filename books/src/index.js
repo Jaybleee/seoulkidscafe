@@ -40,7 +40,7 @@ function kyoboLink(href){const a=el('a','교보문고에서 보기','simple-link
 function safe(href){try{const u=new URL(href);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}
 function card(title){const x=el('section','','resultbody');x.append(el('h2',title));results.append(x);return x}
 let pastReco=[];try{pastReco=JSON.parse(localStorage.getItem('nearby-rotation-v4')||localStorage.getItem('nearby-rotation-v3'))||[]}catch{}
-const recLaneLabels=['교보 추천 · 소설·인문·육아','AI · 과학 · 일하는 법','도서관 인기 · 사서 추천','유아 그림책 · 3~7세','아기 그림책 · 0~18개월'];
+const recLaneLabels=['교보에서 고른 책','AI · 과학 · 일하는 법','도서관 인기 · 사서 추천','유아 그림책 · 3~7세','아기 그림책 · 0~18개월'];
 const pickRecommendationBatch=__RECO_SELECTOR__;
 function recommendationBody(book,withSearch=false,onDismiss){
  const block=el('div','','reason-content');
@@ -48,12 +48,12 @@ function recommendationBody(book,withSearch=false,onDismiss){
  block.append(copy);
  if(book.label||book.author)block.append(el('p',[book.label,book.author].filter(Boolean).join(' · '),'why-source'));
  const actions=el('div','','known-actions');
- for(const [short,accessible,reason] of [['책 정보','책 정보 보기','search'],['읽었어요','이미 읽었어요','read'],['소장','집에 있어요','owned'],['관심 없음','관심 없어요','uninterested']]){
+ for(const [short,accessible,reason] of [['책 정보','책 정보 보기','search'],['관심책','관심책에 담기','want'],['읽었어요','이미 읽었어요','done'],['관심 없음','관심 없어요','uninterested']]){
   if(reason==='search'&&!withSearch)continue;
   const button=el('button',short);button.type='button';button.setAttribute('aria-label',accessible);
   button.onclick=()=>{
    if(reason==='search'){q.value=book.query||book.title;if(book.isbn)openSearch(book.query||book.title,book);else $('search').requestSubmit();}
-   else if(recordKnown(book,reason))onDismiss?.();
+   else if(reason==='uninterested'?recordKnown(book,reason):saveToMyLibrary(book,reason))onDismiss?.();
   };actions.append(button);
  }
  block.append(actions);return block;
@@ -71,7 +71,9 @@ function renderRecommendations(){
  try{localStorage.setItem('nearby-rotation-v4',JSON.stringify(pastReco))}catch{}
  const shown=new Set(byLane.flat().map(recKey));
  let openDrawer=null,drawerId=0;
- for(const [lane,picks] of byLane.entries()){
+ const order=[0,6,7,1,2,3,4,5].filter(lane=>lane<byLane.length);
+ for(const lane of order){
+  const picks=byLane[lane];
   const header=el('li',recLaneLabels[lane],'rec-lane');
   const more=el('button','더 보기','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 더 보기');
   header.append(more);list.append(header);
