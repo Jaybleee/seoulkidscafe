@@ -49,12 +49,13 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .rec-cover-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px) / 3);gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;min-width:0;padding:1px 0 3px}
 .rec-list .rec-cover-row .rec-trigger.rec-entry{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;color:var(--ink);font:inherit;background:transparent;border:0;border-radius:6px;min-width:0;margin:0;padding:0 3px 2px;text-align:center;cursor:pointer;min-height:110px;height:auto}
 .rec-list .rec-cover-row .rec-trigger.rec-entry:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-.rec-list .rec-cover-row .rec-trigger.rec-entry[aria-expanded="true"]{background:var(--soft)}
+.rec-list .rec-cover-row .rec-trigger.rec-entry[aria-expanded="true"] .item-label{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .rec-list .rec-cover-row .rec-trigger .item-label{white-space:normal;width:100%;height:2.56em;font-size:.76rem;font-weight:650;line-height:1.28;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.rec-cover{display:grid;place-items:center;width:100%;max-width:90px;height:84px;border-radius:5px;background:var(--soft);overflow:hidden}
-.rec-cover img{display:block;width:100%;height:100%;object-fit:contain}
+.rec-cover{display:flex;justify-content:center;align-items:flex-end;width:100%;height:96px;flex:none;background:transparent}
+.rec-cover img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.rec-cover-placeholder{align-self:center}
 .rec-cover-placeholder{font-size:.68rem;color:var(--dim)}
-@media(min-width:601px){.rec-cover{height:108px;max-width:125px}}
+@media(min-width:601px){.rec-cover{height:112px}}
 
 .rec-cover-row .rec-trigger::after{content:none}
 </style><link rel="stylesheet" href="../ui/design.css?v=1"><main><header class="suite-header"><h1><a href="./" class="home-link suite-brand" aria-label="동네책찾기 첫 화면"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="../week/">이번 주 아이랑</a><a class="plain-nav suite-link" href="./library/">가족 책장</a></nav></header>
