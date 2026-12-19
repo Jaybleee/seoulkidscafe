@@ -463,8 +463,8 @@ const fetchJson=async (url,timeout=6000)=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(timeout)});if(!r.ok)throw new Error("unavailable");return r.json();
 };
 const promises=Promise.allSettled(sources.map(async src=>{const json=await fetchJson("../data/"+src[2]);if(!Array.isArray(json))throw new Error(src[2]);return json.map((x,i)=>convert(x,i,src)).filter(x=>x.name).map(p=>({...p,...placeCorrections[p.id]}))}));
-const seed=fetchJson("./programs.json?v=5").catch(()=>null);
-const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
+const seed=fetchJson("./programs.json?v=6").catch(()=>null);
+const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json?b="+Math.floor(Date.now()/300000),4500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){
  programReady=true;programData=data;
  if(tab==="map"){if(!dlg.open)focusPlace(find(pick),{pan:false})}else if(tab==="week"&&!dlg.open){updateProgramResults()}else if(!dlg.open)render();
