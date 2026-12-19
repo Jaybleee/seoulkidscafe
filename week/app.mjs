@@ -1,3 +1,4 @@
+import {swipeMotion} from "./swipe-motion.mjs";
 import {enableSwipeTabs} from "./swipe-tabs.mjs";
 import {autoHideTabs} from "./scroll-tabs.mjs";
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
@@ -440,7 +441,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
 const mainNav=document.querySelector("nav");
 autoHideTabs(mainNav);
-enableSwipeTabs(root.closest(".shell"),mainNav,{current:()=>tab,navigate:goto,modalOpen:()=>dlg.open});
+enableSwipeTabs(root.closest(".shell"),mainNav,{current:()=>tab,navigate:goto,modalOpen:()=>dlg.open,motion:swipeMotion(root)});
 if(sync){
  void refreshFamily();
  window.addEventListener("focus",()=>void refreshFamily());

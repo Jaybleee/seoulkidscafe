@@ -227,3 +227,12 @@ html.tabs-hidden body:has(main.has-selection) #toast{bottom:calc(190px + env(saf
 [data-sort-location]:empty{display:none}
 .sort-location{white-space:nowrap;color:var(--green);font-size:12px!important;padding-inline:5px}
 .program-toolbar:has(.sort-location){grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+
+/* Stable mobile map height even when Safari's address bar retracts. */
+@media(max-width:649px) and (orientation:portrait){
+ .mapbox{height:clamp(340px,65vh,690px);height:clamp(340px,65svh,690px)}
+}
+html{overflow-x:clip}
+main.tab-sliding{will-change:transform}
+main.tab-sliding .selection{visibility:hidden}
+header,nav{touch-action:pan-y pinch-zoom}
