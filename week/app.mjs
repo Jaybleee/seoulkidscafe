@@ -1,7 +1,7 @@
 import {swipeMotion} from "./swipe-motion.mjs";
 import {enableSwipeTabs} from "./swipe-tabs.mjs?v=2";
 import {autoHideTabs} from "./scroll-tabs.mjs";
-import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
+import {familyEnabled,createFamilyClient,isolateItems,validInvite,inviteFromHash,familyInviteState} from "./family-sync.mjs?v=3";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
 import {topics,tagsFor,matchesProgramQuery,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=6";
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=6";
@@ -18,14 +18,18 @@ let family={connected:false,items:[],devices:0},familyBusy=false,inviteCode="",c
 const familyMarker="kidsWeekFamilyLinked";
 function rememberFamily(on){try{if(on)localStorage.setItem(familyMarker,"1");else localStorage.removeItem(familyMarker)}catch{}}
 function wasLinked(){try{return localStorage.getItem(familyMarker)==="1"}catch{return false}}
+let familyStatusReady=!wasLinked();
 function loadFamilyInvite(){
- const [area,params]=location.hash.slice(1).split("?");
- const k=new URLSearchParams(params).get("family");
- if(area==="saved"&&validInvite(k)){inviteCode=k;history.replaceState(history.state,"","#saved")}
+ const code=inviteFromHash(location.hash);
+ if(code)inviteCode=code;
+}
+function clearFamilyInvite(){
+ inviteCode="";
+ if(inviteFromHash(location.hash))history.replaceState(history.state,"","#saved");
 }
 const normalizeFamily=data=>({connected:data?.connected===true,items:isolateItems(data?.items),devices:Number(data?.devices)||0});
 function setFamily(data){
- family=normalizeFamily(data);
+ family=normalizeFamily(data);familyStatusReady=true;
  rememberFamily(family.connected);
  const fs=family.connected?family.items.filter(x=>x.kind==="place").map(x=>x.id):read(FAVORITES_KEY);
  const es=family.connected?family.items.filter(x=>x.kind==="event").map(x=>x.id):read("kidsWeekEventFavorites");
@@ -36,17 +40,19 @@ function familyPanel(){
  const section='<section class="family-panel" aria-label="가족 즐겨찾기">';
  const head='<div class="family-bar"><div class="family-label"><strong>가족 즐겨찾기</strong>';
  const disabled=familyBusy?" disabled":"";
+ const invitation=familyInviteState(inviteCode,family.connected,familyStatusReady);
  const action=(key,label,full=label,attrs="")=>'<button type="button" class="family-text-action" data-family-action="'+key+'" aria-label="'+esc(full)+'"'+attrs+disabled+'>'+esc(label)+'</button>';
  if(!family.connected){
   const existing=wasLinked();
   return section+head+(inviteCode?'<span class="family-state">초대 도착</span>':existing&&!syncHadError?'<span class="family-state">연결 확인 중</span>':"")+'</div><div class="family-controls">'+
-   (inviteCode?action("join","초대 수락"):existing?action("retry","다시 확인","연결 다시 확인"):action("create","가족 목록 만들기"))+'</div></div>'+
+   (invitation==="accept"?action("join","초대 수락"):existing?action("retry","다시 확인","연결 다시 확인"):action("create","가족 목록 만들기"))+'</div></div>'+
    (syncHadError?'<p class="meta family-note">서버에 연결하지 못했어요. 기존 목록은 이 기기에 남아 있어요.</p>':"")+'</section>';
  }
  return section+head+'<span class="family-state" aria-label="연결된 기기 '+family.devices+'대">'+family.devices+'대</span></div><div class="family-controls">'+
- action("invite","초대","초대 링크 만들기")+action("toggle-manage","관리","관리",' aria-expanded="'+familyManageOpen+'" aria-controls="family-management"')+'</div></div>'+
+ (invitation!=="conflict"?action("invite","초대","초대 링크 만들기"):"")+action("toggle-manage","관리","관리",' aria-expanded="'+familyManageOpen+'" aria-controls="family-management"')+'</div></div>'+
  (syncHadError?'<p class="meta family-note">갱신을 확인하지 못했어요. 관리에서 새로고침할 수 있어요.</p>':"")+
- (createdInvite?'<div class="family-invite"><p class="meta">24시간 동안 한 번만 열 수 있어요. 가족에게만 보내 주세요.</p><input type="text" aria-label="가족 초대 링크" readonly value="'+esc(createdInvite)+'">'+
+ (invitation==="conflict"?'<div class="family-options"><p class="meta family-note">이 브라우저는 이미 다른 가족 목록에 연결돼 있어 새 초대를 바로 수락할 수 없어요.</p><div class="links"><button class="quiet" data-family-action="confirm-leave"'+disabled+'>기존 연결 확인</button><button class="quiet" data-family-action="discard-incoming"'+disabled+'>초대 닫기</button></div></div>':"")+
+ (createdInvite?'<div class="family-invite"><p class="meta">24시간 안에 한 브라우저에서만 수락할 수 있어요. 가족에게만 보내 주세요.</p><input type="text" aria-label="가족 초대 링크" readonly value="'+esc(createdInvite)+'">'+
  action("copy","복사")+action("dismiss-invite","닫기","초대 링크 표시 닫기")+'</div>':'')+
  '<div id="family-management" class="family-options"'+(familyManageOpen?'':' hidden')+'><div class="links"><button class="quiet" data-family-action="import"'+disabled+'>이 기기의 기존 즐겨찾기 합치기</button><button class="quiet" data-family-action="retry"'+disabled+'>새로고침</button><button class="quiet" data-family-action="confirm-leave"'+disabled+'>연결 끊기</button></div></div></section>';
 }
@@ -62,7 +68,7 @@ async function refreshFamily(showError=false){
  if(!sync||familyBusy||(!wasLinked()&&!showError))return;
  familyBusy=true;let changed=false;
  try{
-  const fresh=normalizeFamily(await sync.read());changed=JSON.stringify(fresh)!==JSON.stringify(family)||syncHadError;
+  const fresh=normalizeFamily(await sync.read());changed=JSON.stringify(fresh)!==JSON.stringify(family)||syncHadError||!familyStatusReady;
   if(changed){setFamily(fresh);syncHadError=false;}
  }catch{if(showError)msg("가족 목록을 불러오지 못했어요. 다시 시도해 주세요.");changed=!syncHadError;syncHadError=true;}
  finally{familyBusy=false;if(changed)repaintFamily();}
@@ -77,6 +83,7 @@ function familyError(error){
 async function familyAction(action){
  if(!sync)return;
  if(action==="toggle-manage"){familyManageOpen=!familyManageOpen;repaintFamilyPanel("toggle-manage");return}
+ if(action==="discard-incoming"){clearFamilyInvite();repaintFamilyPanel("toggle-manage");return}
  if(action==="dismiss-invite"){createdInvite="";repaintFamilyPanel("invite");return}
  if(action==="copy"){
   try{await navigator.clipboard.writeText(createdInvite);msg("초대 링크를 복사했어요.")}
@@ -92,7 +99,7 @@ async function familyAction(action){
  familyBusy=true;
  try{
   if(action==="create"){setFamily(await sync.create());msg("비공개 가족 목록을 만들었어요.")}
-  if(action==="join"){setFamily(await sync.join(inviteCode));inviteCode="";msg("가족 목록에 연결했어요.")}
+  if(action==="join"){if(familyInviteState(inviteCode,family.connected,familyStatusReady)!=="accept")return;setFamily(await sync.join(inviteCode));clearFamilyInvite();msg("가족 목록에 연결했어요.")}
   if(action==="invite"){
    const r=await sync.invite();if(!validInvite(r.token))throw Error("invalid_invite");
    const href=new URL(location.href);href.search="";href.hash="saved?family="+r.token;createdInvite=href.href;
@@ -368,7 +375,7 @@ async function mapPage(){
   map=m;host.hidden=false;status.textContent="";map.refresh();showMapList();focusPlace(find(pick));
  }catch(err){fallback(err)}
 }
-function render(){loadFamilyInvite();applyPreset();root.classList.remove("has-selection");const wanted=location.hash.slice(1);tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;releaseMap();document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
+function render(){loadFamilyInvite();applyPreset();root.classList.remove("has-selection");const wanted=location.hash.slice(1).split("?")[0];tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;releaseMap();document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
 function reselect(id){pick=id;q="";kind="전체";only=false;if(dlg.open)dlg.close();goto("map")}
 function eventDialog(ev){const p=find(ev.place);showDialog('<div class="between"><div><h2 id="dialogtitle">'+esc(ev.title)+'</h2><p class="meta">'+esc(p?.name||ev.venue)+'</p></div><button class="close" data-close aria-label="닫기">×</button></div><p class="when">'+esc(eventWhen(ev))+'</p><p>'+esc(ev.audience)+'</p><p class="note">공지 확인: '+asOf(ev)+' · 최신 접수 상태는 원문에서 확인해 주세요.</p><a class="cta" href="'+esc(ev.source)+'" target="_blank" rel="noopener">공식 접수 확인</a>'+ (p?'<div class="links"><button class="quiet" data-jump="'+esc(ev.place)+'">지도에서 기관 보기</button></div>':''))}
 document.addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;

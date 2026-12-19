@@ -21,3 +21,14 @@ test("ordinary browsing never opens an anonymous account; invites use validated 
 test("only identifiers for places and events are carried to the import API",()=>{
  assert.deepEqual(isolateItems([{kind:"child",id:"x"},{kind:"place",id:1},{kind:"event",id:"program-1"}]),[{kind:"event",id:"program-1"}]);
 });
+
+test("invite routes surface an existing connection without consuming the invite",async()=>{
+ const {inviteFromHash,familyInviteState}=await import("./family-sync.mjs");
+ const token="b".repeat(64);
+ assert.equal(inviteFromHash("#saved?family="+token),token);
+ assert.equal(inviteFromHash("#week?family="+token),"");
+ assert.equal(inviteFromHash("#saved?family=bogus"),"");
+ assert.equal(familyInviteState(token,true),"conflict");
+ assert.equal(familyInviteState(token,false,false),"checking");
+ assert.equal(familyInviteState(token,false,true),"accept");
+});

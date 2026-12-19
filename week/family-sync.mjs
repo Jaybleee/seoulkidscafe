@@ -3,6 +3,13 @@ import {familyConfig} from "./family-config.mjs?v=2";
 export const familyEnabled=Boolean(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(familyConfig.url)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(familyConfig.publishableKey));
 const sdkURL="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm";
 export const validInvite=s=>typeof s==="string"&&/^[0-9a-f]{64}$/.test(s);
+export function inviteFromHash(hash){
+ const value=String(hash||"").replace(/^#/,""),i=value.indexOf("?");
+ if(i<0||value.slice(0,i)!=="saved")return "";
+ const token=new URLSearchParams(value.slice(i+1)).get("family");
+ return validInvite(token)?token:"";
+}
+export const familyInviteState=(token,connected,ready=true)=>!validInvite(token)?"none":!ready?"checking":connected?"conflict":"accept";
 export const isolateItems=items=>Array.isArray(items)?items.filter(e=>e&&["event","place"].includes(e.kind)&&typeof e.id==="string"&&e.id.length>0&&e.id.length<=160).map(e=>({kind:e.kind,id:e.id})):[];
 const blank={connected:false,devices:0,items:[]};
 
