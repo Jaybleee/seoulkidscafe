@@ -20,6 +20,6 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
  .rec-top,.rec-top button{min-height:32px}
  .rec-list .rec-lane,.rec-lane .rec-lane-more{min-height:29px}
  .rec-list,.rec-list .rec-pair{gap:3px}
- .rec-list .rec-trigger.rec-entry{min-height:34px;height:34px;border-radius:7px;padding:2px 7px}
+ .rec-list .rec-trigger.rec-entry{min-height:28px;height:28px;border-radius:6px;padding:0 5px}
  .rec-drawer .known-actions button,.branch-picks .compact-branch-row .known-actions button{min-height:34px}
 }
