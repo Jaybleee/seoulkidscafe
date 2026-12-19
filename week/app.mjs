@@ -7,7 +7,7 @@ import {topics,tagsFor,matchesProgramQuery,cleanYears,cleanDistrict,rankPrograms
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=6";
 import {placesExtra,snapshot,placeCorrections} from "./config.mjs?v=2";
 import {mountMap,frameSearchMatches,searchPreferred} from "./map.mjs?v=mobile-5";
-import {FAVORITES_KEY,sources,convert,hasPin,filtered,naverLink,availableEvents} from "./model.mjs";
+import {FAVORITES_KEY,sources,convert,placeSummary,hasPin,filtered,naverLink,availableEvents} from "./model.mjs?v=2";
 const root=document.querySelector("#main"), dlg=document.querySelector("#dialog"),detail=document.querySelector("#detail"),toast=document.querySelector("#toast");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(v)?v.filter(x=>typeof x==="string"):[])}catch{return new Set()}};
@@ -224,8 +224,9 @@ function placeActions(p,{useExternalMap=false}={}){
  return '<div class="place-actions" role="group" aria-label="장소 바로가기">'+apply+map+more+'</div>';
 }
 function placeBox(p){
+ const info=placeSummary(p);
  return '<article class="place"><div class="between"><div><span class="badge">'+esc([p.kind,p.district].filter(Boolean).join(" · "))+'</span><h2>'+esc(p.name)+'</h2></div>'+fav(p.id,p.name)+'</div><p class="meta">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+
- (p.info?'<p class="meta">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="meta">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p)+programSection(p)+'</article>';
+ (info?'<p class="meta">'+esc(info)+'</p>':'')+(p.hours?'<p class="meta">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p)+programSection(p)+'</article>';
 }
 function empty(t){return '<div class="empty">'+t+'</div>'}
 const seoulDistricts=["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"];
@@ -341,8 +342,9 @@ function clearPlace(){
 }
 function showDialog(html){detail.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;detail.querySelector("[data-close]")?.focus({preventScroll:true})}
 function placeDialog(p){
+ const info=placeSummary(p);
  showDialog('<div class="between"><h2 id="dialogtitle">'+esc(p.name)+'</h2><button class="close" data-close aria-label="닫기">×</button></div><p class="meta">'+esc([p.district,p.kind].filter(Boolean).join(" · "))+'</p><p class="place-body">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+
- (p.info?'<p class="place-body">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="place-body">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p,{useExternalMap:true})+programSection(p));
+ (info?'<p class="place-body">'+esc(info)+'</p>':'')+(p.hours?'<p class="place-body">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p,{useExternalMap:true})+programSection(p));
 }
 function releaseMap(){const previous=map;map=null;try{previous?.destroy()}catch(err){console.warn("네이버지도 닫기:",err?.message)}}
 async function mapPage(){
