@@ -1,5 +1,5 @@
 import {swipeMotion} from "./swipe-motion.mjs";
-import {enableSwipeTabs} from "./swipe-tabs.mjs";
+import {enableSwipeTabs} from "./swipe-tabs.mjs?v=2";
 import {autoHideTabs} from "./scroll-tabs.mjs";
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
