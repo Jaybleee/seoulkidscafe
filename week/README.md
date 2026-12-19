@@ -7,3 +7,9 @@
 - 건물 좌표는 주소 위치(출입구 아님)이며, 분류·시설 데이터는 기존 저장소 자료를 사용합니다.
 - 내장 지도는 [NAVER Maps JavaScript API v3](https://navermaps.github.io/maps.js.ncp/docs/tutorial-2-Getting-Started.html)만 사용합니다. NAVER Cloud Platform Console → Maps → Application에서 **Dynamic Map**을 선택하고, 웹 서비스 URL을 `https://jaybleee.github.io`로 등록합니다(`/seoulkidscafe/week/` 경로 미포함). 발급 후 `config.mjs`의 `NAVER_MAP_CLIENT_ID`에 공개용 브라우저 Client ID만 입력하세요. Client Secret과 기타 비밀 키는 코드·GitHub·채팅에 넣지 않습니다. 인증이나 네트워크가 실패하거나 설정이 비어 있으면 지도 없이 검색·필터·저장과 장소별 네이버지도 링크를 사용할 수 있습니다. 별도 미리보기 도메인은 NCP에 추가 등록하기 전 내장 지도에서 인증되지 않을 수 있습니다.
 - 테스트: node --test week/*.test.mjs
+
+### 프로그램 피드
+
+- 공식 공개 [서울형 키즈카페 프로그램 예약](https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrmList.do)과 [동작구 통합도서관 문화프로그램](https://lib.dongjak.go.kr/dj/module/teach/index.do?menu_idx=32)을 읽습니다. 일반 카페 회차는 행사로 취급하지 않습니다. 정해진 시각이 없는 공지에 임의 시각을 표시하지 않습니다.
+- 키즈카페는 최근 700개 공지를 살펴보고 종료한 행사를 숨깁니다. 정확하게 매칭되지 않는 기관은 장소 이름과 원문을 ‘전체’에서만 보여 줍니다. 원문 포스터만 있는 행사, 다른 자치구 도서관과 박물관 공지는 자동 수집하지 않습니다. 지원하지 않는 장소에는 공식 안내를 표시합니다.
+- `python3 -B week/collect_programs.py` 로 스냅샷을 생성합니다. GitHub Actions는 09:17·18:17 KST를 목표로 확인하고, `program-feed` 브랜치의 JSON만 갱신합니다. Pages 전체를 다시 배포하거나 API 키/로그인 정보를 쓰지 않습니다. 오류가 난 출처는 마지막 정상 데이터를 유지합니다. 브라우저에서 원격 스냅샷을 못 읽으면 배포에 포함된 스냅샷으로 표시합니다.
