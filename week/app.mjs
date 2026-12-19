@@ -250,7 +250,7 @@ function placeBox(p){
 function empty(t){return '<div class="empty">'+t+'</div>'}
 const seoulDistricts=["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"];
 const option=(value,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(value)+'</option>';
-const sortSelect=(label,values,selected,attrs="")=>'<select class="compact-sort" aria-label="'+esc(label)+'" '+attrs+'>'+values.map(x=>option(x,selected)).join("")+'</select>';
+const sortSelect=(label,values,selected,attrs="")=>'<span class="sort-wrap"><select class="compact-sort" aria-label="'+esc(label)+'" '+attrs+'>'+values.map(x=>option(x,selected)).join("")+'</select></span>';
 function locationControl(sort){
  if(sort!=="가까운 장소")return "";
  const label=here?"내 위치":pref.district?pref.district+" 기준":"위치 사용";
@@ -260,7 +260,7 @@ const sortLocationSlot=(sort)=>'<span data-sort-location>'+locationControl(sort)
 const placeSortSelect=()=>sortSelect("기관 정렬",PLACE_ORDERS,placeSort,"data-place-sort")+sortLocationSlot(placeSort);
 function refreshLocationControls(){
  for(const slot of root.querySelectorAll("[data-sort-location]")){
-  const select=slot.previousElementSibling;
+  const select=slot.previousElementSibling?.querySelector("select");
   slot.innerHTML=locationControl(select?.value);
  }
 }
@@ -290,7 +290,7 @@ function requestLocation(){
 }
 function rankingSettings(){
  const label=[pref.birth.map(x=>String(x).slice(0,4)).join("·")+(pref.birth.length?"년생":""),here?"현재 위치":pref.district].filter(Boolean).join(" · ");
- return '<details id="rank-settings"><summary>추천 기준'+(label?' <small>'+esc(label)+'</small>':' 설정')+'</summary><form id="prefs-form"><label>아이 출생연도(월 선택 입력)<input name="birth" inputmode="text" placeholder="예: 2022-05, 2025" value="'+esc(pref.birth.join(", "))+'"></label><label>가까운 자치구<select name="district">'+['',...seoulDistricts].map(x=>x?option(x,pref.district):'<option value="">선택 안 함</option>').join("")+'</select></label><div class="rank-actions"><button type="button" class="quiet" data-getlocation>'+(here?'현재 위치 해제':'현재 위치 사용')+'</button><button class="quiet" type="submit">적용</button></div><p class="note">출생연도·월과 자치구는 이 브라우저에만 저장해요. 현재 위치는 저장하지 않아요. 나이 기준이 모호한 공지는 원문 확인이 필요해요.</p></form></details>';
+ return '<details id="rank-settings"><summary>추천 기준'+(label?' <small>'+esc(label)+'</small>':' 설정')+'</summary><form id="prefs-form"><label><span>아이 출생연도</span><input name="birth" aria-describedby="prefs-help" inputmode="text" placeholder="예: 2022-05, 2025" value="'+esc(pref.birth.join(", "))+'"></label><label><span>가까운 자치구</span><select name="district">'+['',...seoulDistricts].map(x=>x?option(x,pref.district):'<option value="">선택 안 함</option>').join("")+'</select></label><div class="rank-actions"><button type="button" class="quiet" data-getlocation>'+(here?'현재 위치 해제':'현재 위치 사용')+'</button><button class="quiet" type="submit">적용</button></div><p class="note" id="prefs-help">월은 선택 입력이에요. 출생연도·월과 자치구는 이 브라우저에만 저장해요. 현재 위치는 저장하지 않아요. 나이 기준이 모호한 공지는 원문 확인이 필요해요.</p></form></details>';
 }
 function programResults(){
  if(!programReady)return {count:"불러오는 중…",html:empty("공식 프로그램을 불러오는 중이에요.")};

@@ -225,7 +225,7 @@ html.tabs-hidden body:has(main.has-selection) #toast{bottom:calc(190px + env(saf
 @media(prefers-reduced-motion:reduce){nav{transition:none}}
 
 [data-sort-location]:empty{display:none}
-.sort-location{white-space:nowrap;color:var(--green);font-size:12px!important;padding-inline:5px}
+.sort-location{white-space:nowrap;color:var(--green)}
 .program-toolbar:has(.sort-location){grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
 
 /* Stable mobile map height even when Safari's address bar retracts. */
@@ -236,6 +236,63 @@ html{overflow-x:clip}
 main.tab-sliding{will-change:transform}
 main.tab-sliding .selection{visibility:hidden}
 header,nav{touch-action:pan-y pinch-zoom}
-/* Match the compact native select visually, while keeping a 44px tap target. */
-.saved-toolbar .sort-location{position:relative;isolation:isolate;min-height:44px;padding:0 7px;border:0;background:transparent}
-.saved-toolbar .sort-location::before{content:"";position:absolute;z-index:-1;inset:8px 0;border:1px solid var(--line);border-radius:7px;background:var(--white);pointer-events:none}
+/* Shared geometry: full-width fields and compact controls share one touch
+   size; compact controls paint a smaller surface without shrinking the target. */
+:root{
+ --ui-hit:44px;--ui-compact:32px;--ui-radius:8px;
+ --ui-gap:4px;--ui-inset:8px;--ui-section:12px;
+ --ui-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2356565e' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 6 3-3 3 3m-6 4 3 3 3-3'/%3E%3C/svg%3E");
+}
+.searchfield,#prefs-form input,#prefs-form select,.family-panel input{
+ box-sizing:border-box;width:100%;min-width:0;height:var(--ui-hit);min-height:var(--ui-hit);
+ max-height:none;padding:0 var(--ui-inset);border:1px solid var(--line);border-radius:var(--ui-radius);
+ background-color:var(--white);color:var(--ink);font:500 16px/1.25 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+#prefs-form select{
+ appearance:none;-webkit-appearance:none;padding-inline-end:26px;
+ background-image:var(--ui-chevron);background-position:right 8px center;background-size:14px;background-repeat:no-repeat;
+}
+#prefs-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ui-inset);padding:var(--ui-inset);border-radius:var(--ui-radius)}
+#prefs-form label{grid-template-rows:17px var(--ui-hit);gap:var(--ui-gap);font-size:12px;line-height:17px}
+#prefs-form label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prefs-form .rank-actions{gap:var(--ui-gap)}
+#prefs-form .rank-actions .quiet{height:var(--ui-hit);padding-inline:var(--ui-inset)}
+#prefs-form .rank-actions [type="submit"]{border-color:transparent;background:var(--soft)}
+.program-toolbar,.map-searchbar,.program-toolbar:has(.sort-location){align-items:center;gap:var(--ui-gap)}
+.program-toolbar{grid-template-columns:minmax(0,1fr) auto}
+.program-toolbar:has(.sort-location){grid-template-columns:minmax(0,1fr) auto auto}
+.list-tools,.saved-toolbar,.saved-toolbar .row,.venue-program-head,.selection-actions,.place-actions,.links{gap:var(--ui-gap)}
+.saved-toolbar{column-gap:var(--ui-inset)}
+.section,main:is([data-view="week"],[data-view="saved"]) .section{margin-top:var(--ui-section)}
+.section:first-of-type,main[data-view="week"] .section:first-of-type{margin-top:0}
+.sort-wrap,.quiet.sort-location{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-width:0;height:var(--ui-hit);vertical-align:middle}
+.sort-wrap::before,.quiet.sort-location::before{
+ content:"";position:absolute;z-index:-1;
+ inset-block:calc((var(--ui-hit) - var(--ui-compact))/2);inset-inline:0;
+ border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--white);pointer-events:none;
+}
+.sort-wrap select.compact-sort,.quiet.sort-location{
+ box-sizing:border-box;min-height:var(--ui-hit);height:var(--ui-hit);padding:0 var(--ui-inset);
+ border:0;border-radius:var(--ui-radius);background-color:transparent;
+ font:650 13px/1.2 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+.sort-wrap select.compact-sort{
+ appearance:none;-webkit-appearance:none;padding-inline-end:26px;min-width:0;
+ background-image:var(--ui-chevron);background-position:right 7px center;background-size:13px;background-repeat:no-repeat;
+}
+.quiet.sort-location{color:var(--green);font-size:13px}
+.venue-program-head .sort-wrap::before{background:transparent}
+.chip{min-height:var(--ui-hit)}
+.chip::after{inset-block:calc((var(--ui-hit) - var(--ui-compact))/2);border-radius:var(--ui-radius)}
+.quiet,.selection-actions button,.selection-actions a,.links a,.place-action,.namebtn,.family-text-action,.cta,.selection-close{
+ min-height:var(--ui-hit);border-radius:var(--ui-radius);
+}
+.family-invite,.family-name-form{column-gap:var(--ui-gap)}
+.family-panel .family-invite input,.family-panel .family-name-form input{
+ box-sizing:border-box;width:100%;min-width:0;height:var(--ui-hit);min-height:var(--ui-hit);
+ padding:0 var(--ui-inset);border-radius:var(--ui-radius);font-weight:500
+}
+@media(max-width:350px){
+ .saved-toolbar .list-tools{flex-wrap:wrap}
+ .sort-wrap select.compact-sort{padding-inline-start:6px;padding-inline-end:21px;background-position:right 5px center}
+}
