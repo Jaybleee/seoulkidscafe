@@ -1,4 +1,4 @@
-import {combineFeeds} from "./feed.mjs";
+import {combineFeeds} from "./feed.mjs?v=2";
 import {placesExtra,snapshot} from "./config.mjs";
 import {mountMap} from "./map.mjs?v=mobile-3";
 import {FAVORITES_KEY,sources,convert,hasPin,filtered,naverLink,availableEvents} from "./model.mjs";
@@ -138,7 +138,7 @@ const fetchJson=async (url,timeout=6000)=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(timeout)});if(!r.ok)throw new Error("unavailable");return r.json();
 };
 const promises=Promise.allSettled(sources.map(async src=>{const json=await fetchJson("../data/"+src[2]);if(!Array.isArray(json))throw new Error(src[2]);return json.map((x,i)=>convert(x,i,src)).filter(x=>x.name)}));
-const seed=fetchJson("./programs.json?v=1").catch(()=>null);
+const seed=fetchJson("./programs.json?v=2").catch(()=>null);
 const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){
  programData=data;

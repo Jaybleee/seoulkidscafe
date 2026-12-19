@@ -1,6 +1,7 @@
 """Collect only public program metadata; write a portable, checked snapshot."""
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -20,6 +21,7 @@ DONGJAK = "https://lib.dongjak.go.kr/dj/module/teach/"
 DJ = DONGJAK + "index.do?menu_idx=32"
 # Provider identifiers are used rather than loose title/address matching.
 DJ_PLACES = {"phlib0003": "library-dongjak-english-maru", "phlib0011": "library-dongjak-kkamangdol-lib", "phlib0010": "library-dongjak-ys", "phlib0001": "library-dongjak-solbat", "phlib0005": "library-dongjak-saemteo", "phlib0006": "library-dongjak-yaksu", "phlib0012": "library-dongjak-nuri", "phlib0013": "library-dongjak-haetsal"}
+CULTURE = "https://culture.seoul.go.kr/culture/culture/cultureEvent/"
 PAGE_LIMIT = 7
 PAGE_SIZE = 100
 DAY = r"\d{4}[-./]\s*\d{1,2}[-./]\s*\d{1,2}"
@@ -148,8 +150,9 @@ def dj_rows(html,now):
         events.append(record(key,place,t," · ".join(meta),period,url,"dongjak"))
     return events,seen,unmatched
 
-def read(url):
-    with urlopen(Request(url,headers={"User-Agent":"KidsWeekPrograms/1.0 (public program calendar)"}),timeout=12) as res:
+def read(url, form=None):
+    body=urlencode(form).encode() if form else None
+    with urlopen(Request(url,data=body,headers={"User-Agent":"KidsWeekPrograms/1.0 (public program calendar)"}),timeout=12) as res:
         if urlsplit(res.url).netloc != urlsplit(url).netloc:
             raise ValueError("Unexpected redirect")
         raw=res.read(7_000_001)
@@ -176,13 +179,60 @@ def collect_dongjak(now):
     if not visited: raise ValueError("Dongjak list structure changed")
     return events,sorted(DJ_PLACES.values()),unmatched,len(visited)
 
+def culture_places():
+    entries={}
+    for kind,filename in (("museum","museums"),("library","libraries")):
+        for i,p in enumerate(json.loads((WEEK.parent/"data"/(filename+".json")).read_text()),1):
+            k=name_key(p["name"])
+            entries.setdefault(k,set()).add(kind+"-"+str(p.get("id") or i))
+    return {k:next(iter(v)) for k,v in entries.items() if len(v)==1}
+
+def culture_rows(html,names,now):
+    # Public CMS emits one anchor and three named fields per result card.
+    pattern=r'<a\s+href="/culture/culture/cultureEvent/view[.]do[?]cultcode=(\d+)[^"]*"[^>]*>(.*?)</a>'
+    result,seen=[],set()
+    def field(card,tag,klass):
+        m=re.search(r'<'+tag+r'\s+class="'+klass+r'"[^>]*>(.*?)</'+tag+'>',card,re.S)
+        return clean(unescape(re.sub(r'<[^>]+>',' ',m[1]))) if m else ""
+    for m in re.finditer(pattern,html,re.S):
+        sid,card=m.groups()
+        title=field(card,"p","tit")
+        place=field(card,"p","place")
+        period=dates(field(card,"div","date"))
+        if not title or not place or not period:continue
+        seen.add(sid)
+        if period[1]<=now:continue
+        # Only associate exact unambiguous venue names. Don't clutter the family feed with unrelated venues.
+        pid=names.get(name_key(place))
+        if not pid:continue
+        url=CULTURE+"view.do?"+urlencode(dict(cultcode=sid,menuNo=200110))
+        result.append(dict(record("seoul-culture-"+sid,pid,title,"",period,url,"seoul-culture"),venue=place))
+    return result,seen
+
+def collect_culture(now):
+    names=culture_places()
+    events,seen=[],set()
+    for page in range(1,31):
+        if page>1:time.sleep(0.5)
+        html=read(CULTURE+"eventList.do?viewType=CONTBODY",dict(pageIndex=page,menuNo=200110,isSearched="Y",sdate=now.date().isoformat(),edate=(now.date()+timedelta(days=45)).isoformat()))
+        data,ids=culture_rows(html,names,now)
+        if seen.intersection(ids):raise ValueError("Seoul Culture pagination changed")
+        if not ids:
+            if page==1:raise ValueError("Seoul Culture list structure changed")
+            break
+        seen.update(ids);events.extend(data)
+        count=re.search(r"""totalCnt['"]\)[.]text\(['"](\d+)""",html)
+        if count and len(seen)>=int(count[1]):break
+    # This regional directory does not certify that all programs for any given venue are listed.
+    return events,sorted({e["place"] for e in events}),Counter(),len(seen)
+
 def main():
     dest=Path(sys.argv[1]) if len(sys.argv)>1 else WEEK/"programs.json"
     previous=json.loads(dest.read_text()) if dest.exists() else {"sources":{},"events":[]}
     now=datetime.now(SEOUL)
     new={"version":1,"sources":{},"events":[]}
     successes=0
-    for key,fn in [("seoul-kids",collect_kids),("dongjak",collect_dongjak)]:
+    for key,fn in [("seoul-kids",collect_kids),("dongjak",collect_dongjak),("seoul-culture",collect_culture)]:
         try:
             events,covers,unknown,scanned=fn(now)
             new["sources"][key]={"checked":now.date().isoformat(),"places":covers,"scanned":scanned,"unmatched":sum(unknown.values())}

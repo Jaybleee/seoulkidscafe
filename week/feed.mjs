@@ -1,5 +1,5 @@
 import {https} from "./model.mjs";
-const official={"seoul-kids":"umppa.seoul.go.kr","dongjak":"lib.dongjak.go.kr"};
+const official={"seoul-kids":"umppa.seoul.go.kr","dongjak":"lib.dongjak.go.kr","seoul-culture":"culture.seoul.go.kr"};
 export function validFeed(data){
  return Boolean(data?.version===1&&data.sources&&typeof data.sources==="object"&&Array.isArray(data.events));
 }

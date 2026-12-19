@@ -177,9 +177,93 @@
       ],
       "scanned": 31,
       "unmatched": 0
+    },
+    "seoul-culture": {
+      "checked": "2026-12-19",
+      "places": [
+        "library-yangcheon-central-lib",
+        "museum-국립국악원",
+        "museum-답십리영화미디어아트센터",
+        "museum-서울공예박물관",
+        "museum-서울기록원",
+        "museum-서울로봇인공지능과학관",
+        "museum-서울백제어린이박물관",
+        "museum-서울상상나라",
+        "museum-서울새활용플라자",
+        "museum-서울생활사박물관",
+        "museum-서울시립과학관",
+        "museum-서울식물원",
+        "museum-서울아트책보고",
+        "museum-서울우리소리박물관",
+        "museum-은평역사한옥박물관",
+        "museum-청계천박물관",
+        "museum-한양도성박물관"
+      ],
+      "scanned": 283,
+      "unmatched": 0
     }
   },
   "events": [
+    {
+      "id": "seoul-culture-155379",
+      "place": "museum-서울기록원",
+      "title": "[서울기록원] 전시 [어느 도시의 탑승록]",
+      "audience": "",
+      "start": "2025-10-23T00:00:00+09:00",
+      "end": "2028-08-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=155379&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울기록원"
+    },
+    {
+      "id": "seoul-culture-156555",
+      "place": "museum-서울새활용플라자",
+      "title": "[서울디자인재단] [해치와 나눔히어로] 장난감 기부, 나눔 체험",
+      "audience": "",
+      "start": "2026-01-02T00:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156555&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울새활용플라자"
+    },
+    {
+      "id": "seoul-culture-156557",
+      "place": "museum-서울새활용플라자",
+      "title": "[서울디자인재단] SUP 시민참여 프로그램 [자원순환 이야기]",
+      "audience": "",
+      "start": "2026-01-02T00:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156557&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울새활용플라자"
+    },
+    {
+      "id": "seoul-culture-156558",
+      "place": "museum-서울새활용플라자",
+      "title": "[서울디자인재단] 2025 [Now for Zero-Waste Vol.2 : 새로제로] 展",
+      "audience": "",
+      "start": "2026-01-02T00:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156558&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울새활용플라자"
+    },
+    {
+      "id": "seoul-culture-156746",
+      "place": "museum-서울우리소리박물관",
+      "title": "[서울우리소리박물관] 2026 자율학습 프로그램 [우리소리 친구들]",
+      "audience": "",
+      "start": "2026-02-09T00:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156746&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울우리소리박물관"
+    },
     {
       "id": "dongjak-program-5587",
       "place": "library-dongjak-kkamangdol-lib",
@@ -214,6 +298,18 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-156520",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] 2026 고교탐구교실",
+      "audience": "",
+      "start": "2026-04-01T00:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=156520&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
+    },
+    {
       "id": "dongjak-program-5732",
       "place": "library-dongjak-solbat",
       "title": "[동아리]다독다독 신규회원 모집",
@@ -223,6 +319,18 @@
       "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=56&category_idx=0&teach_idx=5732",
       "provider": "dongjak",
       "allDay": false
+    },
+    {
+      "id": "seoul-culture-157420",
+      "place": "museum-서울공예박물관",
+      "title": "[서울공예박물관] 공예협력전시 [안동별궁, 시간의 겹]",
+      "audience": "",
+      "start": "2026-04-28T00:00:00+09:00",
+      "end": "2027-08-29T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=157420&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울공예박물관"
     },
     {
       "id": "dongjak-program-5694",
@@ -247,6 +355,54 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-160513",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] 열린과학나눔터 연간일정",
+      "audience": "",
+      "start": "2026-06-13T00:00:00+09:00",
+      "end": "2026-12-20T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160513&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
+    },
+    {
+      "id": "seoul-culture-158406",
+      "place": "museum-서울우리소리박물관",
+      "title": "[서울우리소리박물관] 2026 서울우리소리박물관 기획전 [다시, 아리랑]",
+      "audience": "",
+      "start": "2026-06-18T00:00:00+09:00",
+      "end": "2027-05-30T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158406&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울우리소리박물관"
+    },
+    {
+      "id": "seoul-culture-158400",
+      "place": "museum-서울식물원",
+      "title": "[서울식물원] 2026 서울식물원 기획전시 《다정한 균형: 서로를 비추는》",
+      "audience": "",
+      "start": "2026-06-23T00:00:00+09:00",
+      "end": "2027-05-16T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158400&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울식물원"
+    },
+    {
+      "id": "seoul-culture-158491",
+      "place": "museum-서울상상나라",
+      "title": "[서울상상나라] 그림책 작업실: 사소하고 특별한",
+      "audience": "",
+      "start": "2026-07-04T00:00:00+09:00",
+      "end": "2027-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=158491&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울상상나라"
+    },
+    {
       "id": "dongjak-program-5964",
       "place": "library-dongjak-english-maru",
       "title": "[7월] 영어그림책 큐레이터 크루 \"북ㅋㅋ 서...",
@@ -258,6 +414,18 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-159340",
+      "place": "museum-서울식물원",
+      "title": "[서울식물원] 2026 서울식물원 기획전시 《다정한 균형: 서로를 비추는》 연계 상설 프로그램 [사이를 잇는]",
+      "audience": "",
+      "start": "2026-08-25T00:00:00+09:00",
+      "end": "2027-05-16T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159340&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울식물원"
+    },
+    {
       "id": "dongjak-program-6000",
       "place": "library-dongjak-nuri",
       "title": "청소년 서포터즈 <누리틴> 5기 추가모집",
@@ -267,6 +435,66 @@
       "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=59&category_idx=0&teach_idx=6000",
       "provider": "dongjak",
       "allDay": false
+    },
+    {
+      "id": "seoul-culture-159420",
+      "place": "museum-서울아트책보고",
+      "title": "[서울아트책보고] 민음사 편집자가 추천하는 우리 회사 숨은 명작 30",
+      "audience": "",
+      "start": "2026-09-01T00:00:00+09:00",
+      "end": "2026-12-27T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159420&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울아트책보고"
+    },
+    {
+      "id": "seoul-culture-159433",
+      "place": "museum-서울로봇인공지능과학관",
+      "title": "[서울로봇인공지능과학관] 연장 운영 안내",
+      "audience": "",
+      "start": "2026-09-02T00:00:00+09:00",
+      "end": "2026-12-30T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159433&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울로봇인공지능과학관"
+    },
+    {
+      "id": "seoul-culture-159718",
+      "place": "museum-서울식물원",
+      "title": "[서울식물원] 2026 서울식물원 기획전시 《다정한 균형: 서로를 비추는》 연계 어린이(가족) 대상 자율감상 프로그램 [마주 봄, 서로 봄: 식물원을 비추는 작품들]",
+      "audience": "",
+      "start": "2026-09-03T00:00:00+09:00",
+      "end": "2027-05-16T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159718&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울식물원"
+    },
+    {
+      "id": "seoul-culture-159218",
+      "place": "museum-서울공예박물관",
+      "title": "[서울공예박물관] 현대공예 기증특별전 [에퀴녹스 : 추분_춘분]",
+      "audience": "",
+      "start": "2026-09-22T00:00:00+09:00",
+      "end": "2027-03-07T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159218&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울공예박물관"
+    },
+    {
+      "id": "seoul-culture-159673",
+      "place": "museum-은평역사한옥박물관",
+      "title": "[은평역사한옥박물관] 전시 [한옥이 된 나무, 솔이]",
+      "audience": "",
+      "start": "2026-10-01T00:00:00+09:00",
+      "end": "2027-03-28T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159673&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "은평역사한옥박물관"
     },
     {
       "id": "dongjak-program-6212",
@@ -291,6 +519,78 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-160563",
+      "place": "museum-답십리영화미디어아트센터",
+      "title": "[답십리영화미디어아트센터] 2026 국립아시아문화전당재단 미디어아트 협력전시 [익숙한 세계, 낯선 감각]",
+      "audience": "",
+      "start": "2026-10-13T00:00:00+09:00",
+      "end": "2027-01-17T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160563&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "답십리영화미디어아트센터"
+    },
+    {
+      "id": "seoul-culture-159917",
+      "place": "museum-서울기록원",
+      "title": "[서울기록원] 예술가들이 기록한 도시",
+      "audience": "",
+      "start": "2026-10-20T00:00:00+09:00",
+      "end": "2029-08-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=159917&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울기록원"
+    },
+    {
+      "id": "seoul-culture-160411",
+      "place": "museum-서울새활용플라자",
+      "title": "[서울새활용플라자] 새활용 PICK 고능소비 팝업 X 모레상점",
+      "audience": "",
+      "start": "2026-10-27T00:00:00+09:00",
+      "end": "2027-04-23T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160411&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울새활용플라자"
+    },
+    {
+      "id": "seoul-culture-160410",
+      "place": "museum-서울새활용플라자",
+      "title": "순환의 형태: 자원순환 과정",
+      "audience": "",
+      "start": "2026-11-02T00:00:00+09:00",
+      "end": "2027-04-17T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160410&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울새활용플라자"
+    },
+    {
+      "id": "seoul-culture-160085",
+      "place": "museum-서울공예박물관",
+      "title": "[서울공예박물관 어린이박물관] 《나무의 비밀》 - 소목장세미와 만나는 나무공예",
+      "audience": "",
+      "start": "2026-11-03T00:00:00+09:00",
+      "end": "2027-09-19T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160085&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울공예박물관"
+    },
+    {
+      "id": "seoul-culture-160144",
+      "place": "museum-서울생활사박물관",
+      "title": "[서울생활사박물관] 육아 가족의 성장",
+      "audience": "",
+      "start": "2026-11-06T00:00:00+09:00",
+      "end": "2027-03-28T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160144&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울생활사박물관"
+    },
+    {
       "id": "dongjak-program-6234",
       "place": "library-dongjak-english-maru",
       "title": "2026년 AR 영어독서레벨테스트 프로그램 모...",
@@ -302,6 +602,78 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-160530",
+      "place": "museum-서울식물원",
+      "title": "[서울식물원] 2026 서울식물원 겨울전시 [겨울과 식물사이 : 오늘, 난·겨울의 축복, 포인세티아]",
+      "audience": "",
+      "start": "2026-11-13T00:00:00+09:00",
+      "end": "2027-01-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160530&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울식물원"
+    },
+    {
+      "id": "seoul-culture-160158",
+      "place": "museum-서울백제어린이박물관",
+      "title": "[서울백제어린이박물관] 특별전시 [DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험]",
+      "audience": "",
+      "start": "2026-11-17T00:00:00+09:00",
+      "end": "2027-03-07T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160158&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울백제어린이박물관"
+    },
+    {
+      "id": "seoul-culture-160259",
+      "place": "museum-서울아트책보고",
+      "title": "[서울아트책보고] 큐레이션 서가 5기 [선물을 고르는 기분]",
+      "audience": "",
+      "start": "2026-11-17T00:00:00+09:00",
+      "end": "2027-02-28T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160259&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울아트책보고"
+    },
+    {
+      "id": "seoul-culture-160328",
+      "place": "museum-청계천박물관",
+      "title": "[청계천박물관] 도시의 경계, 중랑천",
+      "audience": "",
+      "start": "2026-11-17T00:00:00+09:00",
+      "end": "2027-03-28T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160328&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "청계천박물관"
+    },
+    {
+      "id": "seoul-culture-160585",
+      "place": "library-yangcheon-central-lib",
+      "title": "[양천문화재단] 내가 사는 이곳이 그림이었다! - 겸재 정선이 본 옛 양천",
+      "audience": "",
+      "start": "2026-11-26T00:00:00+09:00",
+      "end": "2027-01-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160585&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "양천중앙도서관"
+    },
+    {
+      "id": "seoul-culture-160303",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] 특별기획전 [겉은 바삭하게, 속은 과학으로]",
+      "audience": "",
+      "start": "2026-11-27T00:00:00+09:00",
+      "end": "2027-05-30T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160303&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
+    },
+    {
       "id": "dongjak-program-6322",
       "place": "library-dongjak-solbat",
       "title": "솔밭공작소 <카메라의 눈으로 바라보기>",
@@ -311,6 +683,18 @@
       "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=56&category_idx=0&teach_idx=6322",
       "provider": "dongjak",
       "allDay": false
+    },
+    {
+      "id": "seoul-culture-160531",
+      "place": "museum-서울식물원",
+      "title": "[서울식물원] 정원지원실 기획전 「초록, 속」 12월 [베란다 캠핑]",
+      "audience": "",
+      "start": "2026-12-01T00:00:00+09:00",
+      "end": "2027-02-28T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160531&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울식물원"
     },
     {
       "id": "dongjak-program-6315",
@@ -346,6 +730,18 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-160225",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] MarsQuake! 미스터리 실험실",
+      "audience": "",
+      "start": "2026-12-05T00:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160225&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
+    },
+    {
       "id": "dongjak-program-6328",
       "place": "library-dongjak-saemteo",
       "title": "[12월]책짝꿍 : 책 읽어주세요",
@@ -355,6 +751,42 @@
       "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=33&category_idx=0&teach_idx=6328",
       "provider": "dongjak",
       "allDay": false
+    },
+    {
+      "id": "seoul-culture-160512",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] 2026 일상실험실: 실험 체험 프로그램 (12월)",
+      "audience": "",
+      "start": "2026-12-06T00:00:00+09:00",
+      "end": "2026-12-27T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160512&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
+    },
+    {
+      "id": "seoul-culture-160526",
+      "place": "museum-서울로봇인공지능과학관",
+      "title": "[서울로봇인공지능과학관] 안데르센 인사이드 아웃: 로봇과 동화의 만남",
+      "audience": "",
+      "start": "2026-12-11T00:00:00+09:00",
+      "end": "2027-09-30T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160526&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울로봇인공지능과학관"
+    },
+    {
+      "id": "seoul-culture-160587",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] (가족 대상 과정) 내 손 안의 과학, 겨울을 담다",
+      "audience": "",
+      "start": "2026-12-19T00:00:00+09:00",
+      "end": "2027-01-22T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160587&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
     },
     {
       "id": "kids-program-11649",
@@ -820,6 +1252,18 @@
       "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=57&category_idx=0&teach_idx=6355",
       "provider": "dongjak",
       "allDay": false
+    },
+    {
+      "id": "seoul-culture-160153",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] 과학교양 진로 북토크: 과학 공학과 애니메이션을 연결하다",
+      "audience": "",
+      "start": "2026-12-20T00:00:00+09:00",
+      "end": "2026-12-20T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160153&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
     },
     {
       "id": "kids-program-11653",
@@ -1299,6 +1743,18 @@
       "provider": "seoul-kids",
       "allDay": false,
       "venue": "서울형 키즈카페 금천구 시흥2동 노리뜰점"
+    },
+    {
+      "id": "seoul-culture-160305",
+      "place": "museum-국립국악원",
+      "title": "첩첩산맥 : 소리의 지형도",
+      "audience": "",
+      "start": "2026-12-22T00:00:00+09:00",
+      "end": "2026-12-23T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160305&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "국립국악원"
     },
     {
       "id": "kids-program-12361",
@@ -3123,6 +3579,18 @@
       "allDay": false
     },
     {
+      "id": "seoul-culture-160099",
+      "place": "museum-국립국악원",
+      "title": "2026 송년음악회 [One Voice, One Dream]",
+      "audience": "",
+      "start": "2026-12-26T00:00:00+09:00",
+      "end": "2026-12-26T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160099&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "국립국악원"
+    },
+    {
       "id": "kids-program-12019",
       "place": "kids-kc_083",
       "title": "EVA 액막이 도어벨 만들기",
@@ -4605,6 +5073,18 @@
       "venue": "서울형 키즈카페 중랑구 망우본동점(중랑실내놀이터 양원)"
     },
     {
+      "id": "seoul-culture-160529",
+      "place": "museum-한양도성박물관",
+      "title": "[한양도성박물관] 2026년 한양도성박물관 [겨울방학 교육 프로그램]",
+      "audience": "",
+      "start": "2027-01-06T00:00:00+09:00",
+      "end": "2027-02-04T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160529&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "한양도성박물관"
+    },
+    {
       "id": "kids-program-12302",
       "place": "kids-kc_030",
       "title": "키즈 요가교실(기관 이용 대상)",
@@ -4856,6 +5336,30 @@
       "venue": "서울형 키즈카페 중랑구 면목5동점 (중랑실내놀이터 늘푸른공원점)"
     },
     {
+      "id": "seoul-culture-160517",
+      "place": "museum-서울생활사박물관",
+      "title": "[서울생활사박물관] 2027년 겨울방학 교육 우리는 박물관 학예연구사(중학생)",
+      "audience": "",
+      "start": "2027-01-11T00:00:00+09:00",
+      "end": "2027-01-26T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160517&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울생활사박물관"
+    },
+    {
+      "id": "seoul-culture-160514",
+      "place": "museum-서울시립과학관",
+      "title": "[서울시립과학관] 2027 겨울방학 교육 프로그램 [겨울방학] 특강",
+      "audience": "",
+      "start": "2027-01-12T00:00:00+09:00",
+      "end": "2027-01-22T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160514&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울시립과학관"
+    },
+    {
       "id": "kids-program-11417",
       "place": "kids-kc_091",
       "title": "놀이코칭 프로그램",
@@ -4902,6 +5406,18 @@
       "provider": "seoul-kids",
       "allDay": false,
       "venue": "서울형 키즈카페 중랑구 망우본동점(중랑실내놀이터 양원)"
+    },
+    {
+      "id": "seoul-culture-160520",
+      "place": "museum-서울생활사박물관",
+      "title": "[서울생활사박물관] 2027년 겨울방학 교육 프로그램 [조각조각 가족이야기 엮기]",
+      "audience": "",
+      "start": "2027-01-13T00:00:00+09:00",
+      "end": "2027-01-22T23:59:00+09:00",
+      "source": "https://culture.seoul.go.kr/culture/culture/cultureEvent/view.do?cultcode=160520&menuNo=200110",
+      "provider": "seoul-culture",
+      "allDay": true,
+      "venue": "서울생활사박물관"
     },
     {
       "id": "kids-program-12303",
