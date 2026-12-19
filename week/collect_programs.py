@@ -297,8 +297,15 @@ def main():
         return (*result,[dict(n,published=n["posted"]) for n in get_notices(at)])
     available.append(("kids-notices",board))
     from posters import enrich,carry_cached,prepare_engine
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    from book_discoveries import update_book_discoveries
+    book_previous=remote.get("bookRecommendations")
+    if not isinstance(book_previous,dict) or book_previous.get("version")!=1:
+        seed_path=WEEK.parent/"books"/"discoveries-seed.json"
+        try: book_previous=json.loads(seed_path.read_text(encoding="utf-8"))
+        except (OSError,ValueError): book_previous={}
+    with ThreadPoolExecutor(max_workers=6) as pool:
         engine=pool.submit(prepare_engine)
+        books_job=pool.submit(update_book_discoveries,book_previous)
         jobs=[(key,pool.submit(fn,now)) for key,fn in available]
     for key,job in jobs:
         try:
@@ -314,7 +321,15 @@ def main():
                 new["events"].extend(e for e in previous["events"] if e["provider"]==key and datetime.fromisoformat(e["end"])>now)
             else:
                 new["sources"][key]={"checked":now.date().isoformat(),"places":[],"scanned":0,"unmatched":0,"notices":[],"stale":True,"unavailable":True,"attemptedAt":now.isoformat(timespec="seconds")}
-    if not successes: raise SystemExit("No successful sources; snapshot left unchanged")
+    try:
+        book_snapshot=books_job.result()
+        new["bookRecommendations"]=book_snapshot
+        for key,status in book_snapshot.get("sourceStatus",{}).items():
+            print(f"book-recommendations {key}: {status.get('state','unknown')}, {status.get('new',0)} new, {status.get('total',0)} accumulated")
+    except Exception as e:
+        print(f"book-recommendations: retaining previous snapshot ({type(e).__name__})",file=sys.stderr)
+        new["bookRecommendations"]=book_previous
+    if not successes: raise SystemExit("No successful program sources; snapshot left unchanged")
     distinct={}
     # Keep the detailed official program when a verified blog duplicates its same occurrence URL.
     for e in reversed(new["events"]):

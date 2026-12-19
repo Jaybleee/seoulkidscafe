@@ -4,6 +4,22 @@ let branchSlug=params.get('library')||'';
 const branchSelect=$('branch-choice'), branchPane=$('branch-picks'), branchPrograms=$('branch-programs');
 const branchStatus=$('branch-status'), branchResults=$('branch-list');
 let branchControl=null,branchWork=null;
+const collectionUrl='https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json';
+let discoveryFeed=null;
+const getJson=(u,timeout)=>fetch(u,{credentials:'omit',signal:AbortSignal.timeout(timeout)}).then(r=>r.ok?r.json():null).catch(()=>null);
+const discoveryReady=Promise.all([getJson('./discoveries-seed.json',3500),getJson(collectionUrl,4500)])
+ .then(([seed,remote])=>{
+   const live=remote?.bookRecommendations;
+   const byLibrary={},sourceStatus={...seed?.sourceStatus,...live?.sourceStatus};
+   for(const slug of Object.keys(libraries)){
+    const found=new Map();
+    for(const item of [...normalizeDiscoveries(seed,slug),...normalizeDiscoveries(live,slug)])
+      found.set(recKey(item.title),item);
+    byLibrary[slug]=[...found.values()];
+   }
+   discoveryFeed={version:1,byLibrary,sourceStatus};
+ });
+
 for(const [slug,info] of Object.entries(libraries)){const option=el('option',info.name);option.value=slug;branchSelect.append(option)}
 function branchAction(label,href){const a=el('a',label);a.href=href;return a}
 function branchSetup(){
@@ -18,16 +34,40 @@ function branchSetup(){
  $('return-week').hidden=params.get('from')!=='week';
  if(isFromWeek())$('return-week').href=weekLink('',true);
  branchControl?.abort();const button=$('check-picks');button.disabled=false;button.textContent='대출 가능한 추천책 확인';branchStatus.textContent='';branchResults.replaceChildren();
+ renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,matched:0,seen:new Set(),errors:0}:null;
- if(branch)branchStatus.textContent='추천 후보 '+branchWork.picks.length+'권 중 이 도서관에서 대출 가능한 책을 찾아요.';
+ if(branch){
+  const fresh=normalizeDiscoveries(discoveryFeed,branchSlug);
+  const update=discoveryFeed?.sourceStatus?.[branchSlug]?.checkedAt||discoveryFeed?.sourceStatus?.[branchSlug]?.checked||'';
+  branchStatus.textContent='추천 후보 '+branchWork.picks.length+'권 중 대출 가능한 책을 찾아요.'+
+    (fresh.length?' · 신착 누적 '+fresh.length+'권'+(/^\d{4}-\d{2}-\d{2}/.test(update)?' · '+update.slice(0,10)+' 확인':''):'');
+ }
+
 }
+
+function renderFresh(slug){
+ const panel=$('fresh-panel'),list=$('fresh-list'),more=$('fresh-more');
+ const fresh=mergeCandidates(normalizeDiscoveries(discoveryFeed,slug),[],knownIndex(localStorage));
+ panel.hidden=!fresh.length;
+ $('fresh-title').textContent='신착 후보 '+fresh.length+'권 보기';
+ list.replaceChildren();let index=0;
+ function append(){
+  for(const b of fresh.slice(index,index+6)){
+   const li=el('li','','rec-entry'),t=el('button',b.title);t.type='button';t.onclick=()=>openSearch(b.query||b.title,b);
+   tagRecommendationRow(li,b);li.append(t,recommendationReason(b));list.append(li);
+  }
+  index+=6;more.hidden=index>=fresh.length;
+ }
+ more.onclick=append;if(fresh.length)append();
+}
+
 function isFromWeek(){return params.get('from')==='week'}
 branchSelect.addEventListener('change',()=>{
  const next=new URL(location.href);branchSlug=branchSelect.value;
  if(branchSlug)next.searchParams.set('library',branchSlug);else next.searchParams.delete('library');
  history.replaceState(null,'',next);branchSetup();
  if(results.childElementCount&&q.value.trim())$('search').requestSubmit();
- else if(branchSlug)checkBranchPicks();
+ else if(branchSlug){const slug=branchSlug;discoveryReady.then(()=>{if(slug===branchSlug&&!branchResults.children.length){branchSetup();checkBranchPicks()}})}
 });
 const fallbackReasons={
  '수박 수영장':'수박 한 통이 수영장이 되는 상상놀이. 그림 속에서 물놀이하는 모습을 찾아보며 읽기 좋아요.',
@@ -40,13 +80,12 @@ const fallbackReasons={
  '불편한 편의점':'편의점을 오가는 사람들의 이야기가 짧은 장으로 이어져 틈틈이 읽기 좋아요.'
 };
 function branchCandidates(slug){
- const all=recoPools.flat();
- if(slug==='english-maru')return englishBranchPicks.slice();
+ const all=recoPools.flat(),fresh=normalizeDiscoveries(discoveryFeed,slug),index=knownIndex(localStorage);
+ if(slug==='english-maru')return mergeCandidates(fresh,englishBranchPicks,index);
  const starter=Object.entries(fallbackReasons).map(([title,reason])=>({...all.find(x=>x.title===title),title,reason}));
  const mixed=[], order=[3,4,0,2,1], max=Math.max(...recoPools.map(lane=>lane.length));
  for(let i=0;i<max;i++)for(const lane of order)if(recoPools[lane][i])mixed.push(recoPools[lane][i]);
- const seen=new Set();
- return [...starter,...mixed].filter(b=>{const key=catalogKey(b.title);if(!key||seen.has(key))return false;seen.add(key);return true});
+ return mergeCandidates(fresh,[...starter,...mixed],index);
 }
 function directLinkFor(row,preferred=''){
  const slug=preferred||Object.keys(libraries).find(key=>branchMatch(row.name,libraries[key]))||'';
@@ -56,29 +95,37 @@ function directLinkFor(row,preferred=''){
  return stateLink('대출 가능',target.href,[row.title,row.name,explanation].filter(Boolean).join(' '));
 }
 $('check-picks').addEventListener('click',checkBranchPicks);
+function writeBranchStatus(work,running){
+ const count=branchResults.children.length;
+ const lead=count?'대출 가능 '+count+'권':running?'대출 가능 여부 확인 중':'이번까지 확인한 후보에서 대출 가능한 책을 찾지 못했어요.';
+ const fresh=normalizeDiscoveries(discoveryFeed,branchSlug).length;
+ branchStatus.textContent=lead+' · 후보 '+work.next+'/'+work.picks.length+'권'+(fresh?' · 신착 누적 '+fresh+'권':'')+(work.errors?' · 일부 조회 실패':'')+(running?' · 더 확인 중':'');
+}
 async function checkBranchPicks(){
  const slug=branchSlug,branch=selectedLibrary(slug);if(!branch||!branchWork)return;
  if(branchWork.next>=branchWork.picks.length)branchSetup();
- const work=branchWork;branchControl?.abort();const ctrl=branchControl=new AbortController();
+ const work=branchWork;
+ const tried=new Set(work.picks.slice(0,work.next).map(b=>recKey(b.title)));
+ work.picks=[...work.picks.slice(0,work.next),...branchCandidates(slug).filter(b=>!tried.has(recKey(b.title)))];
+ if(!work.picks.length){branchStatus.textContent='이미 읽었거나 소장한 책을 제외하니 남은 추천 후보가 없어요.';return;}
+branchControl?.abort();const ctrl=branchControl=new AbortController();
  const signal=ctrl.signal,btn=$('check-picks');
  const end=Math.min(work.next+(work.next===0?8:12),work.picks.length),initial=work.next;
  btn.disabled=true;btn.textContent='대출 확인 중…';
- const status=running=>{
-  const lead=work.matched?'대출 가능 '+work.matched+'권':running?'대출 가능 여부 확인 중':'이번까지 확인한 후보에서 대출 가능한 책을 찾지 못했어요.';
-  branchStatus.textContent=lead+' · 후보 '+work.next+'/'+work.picks.length+'권'+(work.errors?' · 일부 조회 실패':'')+(running?' · 더 확인 중':'');
- };
+ const status=running=>writeBranchStatus(work,running);
  const clicked=new Set();
  const tasks=Array.from({length:2},async()=>{while(work.next<end&&!signal.aborted){
   const book=work.picks[work.next++];
   try{
+   if(recommendationHidden(book))continue;
    const res=await fetch(apiRoot+'/api/dongjak?'+new URLSearchParams({q:book.query||book.title,branch:slug,page:1}),{signal,credentials:'omit'});
    if(!res.ok)throw Error('catalog');
    const data=await res.json(),hit=borrowable(data.books,branch,book);
-   if(!hit||signal.aborted||work.seen.has(book.title))continue;
+   if(!hit||signal.aborted||work.seen.has(book.title)||recommendationHidden(book))continue;
    work.seen.add(book.title);work.matched++;
    const li=el('li','','branch-book'),title=el('button',book.title);title.type='button';title.onclick=()=>openSearch(book.query||book.title,{...book,isbn:hit.isbn||book.isbn});
    const a=directLinkFor(hit,slug);
-   li.append(title,a||el('span','대출 가능'),recommendationReason(book));branchResults.append(li);
+   tagRecommendationRow(li,{...book,isbn:hit.isbn||book.isbn});li.append(title,a||el('span','대출 가능'),recommendationReason({...book,isbn:hit.isbn||book.isbn}));branchResults.append(li);
   }catch{if(!signal.aborted)work.errors++}
   finally {if(!signal.aborted){clicked.add(book.title);status(clicked.size<end-initial)}}
  }});
@@ -87,7 +134,10 @@ async function checkBranchPicks(){
  btn.disabled=false;btn.textContent=work.next<work.picks.length?'대출 가능한 책 더 찾기':'처음부터 다시 확인';
  status(false);
 }
-branchSetup();
+branchSetup();setUpKnown();
 const incoming=new URLSearchParams(location.hash.slice(1)).get('q');
 if(incoming){q.value=incoming.slice(0,120);$('search').requestSubmit()}
-else if(branchSlug)checkBranchPicks();
+else if(branchSlug)discoveryReady.then(()=>{if(!branchControl&&branchSlug){branchSetup();checkBranchPicks()}});
+
+
+discoveryReady.then(()=>{if(branchSlug)renderFresh(branchSlug)});

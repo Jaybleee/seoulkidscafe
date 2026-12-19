@@ -101,3 +101,14 @@ test('set-ISBN catalog detail preserves the official query and exposes the indiv
   assert.equal(x.books[0].detail.isbn,'9788993242300세트 9791158360375');
  }finally{globalThis.fetch=original}
 });
+
+test('read and owned books are excluded from old and fresh recommendations without changing shelf',async()=>{
+ const {EXCLUSIONS_KEY,SHELF_KEY,knownIndex,mergeCandidates,normalizeDiscoveries}=await import('./preferences.mjs');
+ const values={ [SHELF_KEY]:{books:[{title:'Goodnight Moon',stage:'done'},{title:'다음에 읽을 책',stage:'want'},{title:'수박 수영장',owned:true}]},
+  [EXCLUSIONS_KEY]:[{title:'Dear Zoo',reason:'read',isbn:'9781416947370'}] };
+ const store={getItem:key=>JSON.stringify(values[key])};
+ const fresh=normalizeDiscoveries({version:1,byLibrary:{'english-maru':[{title:'Goodnight moon'},{title:'Dear Zoo'},{title:'A New Book',reason:'공식 신착 목록에 올라온 책입니다.'}]}},'english-maru');
+ const pool=mergeCandidates(fresh,[{title:'수박 수영장'},{title:'다음에 읽을 책'},{title:'Another Zoo',isbn:'9781416947370'}],knownIndex(store));
+ assert.deepEqual(pool.map(b=>b.title),['A New Book','다음에 읽을 책']);
+ assert.equal(values[SHELF_KEY].books.length,3);
+});

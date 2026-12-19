@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "byLibrary": {
+    "english-maru": [
+      {
+        "title": "You're my little cutie pie",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "author": "by Nicola Edwards ; illustrated by Natalie Marshall",
+        "isbn": "9781667204598",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087220&isbn=9781667204598&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "See, Touch, Feel : Busy Book",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "query": "See, Touch, Feel",
+        "author": "by Priddy Books",
+        "isbn": "9781684495337",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087221&isbn=9781684495337&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Mickey and the Dinosaur",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Jerrod Maruyama ; The Disney Storybook Art Team",
+        "isbn": "9781503761704",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087229&isbn=9781503761704&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "I am calm",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "author": "by Lisa Edwards ; illustrated by Sandhya Prabhat",
+        "isbn": "9780063068414",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087230&isbn=9780063068414&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Woody Goes Back to School",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "illustrated by Jerrod Maruyama",
+        "isbn": "9781503762503",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087235&isbn=9781503762503&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Say Thank you!",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by John Townsend ; illustrated by Carolyn Scrace",
+        "isbn": "9781913337964",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087236&isbn=9781913337964&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "(The)Goody",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "text illustrated by Lauren Child",
+        "isbn": "9781408347591",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087238&isbn=9781408347591&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "(The) turtle who turned the tide",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Rachel Bright ; illustrated by Jim Field",
+        "isbn": "9781408366455",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087240&isbn=9781408366455&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Oodles of Poodles",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "author": "by Rachel Morrisroe ; illustrated by Aysha Awwad",
+        "isbn": "9781444972764",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087242&isbn=9781444972764&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "What a Bottom! : Terrific Tales of Mighty Bums",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "What a Bottom!",
+        "author": "by Saskia Gwinn ; illustrated by Lee Cosgrove",
+        "isbn": "9781444979718",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087249&isbn=9781444979718&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Did You Fart?",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Claudia Boldt",
+        "isbn": "9781510232440",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087243&isbn=9781510232440&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "This is the Girl",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Robert Starling",
+        "isbn": "9781408373163",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087246&isbn=9781408373163&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Wee Puffling",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Meg Mclaren",
+        "isbn": "9781444974638",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087251&isbn=9781444974638&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Mazy the Movie Star : On Stage",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "Mazy the Movie Star",
+        "author": "by Isla Fisher ; illustrated by Paula Bowles",
+        "isbn": "9781801300742",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087241&isbn=9781801300742&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Thoughts from a Quiet Bench",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Kes Gray ; illustrated by Nila Aye",
+        "isbn": "9781444972030",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087258&isbn=9781444972030&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Emily vs gravity",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Isabel Thomas ; illustrated by Rosalind Beardshaw",
+        "isbn": "9781526365637",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087253&isbn=9781526365637&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Where Did She Go?",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Cariad Lloyd ; illustrated by Tom Percival",
+        "isbn": "9781444970951",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087261&isbn=9781444970951&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Auntie's Bangles : A moving, lyrical picture book about love and loss",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "Auntie's Bangles",
+        "author": "by Dean Atta ; Alea Marley",
+        "isbn": "9781408370735",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087254&isbn=9781408370735&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Meet the Moods : How to understand your feelings",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "Meet the Moods",
+        "author": "by Agatha Morse ; illustrated by Gemma Correll",
+        "isbn": "9781444975765",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087248&isbn=9781444975765&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "What If?",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Britta Teckentrup",
+        "isbn": "9781408359747",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087247&isbn=9781408359747&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "We Can Be Mermaids",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Lanisha Butterfield ; illustrated by Raissa Figueroa",
+        "isbn": "9781444975895",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087250&isbn=9781444975895&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "101 Ways to Eat Your Veg",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Imogen Foster ; illustrated by Tony Neal",
+        "isbn": "9781444972948",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087259&isbn=9781444972948&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Piper the Puppy Visits her Grandparents",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Beth Hughes",
+        "isbn": "9781526384300",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087257&isbn=9781526384300&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Ten Little Vikings",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "author": "by Michael Brownlow ; illustrated by Simon Rickerty",
+        "isbn": "9781408370575",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087245&isbn=9781408370575&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Duck delivers...cake!",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Tom Tinn-Disbury",
+        "isbn": "9781444976359",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087244&isbn=9781444976359&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Ug want hug",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "author": "by Nancy Leschnikoff",
+        "isbn": "9781444980318",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087255&isbn=9781444980318&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Tiger's perfectly different day",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Alison Murray",
+        "isbn": "9781408369784",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087256&isbn=9781408369784&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Chick",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Flora Lily ; illustrated by Tim Budgen",
+        "isbn": "9781526365781",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087260&isbn=9781526365781&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Bluey : Perfect",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "Bluey",
+        "author": "by Penguin Young Readers Licenses",
+        "isbn": "9780593888971",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087227&isbn=9780593888971&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Merry Christmas, Red Truck",
+        "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "아기 보드북",
+        "author": "by Kersten Hamilton ; illustrated by Valeria Petrone",
+        "isbn": "9780593528426",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087228&isbn=9780593528426&menu_idx=16&manageCode=MC&booktype=BOOK"
+      },
+      {
+        "title": "Mixed Rice",
+        "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "by Dipti Sarkar Sophie",
+        "isbn": "9781952692949",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000086784&isbn=9781952692949&menu_idx=16&manageCode=MC&booktype=BOOK"
+      }
+    ],
+    "kys": [
+      {
+        "title": "엄마가 도망갔다",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "소복이 지음",
+        "isbn": "9791199605367",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025040&isbn=9791199605367&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "금요일의 호두과자",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "신순재 글 ; 소복이 그림",
+        "isbn": "9791193152485",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025023&isbn=9791193152485&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "셋 더하기 하나는 넷",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "페페 마에스트로 글 ; 네레아 페레스 그림 ; 유아가다 옮김",
+        "isbn": "9788983097514",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025076&isbn=9788983097514&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "소원송편 : 보름달 대작전 : 김지현 그림책",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "소원송편",
+        "author": "김지현 글·그림",
+        "isbn": "9788955828580",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025048&isbn=9788955828580&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "숲속 재봉사와 바느질 가게 : 최향랑 그림책",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "숲속 재봉사와 바느질 가게",
+        "author": "최향랑 지음",
+        "isbn": "9788936429713",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024990&isbn=9788936429713&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "고흥 유자 호랑이 : 백유연 그림책",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "고흥 유자 호랑이",
+        "author": "백유연 지음",
+        "isbn": "9788901300788",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025016&isbn=9788901300788&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "조선 사탕 가게",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "최윤혜 지음",
+        "isbn": "9791165704544",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025030&isbn=9791165704544&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "태몽의 비밀",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "권민조 글·그림",
+        "isbn": "9791199588943",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025002&isbn=9791199588943&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "너의 엄마가 되려고",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "김지수 씀 ; 박서우 그림",
+        "isbn": "9791124575673",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025006&isbn=9791124575673&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "코끼리 ㄱㄴㄷ? : 안정은 그림책",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "코끼리 ㄱㄴㄷ?",
+        "author": "안정은 지음",
+        "isbn": "9791192102542",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025080&isbn=9791192102542&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "아빠 거북의 전설",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "이현영 지음",
+        "isbn": "9791159956089",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025009&isbn=9791159956089&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "가을 숲에서 다람쥐를 만났어",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "천은진 글·그림",
+        "isbn": "9791174578112",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025074&isbn=9791174578112&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "안녕, 버섯",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "이수 글·그림",
+        "isbn": "9788925568508",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024983&isbn=9788925568508&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "끝없는 포옹 : 김민경 그림책",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "query": "끝없는 포옹",
+        "author": "김민경 지음",
+        "isbn": "9791188172184",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024997&isbn=9791188172184&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "안 무서운 부두 인형 부",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "양은봉 글·그림",
+        "isbn": "9791124271162",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024971&isbn=9791124271162&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "추수 좀 하는 고양이 루이",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "의자 글·그림",
+        "isbn": "9791124979013",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024976&isbn=9791124979013&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "낙엽이 속닥속닥",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "한태희 글·그림",
+        "isbn": "9788930261883",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025041&isbn=9788930261883&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "가을 노래가 보여요",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "명수정 지음",
+        "isbn": "9791193279199",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025012&isbn=9791193279199&menu_idx=16&manageCode=MK&booktype=BOOK"
+      },
+      {
+        "title": "고양이가 좋아하는 바구니, 고구니",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "이미나 지음",
+        "isbn": "9788943318734",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025063&isbn=9788943318734&menu_idx=16&manageCode=MK&booktype=BOOK"
+      }
+    ],
+    "kkamangdol": [
+      {
+        "title": "일기 쓰고 싶은 날",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "니시카타 타쿠시 글·그림 ; 김소연 옮김",
+        "isbn": "9788996622406",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=KM0000045967&isbn=9788996622406&menu_idx=16&manageCode=ML&booktype=BOOK"
+      },
+      {
+        "title": "달려도 될까?",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "글·그림: 오하나",
+        "isbn": "9791191667851",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=KM0000045963&isbn=9791191667851&menu_idx=16&manageCode=ML&booktype=BOOK"
+      },
+      {
+        "title": "(빙글빙글 오묘하고 신비로운) 안경 여행",
+        "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+        "addedAt": "2026-12-19",
+        "label": "도서관 유아 신착",
+        "audience": "유아 그림책",
+        "author": "박기연 글·그림",
+        "isbn": "9791196458539",
+        "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=KM0000045965&isbn=9791196458539&menu_idx=16&manageCode=ML&booktype=BOOK"
+      }
+    ]
+  },
+  "sourceStatus": {
+    "english-maru": {
+      "state": "ok",
+      "checkedAt": "2026-12-19T15:59:47+09:00",
+      "new": 31,
+      "total": 31
+    },
+    "kys": {
+      "state": "ok",
+      "checkedAt": "2026-12-19T15:59:47+09:00",
+      "new": 19,
+      "total": 19
+    },
+    "kkamangdol": {
+      "state": "ok",
+      "checkedAt": "2026-12-19T15:59:47+09:00",
+      "new": 3,
+      "total": 3
+    }
+  }
+}

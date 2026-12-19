@@ -47,11 +47,17 @@ function recommendationReason(book){
  const summary=el('summary','추천 이유');summary.setAttribute('aria-label',book.title+' 추천 이유');
  const copy=el('p',book.reason||'함께 읽으며 그림과 이야기를 나누기 좋은 책이에요.');
  if(book.label||book.author)box.append(summary,copy,el('p',[book.label,book.author].filter(Boolean).join(' · '),'why-source'));else box.append(summary,copy);
+ const actions=el('div','','known-actions');
+ for(const [label,reason] of [['이미 읽었어요','read'],['집에 있어요','owned']]){
+  const button=el('button',label);button.type='button';
+  button.onclick=()=>recordKnown(book,reason);actions.append(button);
+ }
+ box.append(actions);
  return box;
 }
 function renderRecommendations(){
  const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');list.replaceChildren();
- const byLane=pickRecommendationBatch(recoPools,seenHistory,4);
+ const byLane=pickRecommendationBatch(recoPools.map(pool=>pool.filter(b=>!recommendationHidden(b))),seenHistory,4);
  const recKey=b=>b.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  pastReco=[byLane.map(items=>items.map(recKey)),...seenHistory].slice(0,3);
  try{localStorage.setItem('nearby-rotation-v4',JSON.stringify(pastReco))}catch{}
@@ -64,15 +70,15 @@ function renderRecommendations(){
   function insert(items){
    for(const b of items){const li=el('li','','rec-entry'),title=el('button',b.title,'rec-book');
     title.type='button';title.onclick=()=>{q.value=b.query||b.title;if(b.isbn)openSearch(b.query||b.title,b);else $('search').requestSubmit()};
-    li.append(title,recommendationReason(b));
+    tagRecommendationRow(li,b);li.append(title,recommendationReason(b));
     if(tail===header&&header===list.lastChild)list.append(li);else tail.after(li);tail=li;
    }
   }
   insert(picks);
-  const hasMore=()=>recoPools[lane].some(b=>!shown.has(recKey(b)));
+  const hasMore=()=>recoPools[lane].some(b=>!shown.has(recKey(b))&&!recommendationHidden(b));
   more.hidden=!hasMore();
   more.onclick=()=>{
-   const added=[];for(const b of recoPools[lane]){const key=recKey(b);if(shown.has(key))continue;shown.add(key);added.push(b);if(added.length===4)break}
+   const added=[];for(const b of recoPools[lane]){const key=recKey(b);if(shown.has(key)||recommendationHidden(b))continue;shown.add(key);added.push(b);if(added.length===4)break}
    insert(added);more.hidden=!hasMore();
   };
  }

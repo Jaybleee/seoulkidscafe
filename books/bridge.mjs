@@ -10,7 +10,7 @@ export function branchMatch(name,branch){
 }
 export function bookMatch(title,bookTitle){
   const normalize=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
-  return normalize(String(title||'').split(/[:：=＝]/)[0])===normalize(bookTitle);
+  return normalize(String(title||'').split(/[:：=＝]/)[0])===normalize(String(bookTitle||'').split(/[:：=＝]/)[0]);
 }
 export function borrowable(books,branch,book){
   return books.find(row=>row.direct==='yes'&&branchMatch(row.name,branch)&&
