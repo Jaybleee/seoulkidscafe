@@ -1,0 +1,54 @@
+/* Pass path to a local @electric-sql/pglite/dist directory to run. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+const dist=resolve(process.argv[2]);
+const {PGlite}=await import(pathToFileURL(resolve(dist,"index.js")));
+const {pgcrypto}=await import(pathToFileURL(resolve(dist,"contrib/pgcrypto.js")));
+const db=new PGlite({extensions:{pgcrypto}});
+await db.exec(`
+ create role anon; create role authenticated; create schema auth;
+ create table auth.users(id uuid primary key);
+ create function auth.uid() returns uuid language sql stable as
+ 'select nullif(current_setting(''request.jwt.claim.sub'',true),'''')::uuid';
+ insert into auth.users values ('00000000-0000-0000-0000-000000000001'),
+ ('00000000-0000-0000-0000-000000000002'),('00000000-0000-0000-0000-000000000003');
+`);
+await db.exec(await readFile(new URL("./family.sql",import.meta.url),"utf8"));
+const user=async n=>db.exec(`reset role; set request.jwt.claim.sub='00000000-0000-0000-0000-00000000000${n}'; set role authenticated`);
+const val=async(sql,params)=> (await db.query("select "+sql+" as value",params)).rows[0].value;
+await db.exec("set role anon");
+await assert.rejects(db.query("select public.week_family_read()"),/permission denied/);
+await user(1);
+assert.equal((await val("public.week_family_create()")).connected,true);
+await val("public.week_family_set('place','library-1',true)");
+const token=(await val("public.week_family_invite()")).token;
+assert.match(token,/^[0-9a-f]{64}$/);
+await user(3);
+assert.equal((await val("public.week_family_read()")).connected,false);
+await assert.rejects(db.query("select * from week_private.favorite"),/permission denied/);
+await assert.rejects(db.query("select public.week_family_set('place','library-1',false)"),/not_connected/);
+await user(2);
+assert.deepEqual((await val("public.week_family_join($1)",[token])).items,[{kind:"place",id:"library-1"}]);
+await val("public.week_family_import($1::jsonb)",[JSON.stringify([{kind:"event",id:"event-1"},{kind:"place",id:"library-1"}])]);
+await user(3);
+await assert.rejects(db.query("select public.week_family_join($1)",[token]),/invalid_invite/);
+await user(1);
+assert.equal((await val("public.week_family_read()")).items.length,2);
+await val("public.week_family_set('event','event-1',false)");
+await user(2);
+assert.deepEqual((await val("public.week_family_read()")).items,[{kind:"place",id:"library-1"}]);
+const expired=(await val("public.week_family_invite()")).token;
+await db.exec("reset role; update week_private.invite set expires_at=now()-interval '1 minute'");
+await user(3);
+await assert.rejects(db.query("select public.week_family_join($1)",[expired]),/invalid_invite/);
+await user(2);
+await val("public.week_family_leave()");
+await user(1);
+assert.equal((await val("public.week_family_read()")).devices,1);
+await val("public.week_family_leave()");
+await db.exec("reset role");
+assert.equal(await val("(select count(*) from week_private.favorite)"),0);
+await db.close();
+console.log("Passed: scoped reads/writes, unauthenticated denial, one-use and expired invites, union import, sync, and safe cleanup.");
