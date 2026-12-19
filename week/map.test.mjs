@@ -18,7 +18,7 @@ test("official SDK waits for callback, loads once, and reports late authorizatio
  const url=new URL(scripts[0].src);
  assert.equal(url.origin+url.pathname,"https://oapi.map.naver.com/openapi/v3/maps.js");
  assert.equal(url.searchParams.get("ncpKeyId"),"mock-id-only-no-network");
- const maps={Map:class{},LatLng:class{},Marker:class{},Event:{}};
+ const maps={Map:class{},LatLng:class{},Marker:class{},Size:class{},Event:{}};
  win.naver={maps};
  win[url.searchParams.get("callback")]();
  assert.equal(await p,maps);
@@ -57,4 +57,15 @@ test("adapter renders and reuses pins, returns chosen place and cleans up",()=>{
  assert.equal(all[1].map,null);
  adapter.focus(a);assert.equal(map.zoom,15);assert.equal(map.pos.lng,127);
  adapter.destroy();assert.equal(removed.length,2);assert.ok(map.destroyed&&host.cleared);
+});
+
+test("Naver callback can fire before the final constructors are exported",async()=>{
+ const {doc,scripts}=mockDoc(),win={};
+ const pending=createNaverLoader(win,doc).load("mock-id-only-no-network");
+ const callback=new URL(scripts[0].src).searchParams.get("callback");
+ win.naver={maps:{Event:{}}};
+ win[callback]();
+ const maps=Object.assign(win.naver.maps,{Map:class{},LatLng:class{},Marker:class{},Size:class{}});
+ scripts[0].onload();
+ assert.equal(await pending,maps);
 });

@@ -4,7 +4,7 @@ const endpoint="https://oapi.map.naver.com/openapi/v3/maps.js";
 const center=[37.54,126.98];
 const failure=code=>Object.assign(new Error(code),{code});
 
-export function createNaverLoader(win,doc,timeout=7000){
+export function createNaverLoader(win,doc,timeout=12000){
  const listeners=new Set();
  let ready,authError;
  return {
@@ -21,16 +21,20 @@ export function createNaverLoader(win,doc,timeout=7000){
      settled=true;
      clearTimeout(timer);
      script.onerror=null;
+     script.onload=null;
      if(error){script.remove();reject(error)}else resolve(maps);
     };
     const timer=setTimeout(()=>finish(failure("timeout")),timeout);
-    const callback="__kidsWeekNaverMapsReady";
-    win[callback]=()=>{
+    const callback="kidsWeekNaverMapsReady";
+    const inspect=()=>{
      const maps=win.naver?.maps;
      if(authError)finish(authError);
-     else if(!maps?.Map||!maps.LatLng||!maps.Marker||!maps.Event)finish(failure("sdk-unavailable"));
-     else finish(null,maps);
+     else if(maps?.Map&&maps.LatLng&&maps.Marker&&maps.Event&&maps.Size)finish(null,maps);
     };
+    // Some SDK builds invoke the callback while the SDK file is still executing.
+    // Give the remaining exports a chance to attach before testing readiness.
+    win[callback]=()=>queueMicrotask(inspect);
+    script.onload=inspect;
     win.navermap_authFailure=()=>{
      if(authError)return;
      authError=failure("auth-failed");

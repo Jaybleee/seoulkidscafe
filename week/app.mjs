@@ -39,6 +39,8 @@ async function mapPage(){
  const fallback=err=>{
   if(!isCurrent())return;
   map?.destroy();map=null;host.hidden=true;
+  status.dataset.mapState=err?.code||"initialization-error";
+  if(!err?.code) console.warn("네이버지도 초기화 오류:",err?.message);
   status.textContent=err?.code==="missing-client-id"
    ?"내장 네이버지도는 아직 연결되지 않았어요. 장소를 검색한 뒤 상세의 네이버지도를 열 수 있어요."
    :"내장 네이버지도를 불러오지 못했어요. 장소를 검색한 뒤 상세의 네이버지도를 열 수 있어요.";
