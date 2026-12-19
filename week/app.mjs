@@ -8,7 +8,7 @@ const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return 
 const F=read(FAVORITES_KEY), E=read("kidsWeekEventFavorites");
 const save=(k,set)=>{try{localStorage.setItem(k,JSON.stringify([...set]));return true}catch{return false}};
 let places=[...placesExtra], loaded=false,failed=0,kind="전체",q="",only=false,tab="",pick="",map=null,mapEpoch=0,timer,listLimit=12,savedMode="장소",eventMode="",eventLimit=8;
-let programData={sources:{},events:[]};
+let programData={sources:{},events:[]},programReady=false;
 const find=id=>places.find(x=>x.id===id);
 const allEvents=()=>programData.sources.dongjak?programData.events:[...snapshot.events,...programData.events];
 const upcoming=()=>availableEvents(allEvents());
@@ -39,8 +39,8 @@ function placeBox(p){return '<article class="place"><div class="between"><div><s
 function empty(t){return '<div class="empty">'+t+'</div>'}
 function week(){
  const ps=places.filter(p=>F.has(p.id)),mode=eventMode||(ps.length?"관심 기관":"전체"),ev=upcoming().filter(e=>mode==="전체"||F.has(e.place));
- return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span>'+ev.length+'개</span></div><div class="row program-filters" role="group" aria-label="프로그램 범위">'+["전체","관심 기관"].map(x=>chip("eventfilter",x,mode===x)).join("")+'</div>'+
- (ev.length?'<div class="cards">'+ev.slice(0,eventLimit).map(eventCard).join("")+'</div>'+(ev.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty(ps.length?"저장한 기관에서 확인된 새 일정이 없어요.":"관심 기관을 저장하면 여기에 일정이 모여요."))+
+ return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span>'+(programReady?ev.length+'개':'불러오는 중…')+'</span></div><div class="row program-filters" role="group" aria-label="프로그램 범위">'+["전체","관심 기관"].map(x=>chip("eventfilter",x,mode===x)).join("")+'</div>'+
+ (!programReady?empty("공식 프로그램을 불러오는 중이에요.") : ev.length?'<div class="cards">'+ev.slice(0,eventLimit).map(eventCard).join("")+'</div>'+(ev.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty(ps.length?"저장한 기관에서 확인된 새 일정이 없어요.":"관심 기관을 저장하면 여기에 일정이 모여요."))+
  '</section><section class="section"><div class="secthead"><h2>관심 기관</h2><span>'+ps.length+'곳</span></div>'+
  (ps.length?ps.map(placeBox).join(""):'<div class="links"><button class="quiet" data-openmap>지도에서 찾기</button><button class="quiet" data-jump="library-dongjak-english-maru">동작영어마루도서관</button></div>')+
  '<p class="note">연결된 공식 목록 기준입니다. 최신 접수는 공식 사이트에서 확인해 주세요.</p></section>';
@@ -141,7 +141,7 @@ const promises=Promise.allSettled(sources.map(async src=>{const json=await fetch
 const seed=fetchJson("./programs.json?v=2").catch(()=>null);
 const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){
- programData=data;
+ programReady=true;programData=data;
  if(tab==="map"){if(!dlg.open)focusPlace(find(pick),{pan:false})}else if(!dlg.open)render();
 }
 seed.then(data=>refreshPrograms(combineFeeds(data,null)));
