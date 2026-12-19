@@ -41,6 +41,16 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .rec-list .rec-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start}.rec-list .rec-pair:has(.rec-trigger:only-child){grid-template-columns:minmax(0,1fr)}.rec-trigger.rec-entry{display:flex;justify-content:space-between;gap:4px;text-align:left;min-width:0;width:100%;height:44px;color:var(--ink);font-weight:680;font-size:.825rem;padding:3px 7px;min-height:44px}.rec-trigger .item-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rec-trigger::after{content:"＋";font-size:.74rem;color:var(--green);flex:none}.rec-trigger[aria-expanded=true]::after{content:"−"}.rec-drawer{grid-column:1/-1;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 8px 2px}.rec-drawer-title{font-size:.83rem;line-height:1.2;margin:0 0 3px;overflow-wrap:anywhere}.rec-drawer p{font-size:.82rem;line-height:1.4;padding:0 0 3px}.rec-drawer .why-source{font-size:.73rem;color:var(--dim)}.rec-drawer .known-actions,.inline-reason .known-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:0;margin:1px 0}.rec-drawer .known-actions button,.branch-picks .compact-branch-row .known-actions button{min-height:37px;min-width:0;border:0;background:none;justify-content:center;white-space:nowrap;color:var(--green);font-size:.75rem;padding:0 2px;line-height:1.15}
 
 .rec-list .rec-pair:not(:has(.rec-trigger)){display:none}
+@media(max-width:600px){
+ .searchbar{margin:5px 0 4px;gap:6px}
+ .searchbar input,.searchbar button.search-submit,.branch-row select,.branch-row>a{min-height:38px}
+ .searchbar input{font-size:1rem}
+ .rec-top,.rec-top button{min-height:32px}
+ .rec-list .rec-lane,.rec-lane .rec-lane-more{min-height:29px}
+ .rec-list,.rec-list .rec-pair{gap:3px}
+ .rec-list .rec-trigger.rec-entry{min-height:34px;height:34px;border-radius:7px;padding:2px 7px}
+ .rec-drawer .known-actions button,.branch-picks .compact-branch-row .known-actions button{min-height:34px}
+}
 </style><body><main>
 <header><h1><a href="../" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><span class="plain-nav" aria-current="page">나의 도서관</span></header>
 <nav class="tabs" role="tablist" aria-label="나의 도서관"><button id="t-log" role="tab" aria-controls="panel">🔖 독서록</button><button id="t-shelf" role="tab" aria-controls="panel">📚 소장 도서</button><button id="t-goal" role="tab" aria-controls="panel">🎯 독파 챌린지</button></nav>
