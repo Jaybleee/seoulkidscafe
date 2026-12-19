@@ -198,3 +198,13 @@ test('hiding a recommendation fills the same slot without rotating other books',
  hidden.add('H');sandbox.withdrawRecommendation({title:'H'});
  assert.deepEqual(visible(),['A','C','D','Z']);
 });
+
+test('marking a saved book as owned keeps its reading stage, notes, and completion date',async()=>{
+ const {SHELF_KEY,libraryMark}=await import('./preferences.mjs');
+ const old={id:'saved-1',title:'함께 읽는 책',author:'작가',owned:false,stage:'done',finish:'2026-12-19',note:'그림 감상'};
+ let storage=JSON.stringify({books:[old],goals:{2026:20}});
+ const medium={getItem:k=>k===SHELF_KEY?storage:null,setItem:(_k,v)=>{storage=v}};
+ const after=libraryMark(medium,old,'owned');
+ assert.deepEqual([after.id,after.owned,after.stage,after.finish,after.note],['saved-1',true,'done','2026-12-19','그림 감상']);
+ assert.equal(JSON.parse(storage).books.length,1);
+});

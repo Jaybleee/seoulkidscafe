@@ -46,7 +46,7 @@ export function mergeCandidates(fresh,familiar,index){
 }
 
 export function libraryMark(storage,book,stage){
- if(!['want','done'].includes(stage))return null;
+ if(!['want','done','owned'].includes(stage))return null;
  const trim=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
  const title=trim(book.title,180),author=trim(book.author,100);
  if(!recKey(title))return null;
@@ -57,7 +57,7 @@ export function libraryMark(storage,book,stage){
  const old=i>=0?books[i]:null;
  const resolved=stage==='done'?'done':old?.stage||'want';
  const entry={...(old||{id:crypto.randomUUID(),owned:false,finish:'',note:''}),
-   title:old?.title||title,author:old?.author||author,isbn:old?.isbn||isbn,stage:resolved,fromRecommendation:true};
+   title:old?.title||title,author:old?.author||author,isbn:old?.isbn||isbn,stage:resolved,owned:stage==='owned'||old?.owned===true,fromRecommendation:true};
  if(i>=0)books[i]=entry;else books.unshift(entry);
  storage.setItem(SHELF_KEY,JSON.stringify({...data,books,goals:data.goals||{}}));
  return entry;

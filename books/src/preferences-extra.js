@@ -1,5 +1,5 @@
 let feedbackTimer;
-function recommendationHidden(book){return isKnown(book,knownIndex(localStorage))}
+function recommendationHidden(book){return isKnown(book,knownIndex(localStorage))||isKnown(book,familyKnown)}
 function tagRecommendationRow(row,book){row.dataset.recKey=recKey(book.title);row.dataset.recIsbn=book.isbn||'';}
 function withdrawRecommendation(book){
  for(const row of [...document.querySelectorAll('.branch-book,.rec-entry')]){
@@ -33,14 +33,31 @@ function recordKnown(book,reason){
  recommendationFeedback('추천에서 뺐어요.',{label:'되돌리기',click:()=>undoHidden(book)});
  return true;
 }
-function saveToMyLibrary(book,stage){
+function rememberShared(snapshot){
+ familyKnown=new Set((snapshot?.items||[]).flatMap(b=>[recKey(b.title),b.isbn]).filter(Boolean));
+}
+async function saveToMyLibrary(book,stage){
  try{
-  const saved=libraryMark(localStorage,book,stage);if(!saved)return false;
+  const shared=await finderFamilyClient?.readBooks();let saved;
+  if(shared?.connected){
+   const old=shared.items.find(b=>book.isbn&&b.isbn?book.isbn===b.isbn:
+    recKey(b.title)===recKey(book.title)&&(!book.author||!b.author||recKey(b.author)===recKey(book.author)));
+   const next={...old,title:old?.title||book.title,author:old?.author||book.author,isbn:old?.isbn||(old?"":book.isbn),
+    stage:stage==='done'?'done':old?.stage||'want',owned:stage==='owned'||old?.owned===true};
+   if(stage==='done'&&!old?.finish){
+    const today=new Date();next.finish=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+   }
+   const result=await finderFamilyClient.setBook(next,true,{replace:!!old});
+   if(!result.connected)throw Error('not_connected');rememberShared(result);saved=next;
+  }else{
+   saved=libraryMark(localStorage,book,stage);if(!saved)return false;
+  }
   withdrawRecommendation(book);
-  recommendationFeedback(saved.stage==='done'?'내 독서록에 읽은 책으로 저장했어요.':saved.stage==='reading'?'읽는 중 목록에 있어요.':'내 독서록에 관심책으로 담았어요.',
-   {label:'목록 보기',href:'./library/?stage='+saved.stage});
+  const destination=shared?.connected?'가족 책장':'이 기기의 책장';
+  recommendationFeedback(destination+'에 '+(stage==='owned'?'소장 도서로':saved.stage==='done'?'완독한 책으로':saved.stage==='reading'?'읽는 중으로':'관심책으로')+' 저장했어요.',
+   {label:'목록 보기',href:'./library/'+(stage==='owned'?'?tab=shelf':'?stage='+saved.stage)});
   return true;
- }catch{recommendationFeedback('내 독서록에 저장하지 못했어요.');return false}
+ }catch{recommendationFeedback('책장에 저장하지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.');return false}
 }
 function updateKnownAdmin(){
  const panel=$('known-admin'),root=$('known-list');root.replaceChildren();

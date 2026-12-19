@@ -51,9 +51,9 @@ function recommendationBody(book,withSearch=false,onDismiss){
  for(const [short,accessible,reason] of [['책 정보','책 정보 보기','search'],['관심책','관심책에 담기','want'],['읽었어요','이미 읽었어요','done'],['관심 없음','관심 없어요','uninterested']]){
   if(reason==='search'&&!withSearch)continue;
   const button=el('button',short);button.type='button';button.setAttribute('aria-label',accessible);
-  button.onclick=()=>{
+  button.onclick=async()=>{
    if(reason==='search'){q.value=book.query||book.title;if(book.isbn)openSearch(book.query||book.title,book);else $('search').requestSubmit();}
-   else if(reason==='uninterested'?recordKnown(book,reason):saveToMyLibrary(book,reason))onDismiss?.();
+   else if(reason==='uninterested'?recordKnown(book,reason):await saveToMyLibrary(book,reason))onDismiss?.();
   };actions.append(button);
  }
  block.append(actions);return block;
@@ -123,12 +123,12 @@ function renderRecommendations(){
 }
 if($('rec-list'))renderRecommendations();$('rec-more').onclick=renderRecommendations;
 function dongjakForm(term,label='동작구 검색 결과 열기'){const f=el('form');f.method='POST';f.action=catalog.split('?')[0];f.target='_blank';f.rel='noopener noreferrer';const params={menu_idx:'111',viewPage:'1',search_type:'L_TITLE',search_type2:'L_TITLE',search_text:term,booktype:'BOOK'};for(const [name,value] of [...Object.entries(params),...catalogCodes.map(code=>['libraryCodes',code])]){const i=el('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}const go=el('button',label);go.type='submit';go.className='quiet-action';f.append(go);return f}
-function saveBook(b){
+function saveBook(b,stage='want'){
  if(typeof saveToMyLibrary!=='function'){
   const link=el('a','책장에 담기','quiet-action');link.href='/library#'+new URLSearchParams({title:b.title||b.isbn||'',author:b.author||'',isbn:b.isbn||''});return link
  }
- const a=el('button','관심책에 담기','quiet-action');a.type='button';
- a.onclick=()=>{if(saveToMyLibrary(b,'want')){a.textContent='책장에 담겼어요';a.disabled=true}};
+ const a=el('button',stage==='owned'?'소장 표시':'관심책에 담기','quiet-action');a.type='button';
+ a.onclick=async()=>{a.disabled=true;if(await saveToMyLibrary(b,stage)){a.textContent=stage==='owned'?'소장 표시됨':'책장에 담겼어요'}else a.disabled=false};
  return a
 }
 const nearbyLoanNames=new Set(['상도2동 작은도서관','노량진1동 작은도서관']);
@@ -185,7 +185,7 @@ function renderLoans(root,rows,requested){
   if(link){
    const control=link.matches('form')?link.querySelector('button'):link;
    control.textContent=actions[type];control.setAttribute('aria-label',actions[type]+' ('+branch.name+')');
-   const tools=el('div','','loantools');tools.append(link,saveBook(group));panel.append(tools);
+   const tools=el('div','','loantools');tools.append(link,saveBook(group),saveBook(group,'owned'));panel.append(tools);
   }
   panel.append(el('p',type==='transfer'?'받을 도서관을 공식 화면에서 선택하세요. 여기서는 신청되지 않아요.':
    type==='direct'?'확인한 소장 상태입니다. 방문 전 공식 화면에서 다시 확인하세요.':'신청은 공식 화면에서 마무리하세요. 여기서는 예약되지 않아요.','sub'));
@@ -194,7 +194,7 @@ function renderLoans(root,rows,requested){
  for(const [key,g] of groups){
   const box=el('details','','loangroup'),head=el('summary',[g.title,g.author,g.isbn?'ISBN '+g.isbn:'',g.branches.size+'곳'].filter(Boolean).join(' · '));
   box.dataset.edition=key;box.open=expanded.has(key);box.append(head);
-  const bar=el('div','','loantools');bar.append(saveBook(g));box.append(bar);
+  const bar=el('div','','loantools');bar.append(saveBook(g),saveBook(g,'owned'));box.append(bar);
   const table=el('table','','loan-table'),cols=el('colgroup');for(const c of ['', 'short','short','medium','medium'])cols.append(el('col','',c));
   const thead=el('thead'),thRow=el('tr'),tb=el('tbody');
   for(const title of ['도서관','대출','예약','상호대차','무인예약']){const th=el('th',title,title==='도서관'?'name-head':'');th.scope='col';thRow.append(th)}
