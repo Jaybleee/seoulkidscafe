@@ -1,5 +1,5 @@
 import {placesExtra,snapshot} from "./config.mjs";
-import {mountMap} from "./map.mjs";
+import {mountMap} from "./map.mjs?v=mobile-1";
 import {FAVORITES_KEY,sources,convert,hasPin,filtered,naverLink,availableEvents} from "./model.mjs";
 const root=document.querySelector("#main"), dlg=document.querySelector("#dialog"),detail=document.querySelector("#detail"),toast=document.querySelector("#toast");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -31,14 +31,14 @@ function showMapList(draw=true){
 }
 function focusPlace(p,{pan=true,scroll=false}={}){if(!p)return;pick=p.id;const box=document.querySelector("#selected");if(!box)return;box.innerHTML=placeBox(p);if(pan&&hasPin(p))map?.focus(p);if(scroll)box.scrollIntoView({block:"nearest",behavior:"smooth"})}
 async function mapPage(){
- root.innerHTML='<div class="pagehead"><h1>지도에서 찾기</h1><p class="sub">장소 이름이나 자치구로 찾아보세요.</p></div><div class="filterbox"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구"><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+chip("only","즐겨찾기",only)+'</div></div><div id="actual-map" class="mapbox" hidden role="region" aria-label="기관 위치 지도"></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="selected" class="section"></div><div class="listhead"><h2>장소 목록</h2><span class="meta" id="results-count"></span></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more>더 보기</button>';
- const input=document.querySelector("#query"),host=document.querySelector("#actual-map"),status=document.querySelector("#map-status"),epoch=++mapEpoch;
+ root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구"><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+chip("only","즐겨찾기",only)+'</div></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="selected" class="section"></div><div class="listhead"><h2>장소 목록</h2><span class="meta" id="results-count"></span></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more>더 보기</button>';
+ const input=document.querySelector("#query"),host=document.querySelector("#actual-map"),frame=document.querySelector("#map-frame"),status=document.querySelector("#map-status"),epoch=++mapEpoch;
  input.value=q;input.addEventListener("input",()=>{q=input.value;listLimit=12;showMapList()});
  map=null;showMapList(false);focusPlace(find(pick),{pan:false});
  const isCurrent=()=>epoch===mapEpoch;
  const fallback=err=>{
   if(!isCurrent())return;
-  map?.destroy();map=null;host.hidden=true;
+  map?.destroy();map=null;frame.hidden=true;
   status.dataset.mapState=err?.code||"initialization-error";
   if(!err?.code) console.warn("네이버지도 초기화 오류:",err?.message);
   status.textContent=err?.code==="missing-client-id"
@@ -46,7 +46,7 @@ async function mapPage(){
    :"내장 네이버지도를 불러오지 못했어요. 장소를 검색한 뒤 상세의 네이버지도를 열 수 있어요.";
  };
  try{
-  const m=await mountMap(host,p=>{if(isCurrent())focusPlace(p,{pan:false,scroll:true})},{onFailure:fallback,isCurrent});
+  const m=await mountMap(host,p=>{if(isCurrent())focusPlace(p,{pan:false,scroll:true})},{onFailure:fallback,isCurrent,viewport:frame});
   if(!m)return;
   map=m;host.hidden=false;status.textContent=m.name;map.refresh();showMapList();focusPlace(find(pick));
  }catch(err){fallback(err)}

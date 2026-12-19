@@ -69,3 +69,26 @@ test("Naver callback can fire before the final constructors are exported",async(
  scripts[0].onload();
  assert.equal(await pending,maps);
 });
+
+test("map resize reads independent frame, not the SDK-mutated surface",()=>{
+ const sizes=[];
+ let observer, refresh;
+ const original=globalThis.ResizeObserver;
+ globalThis.ResizeObserver=class {constructor(fn){refresh=fn}observe(node){observer=node}disconnect(){}};
+ try{
+  const frame={clientWidth:356,clientHeight:360};
+  const host={clientWidth:356,clientHeight:360,replaceChildren(){}};
+  const maps={
+   Map:class {setSize(s){sizes.push([s.w,s.h]);host.clientWidth=s.w-2;host.clientHeight=s.h-2}destroy(){}},
+   Size:class {constructor(w,h){Object.assign(this,{w,h})}},
+   LatLng:class {}, Event:{}
+  };
+  const adapter=createMapAdapter(maps,host,()=>{},frame);
+  assert.equal(observer,frame);
+  adapter.refresh();refresh();refresh();
+  assert.deepEqual(sizes,[[356,360]]);
+  frame.clientWidth=326;refresh();refresh();
+  assert.deepEqual(sizes,[[356,360],[326,360]]);
+  adapter.destroy();
+ } finally {globalThis.ResizeObserver=original}
+});
