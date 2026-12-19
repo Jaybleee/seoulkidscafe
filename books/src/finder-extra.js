@@ -38,8 +38,8 @@ function branchSetup(){
  branchPrograms.setAttribute('aria-label',branch?branch.name+' 프로그램 보기':'이번 주 아이랑 프로그램 보기');
  branchPane.hidden=!branch;
  $('branch-title').textContent=branch?branch.name+'에서 빌릴 책':'';
- $('return-week').hidden=params.get('from')!=='week';
- if(isFromWeek())$('return-week').href=weekLink('',true);
+ const weekNav=document.querySelector('.suite-link--week');
+ if(weekNav&&params.get('from')==='week')weekNav.href=weekLink('',true);
  branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
  renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,target:0,seen:new Set(),errors:0}:null;
@@ -94,7 +94,6 @@ function renderFresh(slug){
  more.onclick=append;append();
 }
 
-function isFromWeek(){return params.get('from')==='week'}
 branchSelect.addEventListener('change',()=>{
  if(branchSelect.value===bookView.branch)return;
  visitBookView({...bookView,branch:branchSelect.value});
