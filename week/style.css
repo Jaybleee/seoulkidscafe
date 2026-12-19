@@ -216,3 +216,12 @@ nav .nav-label{display:inline-flex;justify-content:center;align-items:center;gap
 nav a[aria-current=page] .nav-label{background:var(--soft);color:var(--green)}
 nav svg{width:15px;height:15px}
 .shell{padding-bottom:calc(var(--nav-height) + 4px + env(safe-area-inset-bottom))}
+
+/* Keep the tab controls keyboard-reachable even when temporarily off-screen. */
+nav{transition:transform 170ms ease-out}
+html.tabs-hidden nav{transform:translate(-50%,100%);pointer-events:none}
+html.tabs-hidden nav:has(:focus-visible){transform:translate(-50%,0);pointer-events:auto}
+html.tabs-hidden .selection{bottom:env(safe-area-inset-bottom)}
+html.tabs-hidden #toast{bottom:calc(9px + env(safe-area-inset-bottom))}
+html.tabs-hidden body:has(main.has-selection) #toast{bottom:calc(190px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}

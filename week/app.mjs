@@ -1,3 +1,4 @@
+import {autoHideTabs} from "./scroll-tabs.mjs";
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
 import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=5";
@@ -404,6 +405,7 @@ window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 window.addEventListener("storage",ev=>{if(ev.key===FAVORITES_KEY&&!family.connected){F.clear();for(const id of read(FAVORITES_KEY))F.add(id);if(tab==="map"){if(only&&pick&&!F.has(pick))clearPlace();showMapList(only);focusPlace(find(pick),{pan:false})}else render()}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
+autoHideTabs(document.querySelector("nav"));
 if(sync){
  void refreshFamily();
  window.addEventListener("focus",()=>void refreshFamily());
