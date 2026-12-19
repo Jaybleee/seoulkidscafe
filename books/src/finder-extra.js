@@ -103,12 +103,12 @@ function branchCandidates(slug){
  for(let i=0;i<max;i++)for(const lane of order)if(recoPools[lane][i])mixed.push(recoPools[lane][i]);
  return mergeCandidates(fresh,[...starter,...mixed],index);
 }
-function directLinkFor(row,preferred=''){
+function directLinkFor(row,preferred='',label='대출 가능'){
  const slug=preferred||Object.keys(libraries).find(key=>branchMatch(row.name,libraries[key]))||'';
  const target=directLoanLink(row,catalogCodes,slug);
  if(!target)return null;
  const explanation=target.kind==='detail'?'공식 소장 상세':'공식 도서관 검색 결과';
- return stateLink('대출 가능',target.href,[row.title,row.name,explanation].filter(Boolean).join(' '));
+ return stateLink(label,target.href,[row.title,row.name,explanation].filter(Boolean).join(' '));
 }
 $('check-picks').addEventListener('click',checkBranchPicks);
 function writeBranchStatus(work,running){
