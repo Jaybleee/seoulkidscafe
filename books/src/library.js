@@ -1,12 +1,12 @@
 import {themeCss} from './theme.js';
-export const libraryPage=String.raw`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>나의 도서관</title><style>
+export const libraryPage=String.raw`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>가족 책장</title><style>
 ${themeCss}
 body{background:var(--paper);color:var(--ink);line-height:1.43}
 h2,h3,p,form{margin:0}h2{font-size:1.125rem;line-height:1.25;letter-spacing:-.04em}h3{font-size:.9375rem}
 a,button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}a{color:var(--green);text-underline-offset:2px}
 button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;gap:4px;padding:4px 8px;border:1px solid var(--control);border-radius:7px;background:var(--soft);color:var(--green);font-size:.8125rem;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
 .primary{min-height:40px;background:#18476a;border-color:#18476a;color:#fff;font-size:.875rem;padding:0 12px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 10px}
 .tabs button{min-width:0;min-height:40px;padding:4px 2px;letter-spacing:-.03em;border-color:var(--line);font-size:clamp(.72rem,3.3vw,.86rem)}
 .tabs button[aria-selected=true]{background:#18476a;border-color:#18476a;color:#fff}
 .panel{border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
@@ -24,25 +24,25 @@ form{display:grid;gap:7px}label{display:block;font-size:.8125rem;font-weight:680
 input,textarea,select{width:100%;min-width:0;color:var(--ink);background:var(--paper);border:1px solid var(--control);padding:6px 8px;border-radius:8px}input,select{min-height:40px}
 input[type=checkbox]{min-height:0}input[type=number]{max-width:210px}#panel form button{justify-self:start}
 [hidden]{display:none!important}dialog{width:min(100% - 24px,450px);max-height:calc(100% - 32px);padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--control);border-radius:11px}
-dialog::backdrop{background:#12233377}progress{width:100%;accent-color:var(--green)}
+.family-help{margin:6px 0;line-height:1.45}.family-tools{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}.family-tools button,.family-tools a{min-height:44px}.tabs button{font-size:clamp(.72rem,3vw,.87rem);padding-inline:3px;white-space:nowrap}dialog::backdrop{background:#12233377}progress{width:100%;accent-color:var(--green)}
 .shelf-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(6.8rem,auto);gap:5px;margin-top:5px}.shelf-tools input,.shelf-tools select{min-height:38px;font-size:.87rem}.entry .controls{display:flex;gap:6px;flex-wrap:wrap}.entry .controls button,.entry .controls a{min-height:40px}.score{font-size:1.55rem;font-weight:750;margin:2px 0 6px}.notice{margin-top:5px;white-space:pre-line}
 </style><body><main>
-<header><h1><a href="/" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><span class="plain-nav" aria-current="page">나의 도서관</span></header>
-<nav class="tabs" role="tablist" aria-label="나의 도서관"><button id="t-log" role="tab" aria-controls="panel">🔖 독서록</button><button id="t-shelf" role="tab" aria-controls="panel">📚 소장 도서</button><button id="t-goal" role="tab" aria-controls="panel">🎯 독파 챌린지</button></nav>
-<section id="panel" class="panel" role="tabpanel"></section><p id="msg" class="notice" role="status"></p><footer class="sub">기록은 이 브라우저에만 저장돼요. 다른 기기와는 동기화되지 않아요.</footer>
+<header><h1><a href="/" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><span class="plain-nav" aria-current="page">가족 책장</span></header>
+<nav class="tabs" role="tablist" aria-label="가족 책장과 개인 기록"><button id="t-family" role="tab" aria-controls="panel">가족 책장</button><button id="t-log" role="tab" aria-controls="panel">독서록</button><button id="t-shelf" role="tab" aria-controls="panel">소장 도서</button><button id="t-goal" role="tab" aria-controls="panel">독파 챌린지</button></nav>
+<section id="panel" class="panel" role="tabpanel"></section><p id="msg" class="notice" role="status"></p><footer class="sub">가족에 공유하기 전에는 책 기록과 메모가 이 브라우저에만 저장돼요. 독파 목표는 가족에게 공유되지 않아요.</footer>
 <dialog id="edit" aria-labelledby="editorTitle"><div class="toolbar"><h2 id="editorTitle">책 기록</h2><button id="cancel" type="button">닫기</button></div><form id="bookform"><label>제목 <input id="title" maxlength="180" required></label><label>저자 <input id="author" maxlength="100"></label><label>ISBN <input id="isbn" maxlength="13" inputmode="numeric" pattern="[0-9]{10}|[0-9]{13}"></label><label>독서 상태 <select id="stage"><option value="want">읽고 싶어요</option><option value="reading">읽는 중</option><option value="done">완독</option></select></label><label>완독일 <input type="date" id="finish"></label><label>메모 <textarea id="note" rows="3" maxlength="3000"></textarea></label><label><input style="width:auto" id="owned" type="checkbox"> 소장 도서에 표시</label><button class="primary" type="submit">저장</button></form></dialog></main>
 <script>
-const $=id=>document.getElementById(id), keys=['log','shelf','goal'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
+const $=id=>document.getElementById(id), keys=['family','log','shelf','goal'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
 let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
-const pane=$('panel'), dlg=$('edit');let current='log',filter='all',editing=null,shelfQuery='',shelfSort='recent';
-const stageFromLink=new URLSearchParams(location.search||'').get('stage');if(Object.hasOwn(stages,stageFromLink))filter=stageFromLink;
+const pane=$('panel'), dlg=$('edit');let current='family',filter='all',editing=null,shelfQuery='',shelfSort='recent';
+const stageFromLink=new URLSearchParams(location.search||'').get('stage');if(Object.hasOwn(stages,stageFromLink)){current='log';filter=stageFromLink}
 const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
 function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
 function button(s,f,c){const b=el('button',s,c);b.type='button';b.onclick=f;return b}
 function anchor(s,h){const a=el('a',s,'button');a.href=h;return a}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(db));return true}catch{$('msg').textContent='이 브라우저에서 저장이 막혀 있어요.';return false}}
 function day(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function change(k){current=k;filter='all';render()}
+function change(k){current=k;filter='all';render();if(k==='family'&&!familyBusy)void refreshFamilyBooks()}
 keys.forEach((k,i)=>{const t=$('t-'+k);t.onclick=()=>change(k);t.onkeydown=e=>{let n=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:-1;if(n>=0){e.preventDefault();change(keys[n]);$('t-'+keys[n]).focus()}}});
 function openBook(book={},owned=false){editing=book.id||null;$('editorTitle').textContent=editing?'책 기록 수정':'책 담기';for(const k of ['title','author','isbn','note'])$(k).value=book[k]||'';$('stage').value=book.stage||'want';$('finish').value=book.finish||'';$('owned').checked=book.owned??owned;$('finish').disabled=$('stage').value!=='done';dlg.showModal();$('title').focus()}
 $('stage').onchange=()=>{$('finish').disabled=$('stage').value!=='done';if(!$('finish').disabled&&!$('finish').value)$('finish').value=day()};
@@ -95,12 +95,14 @@ function renderShelfList(list){
   if(b.stage!=='done'){const action=button('오늘 완독',()=>moveShelfBook(b,'done',list));action.setAttribute('aria-label',b.title+' 오늘 완독으로 표시');ct.append(action)}
   if(b.stage==='want'){const action=button('읽기 시작',()=>moveShelfBook(b,'reading',list));action.setAttribute('aria-label',b.title+' 읽기 시작');ct.append(action)}
   ct.append(loan,button('수정',()=>openBook(b)));
+  const share=button('가족에 공유·업데이트',()=>void reviewShare(b));share.setAttribute('aria-label',b.title+' 가족에 공유 또는 업데이트');ct.append(share);
   box.append(ct);list.append(box);
  }
 }
 function render(){
  for(const k of keys){const t=$('t-'+k);t.setAttribute('aria-selected',String(k===current));t.tabIndex=k===current?0:-1}pane.setAttribute('aria-labelledby','t-'+current);pane.replaceChildren();
  const head=el('div','','toolbar');pane.append(head);
+ if(current==='family'){renderFamilyBooks(head);return}
  if(current==='goal'){
   const year=new Date().getFullYear();head.append(el('h2','올해의 독파 목표'));
   const done=db.books.filter(b=>b.stage==='done'&&String(b.finish).startsWith(year+'-')).length, goal=Number(db.goals[year])||0;
@@ -113,6 +115,81 @@ function render(){
  if(db.books.length)pane.append(shelfTools(list));
  pane.append(list);renderShelfList(list);
 }
+const familyConnection=typeof shelfFamilyClient==='undefined'?null:shelfFamilyClient;
+let familyState={connected:false,devices:0,items:[]},familyPhase=familyConnection?'loading':'unavailable',familyBusy=false;
+const familySettings='../../week/#saved';
+function setFamilyMessage(value){$('msg').textContent=value}
+function rerenderFamily(){if(current==='family')render()}
+async function refreshFamilyBooks(){
+ if(!familyConnection||familyBusy)return;
+ familyBusy=true;familyPhase='loading';rerenderFamily();
+ try{familyState=await familyConnection.readBooks();familyPhase=familyState.connected?'connected':'unconnected'}
+ catch{familyPhase='offline'}
+ finally{familyBusy=false;rerenderFamily()}
+}
+function sharedFields(b){
+ return {title:tidy(b.title).slice(0,180),author:tidy(b.author).slice(0,100),
+  isbn:/^\d{10}(?:\d{3})?$/.test(b.isbn||'')?b.isbn:'',
+  stage:Object.hasOwn(stages,b.stage)?b.stage:'want',owned:b.owned===true,
+  finish:/^\d{4}-\d{2}-\d{2}$/.test(b.finish||'')?b.finish:'',
+  note:String(b.note||'').trim().slice(0,3000)}
+}
+function sharedMatch(a,b){
+ if(a.isbn&&b.isbn)return a.isbn===b.isbn;
+ return tidy(a.title).toLowerCase()===tidy(b.title).toLowerCase()&&tidy(a.author).toLowerCase()===tidy(b.author).toLowerCase()
+}
+async function shareChange(book,saved,replace=false){
+ if(!familyConnection||familyBusy||!familyState.connected)return;
+ familyBusy=true;rerenderFamily();
+ try{
+  familyState=await familyConnection.setBook(sharedFields(book),saved,{replace});
+  familyPhase=familyState.connected?'connected':'unconnected';
+  setFamilyMessage(!familyState.connected?'가족 연결이 끊겨 변경하지 못했어요.':saved?(replace?'가족 책장의 기록을 업데이트했어요.':'가족 책장에 공유했어요.'):'가족 책장에서만 뺐어요. 개인 기록은 그대로예요.');
+ }catch{familyPhase='offline';setFamilyMessage('변경을 확인하지 못했어요. 다시 확인해 주세요.')}
+ finally{familyBusy=false;rerenderFamily()}
+}
+async function reviewShare(book){
+ if(familyBusy)return;
+ if(!familyConnection){setFamilyMessage('이 화면에서는 가족 연결을 사용할 수 없어요.');return}
+ if(familyPhase!=='connected')await refreshFamilyBooks();
+ if(!familyState.connected||familyPhase!=='connected'){setFamilyMessage('가족 책장 탭에서 연결 상태를 확인해 주세요. 공유하지 않았어요.');return}
+ const fields=sharedFields(book),existing=familyState.items?.some(b=>sharedMatch(b,fields));
+ const question=existing?'가족 책장에 있는 「'+fields.title+'」의 공유 기록을 이 기기의 기록으로 바꿀까요?':'가족 책장에 「'+fields.title+'」을(를) 공유할까요?';
+ const detail='제목·저자·ISBN, 독서 상태, 소장 여부, 완독일과 메모를 연결된 가족 기기에서 볼 수 있어요.';
+ if(!confirm(question+'\n\n'+detail))return;
+ await shareChange(fields,true,Boolean(existing))
+}
+function renderFamilyBooks(head){
+ head.append(el('h2','가족 책장'));
+ const tools=el('div','','family-tools');pane.append(tools);
+ if(familyConnection){
+  const refresh=button(familyBusy?'확인 중…':'다시 확인',()=>void refreshFamilyBooks());refresh.disabled=familyBusy;tools.append(refresh);
+ }
+ const status=el('p','','sub family-help');status.setAttribute('role','status');pane.append(status);
+ if(familyPhase==='loading'){status.textContent='이 기기의 가족 연결과 공유 목록을 확인 중이에요.';return}
+ if(familyPhase==='unconnected'||familyPhase==='unavailable'){
+  status.textContent=familyPhase==='unconnected'?'이 브라우저는 가족 목록에 연결되지 않았어요.':'이 화면에서는 가족 연결을 사용할 수 없어요.';
+  tools.append(anchor('가족 연결 설정',familySettings));return
+ }
+ if(familyPhase==='offline'){
+  status.textContent='연결이 지연되거나 오프라인이에요. 아래 목록은 마지막으로 확인한 내용이며 변경할 수 없어요.';
+ }else{
+  status.textContent='가족 '+familyState.devices+'대 연결 · 공유한 책 '+(familyState.items?.length||0)+'권';
+ }
+ pane.append(el('p','내 독서록이나 소장 도서에서 ‘가족에 공유’를 누른 책만 여기에 보여요. 제목·저자·ISBN과 공유할 때의 독서 상태·소장 여부·완독일·메모를 볼 수 있어요. 개인 기록을 바꿔도 공유본은 자동 변경되지 않아요.','sub family-help'));
+ const list=el('div','','list');pane.append(list);
+ const items=Array.isArray(familyState.items)?familyState.items:[];
+ if(!items.length){list.append(el('p',familyPhase==='offline'?'이 화면에서 확인된 목록이 아직 없어요.':'공유한 책이 아직 없어요.','placeholder'));if(familyPhase==='connected')tools.append(button('독서록에서 골라 공유',()=>change('log')));return}
+ for(const b of items){
+  const box=el('article','','entry'),controls=el('div','','controls'),loan=anchor('빌릴 곳 찾기','../#'+new URLSearchParams({q:/^97[89]\d{10}$/.test(b.isbn||'')?b.isbn:b.title}));
+  box.append(el('h3',b.title),el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장':''].filter(Boolean).join(' · '),'sub'));
+  if(b.note)box.append(el('p',b.note,'notice'));
+  const remove=button('가족 책장에서 빼기',()=>{if(confirm('가족 모두의 책장에서 「'+b.title+'」을(를) 뺄까요? 개인 기록은 그대로 남아요.'))void shareChange(b,false)});
+  remove.disabled=familyBusy||familyPhase!=='connected';remove.setAttribute('aria-label',b.title+' 가족 책장에서 빼기');
+  controls.append(loan,remove);box.append(controls);list.append(box)
+ }
+}
 render();
-const seed=new URLSearchParams(location.hash.slice(1));if(seed.get('title')){const title=tidy(seed.get('title')).slice(0,180),author=tidy(seed.get('author')).slice(0,100),isbn=/^\d{10}(\d{3})?$/.test(seed.get('isbn')||'')?seed.get('isbn'):'';history.replaceState(null,'','/library');const existing=db.books.find(b=>isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!author||tidy(b.author)===author));openBook(existing||{title,author,isbn})}
+if(current==='family'&&familyConnection)void refreshFamilyBooks();
+const seed=new URLSearchParams(location.hash.slice(1));if(seed.get('title')){change('log');const title=tidy(seed.get('title')).slice(0,180),author=tidy(seed.get('author')).slice(0,100),isbn=/^\d{10}(\d{3})?$/.test(seed.get('isbn')||'')?seed.get('isbn'):'';history.replaceState(null,'','/library');const existing=db.books.find(b=>isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!author||tidy(b.author)===author));openBook(existing||{title,author,isbn})}
 </script></body></html>`;
