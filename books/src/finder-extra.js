@@ -229,6 +229,7 @@ backButton.onclick=()=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 history.replaceState({bookView},'');
 const recoLaneChoice=$('rec-lane-choice');
+const mixedLanes=el('option','추천 모아보기');mixedLanes.value='mixed';recoLaneChoice.append(mixedLanes);
 for(const lane of [0,6,7,1,2,3,4,5]){
  const option=el('option',recLaneLabels[lane]);option.value=lane;recoLaneChoice.append(option);
 }
