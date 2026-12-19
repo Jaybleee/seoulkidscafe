@@ -1,29 +1,97 @@
-import {KAKAO_JS_KEY} from "./config.mjs";
-function load(src){return new Promise((ok,no)=>{const s=document.createElement("script");const timer=setTimeout(fail,5000);function fail(){clearTimeout(timer);s.remove();no(new Error("지도 로드 실패"))}s.async=true;s.src=src;s.onload=()=>{clearTimeout(timer);ok()};s.onerror=fail;document.head.append(s)})}
+import {NAVER_MAP_CLIENT_ID} from "./config.mjs";
+
+const endpoint="https://oapi.map.naver.com/openapi/v3/maps.js";
 const center=[37.54,126.98];
-const coord=p=>[p.lat,p.lng];
-const applyDot=(el,p)=>{el.type="button";el.className="poi";el.textContent=p.kind==="키즈카페"?"놀":p.kind==="도서관"?"책":"체";el.setAttribute("aria-label",p.name);el.title=p.name};
-export async function mountMap(host,picked){
- if(KAKAO_JS_KEY){
-  try{
-   await load("https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey="+encodeURIComponent(KAKAO_JS_KEY));
-   const k=window.kakao.maps;
-   await Promise.race([new Promise(ok=>k.load(ok)),new Promise((_,no)=>setTimeout(()=>no(new Error("카카오 인증 지연")),4500))]);
-   const xy=([lat,lng])=>new k.LatLng(lat,lng), m=new k.Map(host,{center:xy(center),level:9});
-   let layers=[];
-   return {name:"카카오맵",clear:()=>host.replaceChildren(),refresh:()=>m.relayout(),
-     focus:p=>{m.setLevel(4);m.panTo(xy(coord(p)))},
-     draw:ps=>{layers.forEach(x=>x.setMap(null));layers=ps.map(p=>{const b=document.createElement("button");applyDot(b,p);b.onclick=()=>picked(p);return new k.CustomOverlay({map:m,position:xy(coord(p)),content:b,zIndex:3})})}};
-  }catch(err){host.replaceChildren()}
+const failure=code=>Object.assign(new Error(code),{code});
+
+export function createNaverLoader(win,doc,timeout=7000){
+ const listeners=new Set();
+ let ready,authError;
+ return {
+  watchAuthFailure(callback){listeners.add(callback);return ()=>listeners.delete(callback)},
+  load(clientId){
+   if(!clientId?.trim())return Promise.reject(failure("missing-client-id"));
+   if(authError)return Promise.reject(authError);
+   if(ready)return ready;
+   ready=new Promise((resolve,reject)=>{
+    const script=doc.createElement("script");
+    let settled=false;
+    const finish=(error,maps)=>{
+     if(settled)return;
+     settled=true;
+     clearTimeout(timer);
+     script.onerror=null;
+     if(error){script.remove();reject(error)}else resolve(maps);
+    };
+    const timer=setTimeout(()=>finish(failure("timeout")),timeout);
+    const callback="__kidsWeekNaverMapsReady";
+    win[callback]=()=>{
+     const maps=win.naver?.maps;
+     if(authError)finish(authError);
+     else if(!maps?.Map||!maps.LatLng||!maps.Marker||!maps.Event)finish(failure("sdk-unavailable"));
+     else finish(null,maps);
+    };
+    win.navermap_authFailure=()=>{
+     if(authError)return;
+     authError=failure("auth-failed");
+     finish(authError);
+     for(const notify of [...listeners])notify(authError);
+    };
+    const src=new URL(endpoint);
+    src.searchParams.set("ncpKeyId",clientId.trim());
+    src.searchParams.set("callback",callback);
+    script.async=true;
+    script.onerror=()=>finish(failure("network-error"));
+    script.src=src.href;
+    doc.head.append(script);
+   });
+   return ready;
+  }
+ };
+}
+
+export function createMapAdapter(maps,host,picked){
+ const xy=(lat,lng)=>new maps.LatLng(lat,lng);
+ const position=p=>xy(p.lat,p.lng);
+ const map=new maps.Map(host,{center:xy(...center),zoom:11,minZoom:8,zoomControl:true,scrollWheel:false});
+ const markers=new Map();
+ function remove(entry){maps.Event.removeListener(entry.listener);entry.marker.setMap(null)}
+ let previousSize="";
+ function refresh(){
+  const width=host.clientWidth,height=host.clientHeight,key=width+"x"+height;
+  if(width&&height&&key!==previousSize){
+   previousSize=key;
+   map.setSize(new maps.Size(width,height));
+  }
  }
- await load("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
- const L=window.L;
- const m=L.map(host,{scrollWheelZoom:false,tapHold:false}).setView(center,11);
- const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
- let anyTile=false;
- tiles.on("tileload",()=>{anyTile=true;host.classList.remove("tile-failed")});
- tiles.on("tileerror",()=>{if(!anyTile)host.classList.add("tile-failed")});
- const layers=L.layerGroup().addTo(m);
- return {name:"OpenStreetMap",refresh:()=>m.invalidateSize(),focus:p=>m.setView(coord(p),15),
-     draw:ps=>{layers.clearLayers();for(const p of ps){const b=document.createElement("button");applyDot(b,p);L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,"click",()=>picked(p));L.marker(coord(p),{keyboard:false,icon:L.divIcon({className:"point",html:b,iconSize:[38,38],iconAnchor:[19,19]})}).addTo(layers)}}};
+ const resize=typeof ResizeObserver==="function"?new ResizeObserver(refresh):null;
+ resize?.observe(host);
+ return {
+  name:"네이버지도",
+  refresh,
+  focus:p=>{map.setZoom(15);map.panTo(position(p))},
+  draw(ps){
+   const ids=new Set(ps.map(p=>p.id));
+   for(const [id,entry] of markers)if(!ids.has(id)){remove(entry);markers.delete(id)}
+   for(const p of ps){
+    if(markers.has(p.id))continue;
+    const marker=new maps.Marker({map,position:position(p),title:p.name,clickable:true});
+    const listener=maps.Event.addListener(marker,"click",()=>picked(p));
+    markers.set(p.id,{marker,listener});
+   }
+  },
+  destroy(){resize?.disconnect();for(const entry of markers.values())remove(entry);markers.clear();map.destroy();host.replaceChildren()}
+ };
+}
+
+let sdk;
+export async function mountMap(host,picked,{onFailure=()=>{},isCurrent=()=>true,clientId=NAVER_MAP_CLIENT_ID}={}){
+ sdk??=createNaverLoader(window,document);
+ const maps=await sdk.load(clientId);
+ if(!isCurrent())return null;
+ host.hidden=false;
+ const adapter=createMapAdapter(maps,host,picked);
+ const unwatch=sdk.watchAuthFailure(onFailure);
+ const destroy=adapter.destroy;
+ return {...adapter,destroy(){unwatch();destroy()}};
 }

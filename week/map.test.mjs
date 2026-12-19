@@ -1,0 +1,60 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {createNaverLoader,createMapAdapter} from "./map.mjs";
+const mockDoc=()=>{
+ const scripts=[];
+ const doc={createElement:()=>({remove(){this.removed=true}}),head:{append:s=>scripts.push(s)}};
+ return {doc,scripts};
+};
+test("blank client ID loads no SDK",async()=>{
+ const {doc,scripts}=mockDoc();
+ await assert.rejects(createNaverLoader({},doc).load("  "),{code:"missing-client-id"});
+ assert.equal(scripts.length,0);
+});
+test("official SDK waits for callback, loads once, and reports late authorization errors",async()=>{
+ const win={}, {doc,scripts}=mockDoc(), loader=createNaverLoader(win,doc);
+ const p=loader.load("mock-id-only-no-network");
+ assert.equal(loader.load("mock-id-only-no-network"),p);
+ const url=new URL(scripts[0].src);
+ assert.equal(url.origin+url.pathname,"https://oapi.map.naver.com/openapi/v3/maps.js");
+ assert.equal(url.searchParams.get("ncpKeyId"),"mock-id-only-no-network");
+ const maps={Map:class{},LatLng:class{},Marker:class{},Event:{}};
+ win.naver={maps};
+ win[url.searchParams.get("callback")]();
+ assert.equal(await p,maps);
+ const errors=[],stop=loader.watchAuthFailure(e=>errors.push(e.code));
+ win.navermap_authFailure();stop();
+ assert.deepEqual(errors,["auth-failed"]);
+ await assert.rejects(loader.load("mock-id-only-no-network"),{code:"auth-failed"});
+});
+test("auth rejection, network error and timeout are distinct",async()=>{
+ for(const code of ["auth-failed","network-error","timeout"]){
+  const {doc,scripts}=mockDoc(),win={};
+  const p=createNaverLoader(win,doc,15).load("mock-id-only-no-network");
+  if(code==="auth-failed")win.navermap_authFailure();
+  if(code==="network-error")scripts[0].onerror();
+  await assert.rejects(p,{code});
+  assert.ok(scripts[0].removed);
+ }
+});
+test("adapter renders and reuses pins, returns chosen place and cleans up",()=>{
+ const all=[], picks=[], removed=[];
+ let map;
+ const maps={
+  Map:class {constructor(host,opts){this.state=opts;map=this}setSize(size){this.size=size}setZoom(z){this.zoom=z}panTo(pos){this.pos=pos}destroy(){this.destroyed=true}},
+  LatLng:class {constructor(lat,lng){Object.assign(this,{lat,lng})}},
+  Size:class {constructor(w,h){Object.assign(this,{w,h})}},
+  Marker:class {constructor(opts){this.opts=opts;all.push(this)}setMap(m){this.map=m}},
+  Event:{addListener(marker,type,action){marker.action=action;return marker},removeListener(marker){removed.push(marker)}}
+ };
+ const host={clientWidth:360,clientHeight:260,replaceChildren(){this.cleared=true}};
+ const a={id:"a",name:"장소A",lat:37,lng:127},b={...a,id:"b",name:"장소B"};
+ const adapter=createMapAdapter(maps,host,p=>picks.push(p));
+ adapter.refresh();assert.equal(map.size.w,360);
+ adapter.draw([a,b]);assert.equal(all.length,2);
+ adapter.draw([a]);assert.equal(all.length,2);
+ all[0].action();assert.deepEqual(picks,[a]);
+ assert.equal(all[1].map,null);
+ adapter.focus(a);assert.equal(map.zoom,15);assert.equal(map.pos.lng,127);
+ adapter.destroy();assert.equal(removed.length,2);assert.ok(map.destroyed&&host.cleared);
+});

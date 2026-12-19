@@ -13,6 +13,5 @@ export function filtered(places,{kind="전체",query="",saved=false}={},favs=new
  const clean=x=>String(x??"").toLowerCase().replace(/\s/g,"");
  return places.filter(p=>(kind==="전체"||kind===p.kind)&&(!saved||favs.has(p.id))&&clean(p.name+p.address+p.district).includes(clean(query)));
 }
-export const kakaoLink=p=>hasPin(p)?"https://map.kakao.com/link/map/"+encodeURIComponent(p.name)+","+p.lat+","+p.lng:"https://map.kakao.com/?q="+encodeURIComponent(p.name+" "+p.district);
 export const naverLink=p=>"https://map.naver.com/p/search/"+encodeURIComponent(p.name+" "+p.district);
 export const availableEvents=(events,at=Date.now())=>events.filter(e=>Date.parse(e.end)>at).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
