@@ -266,5 +266,61 @@
     "age": "0~6세 취학 전 영유아·보호자",
     "status": "예약 회차 확인",
     "source": "https://www.scscc.or.kr/play/school/board_view.asp?sn=3712&BoardID=0010"
+  },
+  {
+    "id": "dongjak-ys-santa-mission",
+    "place": "library-dongjak-ys",
+    "venue": "김영삼도서관",
+    "district": "동작구",
+    "title": "어린이 산타를 찾습니다",
+    "date": "2026-12-08 ~ 2026-12-31",
+    "age": "어린이 누구나 · 영유아자료실",
+    "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472769&manage_idx=312"
+  },
+  {
+    "id": "dongjak-nuri-touch-books",
+    "place": "library-dongjak-nuri",
+    "venue": "신대방누리도서관",
+    "district": "동작구",
+    "title": "만지작 책 놀이터",
+    "date": "2026-12-01 ~ 2026-12-31",
+    "age": "전연령 · 2층 어린이자료실",
+    "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472772&manage_idx=312"
+  },
+  {
+    "id": "seocho-picturebook-winter-movie-1226",
+    "venue": "그림책도서관",
+    "district": "서초구",
+    "title": "겨울방학 주말극장",
+    "date": "2026-12-26",
+    "time": "14:00",
+    "age": "2층 이야기놀이터",
+    "status": "당일 13:00부터 현장 배부",
+    "endUnspecified": true,
+    "source": "https://picturebook.seocholib.or.kr/NoticeInfoDetail/26826"
+  },
+  {
+    "id": "yangjae-english-reading-20",
+    "venue": "양재도서관",
+    "district": "서초구",
+    "title": "영어책 읽어주세요",
+    "date": "2026-12-20",
+    "time": "16:00",
+    "age": "전연령 · 1층 키즈나래",
+    "status": "별도 예약 없음",
+    "endUnspecified": true,
+    "source": "https://yangjae.seocholib.or.kr/NoticeInfoDetail/26808"
+  },
+  {
+    "id": "yangjae-english-reading-27",
+    "venue": "양재도서관",
+    "district": "서초구",
+    "title": "영어책 읽어주세요",
+    "date": "2026-12-27",
+    "time": "16:00",
+    "age": "전연령 · 1층 키즈나래",
+    "status": "별도 예약 없음",
+    "endUnspecified": true,
+    "source": "https://yangjae.seocholib.or.kr/NoticeInfoDetail/26808"
   }
 ]

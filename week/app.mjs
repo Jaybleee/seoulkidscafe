@@ -1,7 +1,7 @@
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
-import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs";
+import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
 import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs?v=4";
-import {combineFeeds,trustedNotice} from "./feed.mjs?v=4";
+import {combineFeeds,trustedNotice} from "./feed.mjs?v=5";
 import {placesExtra,snapshot} from "./config.mjs";
 import {mountMap} from "./map.mjs?v=mobile-3";
 import {FAVORITES_KEY,sources,convert,hasPin,filtered,naverLink,availableEvents} from "./model.mjs";
@@ -141,23 +141,50 @@ function eventCard(e,rank=null){
  }
  return '<article class="card"><div><h3><button class="title" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3><p class="meta">'+esc([p?.name||e.venue,e.audience].filter(Boolean).join(" · "))+'</p><p class="when">'+esc(eventWhen(e))+'</p>'+hints+'</div>'+fav(e.id,e.title,E,"esave")+'</article>';
 }
+function verifiedNoticeLinks(){
+ const raw=Object.values(programData.sources).flatMap(s=>Array.isArray(s.notices)?s.notices:[]);
+ return [...new Map(raw.filter(n=>n&&trustedNotice(n.source)).map(n=>[n.source,n])).values()]
+  .sort((a,b)=>String(b.published).localeCompare(String(a.published)));
+}
+function noticeLinks(items){
+ return '<div class="notice-items">'+items.map(n=>link(n.source,esc(n.title)+'<small>'+esc([n.venue,n.published].filter(Boolean).join(" · "))+'</small>')).join("")+'</div>';
+}
 function programSection(p){
  const events=upcoming().filter(e=>e.place===p.id),src=coverage(p);
+ const notices=verifiedNoticeLinks().filter(n=>n.place===p.id);
  const title='<h3 class="program-heading">이 장소의 프로그램</h3>';
- if(events.length)return title+'<div class="program-rows">'+events.map(e=>'<button class="program-row" data-event="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>').join("")+'</div>';
- return title+'<p class="meta">'+(src&&!src.stale?"수집한 예정 프로그램이 없어요. 공식 안내도 확인해 보세요.":"이 장소의 프로그램은 자동으로 확인하지 못했어요. 공식 안내를 확인해 주세요.")+'</p>';
+ const dates=events.length?'<div class="program-rows">'+events.map(e=>'<button class="program-row" data-event="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>').join("")+'</div>':
+  '<p class="meta">'+(src&&!src.stale?"확인된 예정 일정이 없어요.":"예정 일정을 자동으로 확인하지 못했어요.")+'</p>';
+ return title+dates+(notices.length?'<details class="region-notices"><summary>이 장소의 공지 <small>'+notices.length+'건</small></summary>'+noticeLinks(notices)+'</details>':'');
 }
 function regionalNotices(){
- const raw=Object.values(programData.sources).flatMap(s=>Array.isArray(s.notices)?s.notices:[]);
- const items=[...new Map(raw.filter(n=>n&&trustedNotice(n.source)&&(!nearbyOnly||nearbyDistricts.includes(n.district))).map(n=>[n.source,n])).values()]
-  .sort((a,b)=>String(b.published).localeCompare(String(a.published)));
- if(!items.length)return "";
- return '<details class="region-notices"><summary>공식 공지 원문 <small>'+items.length+'건</small></summary><p class="meta">게시일 기준입니다. 행사 날짜를 확인하지 못한 공지도 있어요.</p><div class="notice-items">'+
- items.map(n=>link(n.source,esc(n.title)+'<small>'+esc([n.venue,n.published].filter(Boolean).join(" · "))+'</small>')).join("")+'</div><details><summary>기관별 공식 채널과 수집 범위</summary><p class="meta">'+esc(Object.entries(programData.sources).map(([k,v])=>(sourceNames[k]||k)+(v.stale?" (이전 결과)":"")).join(" · "))+'</p><div class="links">'+officialChannels.map(([name,url])=>link(url,name)).join("")+'</div></details></details>';
+ const items=verifiedNoticeLinks().filter(n=>!nearbyOnly||nearbyDistricts.includes(n.district));
+ const status='<details><summary>기관별 공식 채널과 수집 범위</summary><p class="meta">'+esc(Object.entries(programData.sources).map(([k,v])=>(sourceNames[k]||k)+(v.unavailable?" (확인 실패)":v.stale?" (이전 결과)":"")).join(" · "))+'</p><div class="links">'+officialChannels.map(([name,url])=>link(url,name)).join("")+'</div></details>';
+ if(!items.length)return programReady?status:"";
+ return '<details class="region-notices"><summary>공식 공지 원문 <small>'+items.length+'건</small></summary><p class="meta">게시일 기준입니다. 행사 날짜를 확인하지 못한 공지도 있어요.</p>'+noticeLinks(items)+status+'</details>';
 }
-function placeLinks(p){const [blog,ig]=dongjakChannels[p.id]||[];return '<div class="links">'+link(p.register,p.kind==="키즈카페"?"공식 회차 예약":"문화프로그램 신청")+link(p.url,"공식 안내")+link(p.blog||(blog&&"https://blog.naver.com/"+blog),"네이버 블로그")+link(p.instagram||(ig&&"https://www.instagram.com/"+ig+"/"),"인스타그램")+link(p.channel,"카카오톡 채널")+'</div>'}
-function destination(p){return '<div class="links">'+link(naverLink(p),"네이버지도")+'</div>'}
-function placeBox(p){return '<article class="place"><div class="between"><div><span class="badge">'+esc([p.kind,p.district].filter(Boolean).join(" · "))+'</span><h2>'+esc(p.name)+'</h2></div>'+fav(p.id,p.name)+'</div><p class="meta">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+(p.info?'<p class="meta">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="meta">운영 · '+esc(p.hours)+'</p>':'')+destination(p)+placeLinks(p)+(tab!=="map"?'<div class="links"><button class="quiet" data-jump="'+esc(p.id)+'">지도에서 보기</button></div>':'')+programSection(p)+'</article>'}
+const actionIcons={
+ apply:'<path d="M6 18 18 6M8 6h10v10"/>',
+ map:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+};
+const actionIcon=type=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+actionIcons[type]+'</svg>';
+function placeActions(p,{useExternalMap=false}={}){
+ const [blog,ig]=dongjakChannels[p.id]||[];
+ const mapLink=naverLink(p);
+ const secondary=link(!useExternalMap&&mapLink,"네이버지도")+link(p.url,"공식 안내")+
+  link(p.blog||(blog&&"https://blog.naver.com/"+blog),"네이버 블로그")+
+  link(p.instagram||(ig&&"https://www.instagram.com/"+ig+"/"),"인스타그램")+link(p.channel,"카카오톡 채널");
+ const apply=p.register?'<a class="place-action" href="'+esc(p.register)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(p.kind==="키즈카페"?"공식 회차 예약":"문화프로그램 신청")+'">'+actionIcon("apply")+'<span>신청</span></a>':'';
+ const map=useExternalMap?(mapLink?'<a class="place-action" href="'+esc(mapLink)+'" target="_blank" rel="noopener noreferrer" aria-label="네이버지도 열기">'+actionIcon("map")+'<span>지도</span></a>':''):
+  '<button type="button" class="place-action" data-jump="'+esc(p.id)+'" aria-label="지도에서 보기">'+actionIcon("map")+'<span>지도</span></button>';
+ const more=secondary?'<details class="place-more"><summary class="place-action">'+actionIcon("more")+'<span>더 보기</span></summary><div class="place-more-links">'+secondary+'</div></details>':'';
+ return '<div class="place-actions" role="group" aria-label="장소 바로가기">'+apply+map+more+'</div>';
+}
+function placeBox(p){
+ return '<article class="place"><div class="between"><div><span class="badge">'+esc([p.kind,p.district].filter(Boolean).join(" · "))+'</span><h2>'+esc(p.name)+'</h2></div>'+fav(p.id,p.name)+'</div><p class="meta">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+
+ (p.info?'<p class="meta">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="meta">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p)+programSection(p)+'</article>';
+}
 function empty(t){return '<div class="empty">'+t+'</div>'}
 const seoulDistricts=["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"];
 const option=(value,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(value)+'</option>';
@@ -230,7 +257,7 @@ function clearPlace(){
 function showDialog(html){detail.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;detail.querySelector("[data-close]")?.focus({preventScroll:true})}
 function placeDialog(p){
  showDialog('<div class="between"><h2 id="dialogtitle">'+esc(p.name)+'</h2><button class="close" data-close aria-label="닫기">×</button></div><p class="meta">'+esc([p.district,p.kind].filter(Boolean).join(" · "))+'</p><p class="place-body">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+
- (p.info?'<p class="place-body">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="place-body">운영 · '+esc(p.hours)+'</p>':'')+programSection(p)+placeLinks(p));
+ (p.info?'<p class="place-body">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="place-body">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p,{useExternalMap:true})+programSection(p));
 }
 async function mapPage(){
  root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><div class="map-searchbar"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구">'+chip("only","즐겨찾기만",only)+'</div><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+'</div></div><div id="before-map"></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="after-map"><section id="map-list" aria-labelledby="list-label"><div class="listhead"><h2 id="list-label">장소 목록</h2><span class="meta" id="results-count" role="status"></span></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more hidden>더 보기</button></section></div><section id="selected" class="selection" aria-labelledby="selection-title" hidden></section>';
@@ -309,7 +336,7 @@ const fetchJson=async (url,timeout=6000)=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(timeout)});if(!r.ok)throw new Error("unavailable");return r.json();
 };
 const promises=Promise.allSettled(sources.map(async src=>{const json=await fetchJson("../data/"+src[2]);if(!Array.isArray(json))throw new Error(src[2]);return json.map((x,i)=>convert(x,i,src)).filter(x=>x.name)}));
-const seed=fetchJson("./programs.json?v=3").catch(()=>null);
+const seed=fetchJson("./programs.json?v=4").catch(()=>null);
 const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){
  programReady=true;programData=data;

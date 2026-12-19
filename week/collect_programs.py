@@ -161,6 +161,31 @@ def read(url, form=None):
         if len(raw)>7_000_000: raise ValueError("Response too large")
         return raw.decode(res.headers.get_content_charset() or "utf-8",errors="replace")
 
+def targeted_kids(now, names, district, code):
+    """The global recent window can move; exhaust the official district list instead."""
+    events, visited, unmatched = [], set(), Counter()
+    for page in range(1, 41):
+        if page>1: time.sleep(.15)
+        html=read(KIDS+"?"+urlencode({"q_atdrcCode":code,"q_rowPerPage":PAGE_SIZE,"q_currPage":page}))
+        count=re.search(r"전체\s*([\d,]+)건\s*\(\d+페이지\s*/\s*전체\s*(\d+)페이지\)",html)
+        if not count:
+            raise ValueError("District listing count missing: "+district)
+        total, pages=[int(x.replace(",","")) for x in count.groups()]
+        data,ids,unknown=kids_rows(html,names,now)
+        if ids & visited or (not ids and total):
+            raise ValueError("District pagination repeated or empty: "+district)
+        visited.update(ids)
+        # Use the portal's validated district query and the verified directory mapping.
+        for event in data:
+            event["district"]=district
+        events.extend(data);unmatched.update(unknown)
+        if page>=pages:
+            if len(visited)!=total:
+                raise ValueError("District page count changed during scan: "+district)
+            return events,visited,unmatched
+    raise ValueError("District page limit reached: "+district)
+
+
 def collect_kids(now):
     records=json.loads((WEEK.parent/"data/kids_cafes.json").read_text())
     names=kids_names(records)
@@ -174,7 +199,14 @@ def collect_kids(now):
             raise ValueError("Kids list structure or pagination changed")
         visited.update(tokens);events.extend(data);unmatched.update(unknown)
         if len(tokens)<PAGE_SIZE: break
-    return events,covered,unmatched,len(visited)
+    from kids_notices import DISTRICTS
+    by_id={e["id"]:e for e in events}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for data, scanned, unknown in pool.map(lambda kv:targeted_kids(now,names,*kv), DISTRICTS.items()):
+            for event in data: by_id[event["id"]]=event
+            visited.update(scanned)
+    unmatched=Counter(e.get("venue","") for e in by_id.values() if e["place"].startswith("unlinked-kids-"))
+    return list(by_id.values()),covered,unmatched,len(visited)
 
 def collect_dongjak(now):
     events,visited,unmatched=dj_rows(read(DJ),now)
@@ -228,9 +260,31 @@ def collect_culture(now):
     # This regional directory does not certify that all programs for any given venue are listed.
     return events,sorted({e["place"] for e in events}),Counter(),len(seen)
 
+def read_snapshot(path):
+    if not path.exists(): return {"sources":{},"events":[]}
+    try:
+        data=json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {"sources":{},"events":[]}
+    return data if isinstance(data,dict) and isinstance(data.get("sources"),dict) and isinstance(data.get("events"),list) else {"sources":{},"events":[]}
+
+
+def last_known(primary, bundled):
+    """Keep the newest successful result per source, even when a source is absent from remote."""
+    result={"sources":{},"events":[]}
+    for key in primary["sources"].keys() | bundled["sources"].keys():
+        def timestamp(source):
+            return source.get("checkedAt") or source.get("checked") or ""
+        a,b=primary["sources"].get(key,{}),bundled["sources"].get(key,{})
+        source=primary if not b or (a and timestamp(a)>=timestamp(b)) else bundled
+        result["sources"][key]=source["sources"][key]
+        result["events"].extend(e for e in source["events"] if e["provider"]==key)
+    return result
+
+
 def main():
     dest=Path(sys.argv[1]) if len(sys.argv)>1 else WEEK/"programs.json"
-    previous=json.loads(dest.read_text()) if dest.exists() else {"sources":{},"events":[]}
+    previous=last_known(read_snapshot(dest),read_snapshot(WEEK/"programs.json"))
     now=datetime.now(SEOUL)
     new={"version":1,"sources":{},"events":[]}
     successes=0
@@ -253,14 +307,18 @@ def main():
         except (OSError,ValueError) as e:
             print(f"{key}: source unavailable ({type(e).__name__}); retaining last result.",file=sys.stderr)
             if key in previous["sources"]:
-                new["sources"][key]=dict(previous["sources"][key],stale=True)
+                new["sources"][key]=dict(previous["sources"][key],stale=True,attemptedAt=now.isoformat(timespec="seconds"))
                 new["events"].extend(e for e in previous["events"] if e["provider"]==key and datetime.fromisoformat(e["end"])>now)
+            else:
+                new["sources"][key]={"checked":now.date().isoformat(),"places":[],"scanned":0,"unmatched":0,"notices":[],"stale":True,"unavailable":True,"attemptedAt":now.isoformat(timespec="seconds")}
     if not successes: raise SystemExit("No successful sources; snapshot left unchanged")
     distinct={}
     # Keep the detailed official program when a verified blog duplicates its same occurrence URL.
     for e in reversed(new["events"]):
         distinct[(e["source"],e["start"])]=e
     new["events"]=sorted({e["id"]:e for e in distinct.values()}.values(),key=lambda e:(e["start"],e["id"]))
-    dest.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    temporary=dest.with_name(dest.name+".tmp")
+    temporary.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    temporary.replace(dest)
 
 if __name__=="__main__": main()

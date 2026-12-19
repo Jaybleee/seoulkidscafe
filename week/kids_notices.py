@@ -1,6 +1,7 @@
 """District notices for public cafe activities that often use play-session bookings."""
 from collections import Counter
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
 from html import unescape
 from urllib.parse import urlencode, parse_qs, urlsplit
 import json
@@ -9,6 +10,8 @@ import time
 
 BASE = "https://umppa.seoul.go.kr/icare/user/bbs/"
 DISTRICTS = {"동작구":"11590","영등포구":"11560","관악구":"11620","서초구":"11650","용산구":"11170"}
+LOOKBACK_DAYS = 45
+MAX_BOARD_PAGES = 35
 ROW = re.compile(r'<strong\s+class="cate">([^<]*)</strong>\s*<a\s+href="javascript:opView\(\x27(\d+)\x27\);"\s+class="ellipsis">([^<]+)</a>', re.I)
 ANNOUNCEMENT = re.compile(r"프로그램|가치놀이|행사|인형극|공연|오감|음악놀이|영어독서|가족체험|트니트니")
 EXCLUDE = re.compile(r"후기|활동사진|현장 스케치|이용수칙|신규회원|강사모집|취소|결강(?!.*보강)|휴관|소독|주차장|마감|분실물|만족도")
@@ -16,6 +19,12 @@ EXCLUDE = re.compile(r"후기|활동사진|현장 스케치|이용수칙|신규�
 # Dates and reporting windows verified in official announcement body or supplied poster alt.
 # This is a supplement, not live seat information. Split one-off dates so old dates expire.
 VERIFIED = {
+    "20261203144716834": (
+        "상도2동점", "해피메리윈터 만들기놀이터", "이용 영유아·보호자 · 별도 프로그램 신청 없음 · 재료 소진 시 조기 종료",
+        [(f"2026-12-{day}", a, b, label) for day, label in [
+            ("24", "크리스마스 카드 만들기"), ("31", "겨울백 만들기")
+        ] for a, b in [("13:30", "15:30"), ("16:00", "18:00")]],
+    ),
     "20261219100310272": (
         "상도2동점","1월 영어신체·원어민 영어 프로그램",
         "보호자 동반 · 해당 놀이체험실 예약",
@@ -108,7 +117,7 @@ def matched_place(venue, district, data, hint=None):
             matches.append("kids-"+str(p.get("id") or i))
     return matches[0] if len(matches)==1 else None
 
-def event_rows(sid, pid, venue, default_title, audience, slots, now):
+def event_rows(sid, pid, venue, default_title, audience, slots, now, district=""):
     from collect_programs import SEOUL,record
     for i,slot in enumerate(slots,1):
         d,a,b,*name=slot
@@ -117,7 +126,7 @@ def event_rows(sid, pid, venue, default_title, audience, slots, now):
         if end<=start or end<=now:
             continue
         item=record(f"kids-notice-{sid}-{i}",pid or "unlinked-kids-notice-"+sid,name[0] if name else default_title,((name[1]+" · ") if len(name)>1 else "")+audience,(start,end,False),url_for(sid),"kids-notices")
-        item.update(venue=venue,status="공식 시설 공지 · 접수 상태는 원문 확인")
+        item.update(venue=venue,district=district,status="공식 시설 공지 · 접수 상태는 원문 확인")
         yield item
 
 def from_title_date(notice, html):
@@ -158,30 +167,43 @@ def from_title_date(notice, html):
 
 def get_notices(now):
     # Optional link-only data; do not substitute publication dates for event dates.
-    return [x for x in LAST_NOTICES if (now.date()-datetime.fromisoformat(x["posted"]).date()).days <= 45]
+    return [x for x in LAST_NOTICES if (now.date()-datetime.fromisoformat(x["posted"]).date()).days <= LOOKBACK_DAYS]
 
 LAST_NOTICES = []
+
+def scan_district(read, district, now):
+    """Walk the official public board to the date boundary; fail closed on partial crawls."""
+    cutoff=(now.date()-timedelta(days=LOOKBACK_DAYS)).strftime("%Y%m%d")
+    latest=now.date().strftime("%Y%m%d")
+    selected, seen={},set()
+    for page in range(1,MAX_BOARD_PAGES+1):
+        if page>1: time.sleep(.15)
+        body=read(list_url(district,page))
+        raw=ROW.findall(body)
+        if not raw:
+            if "등록된 게시물이 없습니다" in body or "등록된 게시글이 없습니다" in body:
+                return selected
+            raise ValueError("Board rows not recognized: "+district)
+        page_ids={sid for _,sid,_ in raw}
+        if page_ids <= seen:
+            raise ValueError("Board repeated page: "+district)
+        seen.update(page_ids)
+        for n in parse_board(body,district):
+            if cutoff<=n["sid"][:8]<=latest:
+                selected[n["sid"]]=n
+        if len(raw)<10 or max(page_ids)[:8]<cutoff:
+            return selected
+    raise ValueError("Board page limit before date boundary: "+district)
+
 
 def collect_kids_notices(now):
     from collect_programs import WEEK,read
     places=json.loads((WEEK.parent/"data/kids_cafes.json").read_text())
+    LAST_NOTICES.clear()
     visible,programs,covered,unknown={},[],set(),Counter()
-    served=0
-    for district in DISTRICTS:
-        for page in (1,2):
-            try:
-                html=read(list_url(district,page))
-                if 'q_bbsCode' not in html:
-                    raise ValueError("no recognizable notices")
-                if page==1:served+=1
-                for n in parse_board(html,district):
-                    if 0 <= (now.date()-datetime.fromisoformat(n["posted"]).date()).days<=45:
-                        visible[n["sid"]]=n
-            except (OSError,ValueError):
-                if page==1: unknown["접근하지 못한 "+district]+=1
-            time.sleep(.35)
-    if not served:
-        raise ValueError("Kids notice boards unavailable")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for results in pool.map(lambda d:scan_district(read,d,now),DISTRICTS):
+            visible.update(results)
     for sid,(hint,title,audience,slots) in VERIFIED.items():
         n=visible.get(sid)
         if n:
@@ -189,27 +211,27 @@ def collect_kids_notices(now):
         else:
             venue=next((p["name"] for p in places if p.get("district")=="동작구" and normalize_title(p["name"].split("(")[0]).endswith(normalize_title(hint))), "동작구 "+hint)
         pid=matched_place(venue,"동작구",places,hint)
-        rows=list(event_rows(sid,pid,venue,title,audience,slots,now))
+        rows=list(event_rows(sid,pid,venue,title,audience,slots,now,"동작구"))
         if not rows:continue
         if pid:covered.add(pid)
         else:unknown[venue]+=1
         programs.extend(rows)
     # Prefetched titles and source links remain useful even when dates are only in images.
     # Limit detail calls and only parse reliably scoped date syntax.
-    detail_candidates=[n for n in visible.values() if n["sid"] not in VERIFIED and re.search(r'\(\d{1,2}/\d{1,2}',n["title"])][:10]
+    detail_candidates=[n for n in visible.values() if n["sid"] not in VERIFIED and re.search(r'\(\d{1,2}/\d{1,2}',n["title"])]
     parsed=set(VERIFIED)
     for n in detail_candidates:
         time.sleep(.25)
         try:
             value=from_title_date(n,read(n["source"]))
-        except (OSError,ValueError):
+        except ValueError:
             value=None
         if not value:continue
         title,audience,slots=value
         pid=matched_place(n["venue"],n["district"],places)
         if pid:covered.add(pid)
         else:unknown[n["venue"]]+=1
-        programs.extend(event_rows(n["sid"],pid,n["venue"],title,audience,slots,now))
+        programs.extend(event_rows(n["sid"],pid,n["venue"],title,audience,slots,now,n["district"]))
         parsed.add(n["sid"])
-    LAST_NOTICES[:] = [n for n in visible.values() if n["sid"] not in parsed]
+    LAST_NOTICES[:] = [dict(n,place=matched_place(n["venue"],n["district"],places) or "") for n in visible.values() if n["sid"] not in parsed]
     return programs,sorted(covered),unknown,sum(1 for _ in visible)

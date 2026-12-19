@@ -12,3 +12,12 @@ test("a newer official empty result removes obsolete events; failure retains see
  assert.equal(combineFeeds(seed,feed("2026-12-19",[],true)).events.length,1);
  assert.equal(combineFeeds(seed,feed("2026-12-20",[])).events.length,0);
 });
+
+test("a failed refresh never drops bundled data and marks it as stale",()=>{
+ const bundled=feed("2026-12-19",[record]);
+ bundled.sources.dongjak.checkedAt="2026-12-19T12:30:00+09:00";
+ const remote=feed("2026-12-18",[],true);
+ remote.sources.dongjak.attemptedAt="2026-12-19T18:17:00+09:00";
+ assert.deepEqual(combineFeeds(bundled,remote).events,[record]);
+ assert.equal(combineFeeds(bundled,remote).sources.dongjak.stale,true);
+});

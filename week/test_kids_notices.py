@@ -25,3 +25,21 @@ class KidsNoticesTests(TestCase):
         rows=list(event_rows("123","kids-sample","샘플점","제목","보호자 동반",[("2026-12-20","10:00","11:00","다른 제목","2023년생")],datetime(2026,12,19,tzinfo=SEOUL)))
         self.assertEqual(rows[0]["audience"],"2023년생 · 보호자 동반")
         self.assertEqual(rows[0]["provider"],"kids-notices")
+
+    def test_scans_past_second_page_to_lookback_and_does_not_hide_failures(self):
+        from unittest.mock import patch
+        from urllib.parse import parse_qs, urlsplit
+        from kids_notices import scan_district
+        now=datetime(2026,12,19,tzinfo=SEOUL)
+        def row(sid):
+            return f'<strong class="cate">서울형 키즈카페 동작구 샘플점</strong><a href="javascript:opView(\'{sid}\');" class="ellipsis">12월 프로그램 안내</a>'
+        def board(url):
+            p=int(parse_qs(urlsplit(url).query)["q_currPage"][0])
+            date={1:"20261218",2:"20261210",3:"20261203",4:"20261101"}[p]
+            return "".join(row(date+str(i).zfill(9)) for i in range(10))
+        with patch("kids_notices.time.sleep"):
+            outcome=scan_district(board,"동작구",now)
+            self.assertEqual(len(outcome),30)
+            self.assertIn("20261203000000000",outcome)
+            with self.assertRaises(ValueError):
+                scan_district(lambda _:board("https://example.test?q_currPage=1"),"동작구",now)

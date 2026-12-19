@@ -183,3 +183,15 @@ dialog p{margin:4px 0}
  .card+.card{border-top:0}
  dialog{border-radius:15px}
 }
+
+/* A single touch-sized action row, with secondary channels collapsed. */
+.place-actions{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:0;color:var(--green)}
+.place-action{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;padding:0 6px;color:inherit;border:0;border-radius:7px;background:transparent;font-size:13px;line-height:1.15;font-weight:650;white-space:nowrap}
+.place-action svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.place-action:focus-visible,.place-more-links a:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.place-more{position:relative}
+.place-more>summary{cursor:pointer;list-style:none}
+.place-more>summary::-webkit-details-marker{display:none}
+.place-more-links{position:absolute;z-index:3;inset-block-start:100%;inset-inline-start:0;min-width:118px;width:max-content;padding:0 8px;background:var(--white);color:var(--green);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 14px #17172020}
+.place-more-links a{display:flex;align-items:center;min-height:44px;padding:0 4px;font-size:13px;white-space:nowrap}
+.place-more-links a+a{border-top:1px solid var(--line)}

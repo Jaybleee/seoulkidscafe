@@ -1,6 +1,6 @@
 export const nearbyDistricts=["동작구","영등포구","관악구","서초구","용산구"];
 export const sourceNames={
- "seoul-kids":"서울형 키즈카페 프로그램", "kids-notices":"키즈카페 지점별 공식 공지", "dongjak":"동작구 통합도서관",
+ "seoul-kids":"서울형 키즈카페 프로그램", "kids-notices":"키즈카페 지점별 공식 공지", "dongjak":"동작구 통합도서관", "dongjak-notices":"동작구 도서관 행사소식",
  "gwanak-libraries":"관악구립도서관","ydp-libraries":"영등포구립도서관","yongsan-libraries":"용산구립도서관",
  "seocho-libraries":"서초구립도서관","seoul-culture":"서울문화포털","regional-verified":"기관 공식 블로그·별도 공지"
 };

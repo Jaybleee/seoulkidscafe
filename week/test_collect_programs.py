@@ -35,3 +35,10 @@ class CollectTests(TestCase):
         self.assertIn("teach_idx=456",data[0]["source"])
         self.assertEqual(data[0]["audience"],"전연령")
         self.assertFalse(unknown)
+
+class LastGoodTest(TestCase):
+    def test_fallback_preserves_latest_snapshot_for_each_source(self):
+        from collect_programs import last_known
+        bundled={"sources":{"a":{"checkedAt":"2026-12-19T12:10:00+09:00"},"b":{"checked":"2026-12-19"}},"events":[{"provider":"a","id":"seed"},{"provider":"b","id":"b"}]}
+        remote={"sources":{"a":{"checkedAt":"2026-12-19T12:15:00+09:00"}},"events":[{"provider":"a","id":"remote"}]}
+        self.assertEqual({e["id"] for e in last_known(remote,bundled)["events"]},{"remote","b"})

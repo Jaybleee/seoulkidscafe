@@ -1,9 +1,9 @@
 import {https} from "./model.mjs";
 const official={
- "seoul-kids":["umppa.seoul.go.kr"],"kids-notices":["umppa.seoul.go.kr"],"dongjak":["lib.dongjak.go.kr"],"seoul-culture":["culture.seoul.go.kr"],
+ "seoul-kids":["umppa.seoul.go.kr"],"kids-notices":["umppa.seoul.go.kr"],"dongjak":["lib.dongjak.go.kr"],"dongjak-notices":["lib.dongjak.go.kr"],"seoul-culture":["culture.seoul.go.kr"],
  "gwanak-libraries":["lib.gwanak.go.kr"],"ydp-libraries":["www.ydplib.or.kr"],"yongsan-libraries":["www.yslibrary.or.kr"],
  "seocho-libraries":["www.seocholib.or.kr","forest.seocholib.or.kr","seoi.seocholib.or.kr","jamwon.seocholib.or.kr","picturebook.seocholib.or.kr","naegok.seocholib.or.kr","yangjae.seocholib.or.kr","seocho.seocholib.or.kr"],
- "regional-verified":["blog.naver.com","m.blog.naver.com","www.yslibrary.or.kr","lib.gwanak.go.kr","www.ydplib.or.kr","forest.seocholib.or.kr","yangjae.seocholib.or.kr","www.scscc.or.kr"]
+ "regional-verified":["lib.dongjak.go.kr","picturebook.seocholib.or.kr","blog.naver.com","m.blog.naver.com","www.yslibrary.or.kr","lib.gwanak.go.kr","www.ydplib.or.kr","forest.seocholib.or.kr","yangjae.seocholib.or.kr","www.scscc.or.kr"]
 };
 export const trustedNotice=url=>Boolean(https(url)&&Object.values(official).some(hosts=>hosts.includes(new URL(url).hostname)));
 export function validFeed(data){
@@ -22,8 +22,13 @@ export function combineFeeds(seed,remote){
  const base=normalizeFeed(seed), newer=normalizeFeed(remote);
  for(const [provider,source] of Object.entries(newer.sources)){
   const old=base.sources[provider];
-  if((old?.checkedAt||old?.checked||"")>(source.checkedAt||source.checked))continue;
-  if(source.stale&&base.sources[provider]?.checked===source.checked&&!base.sources[provider].stale)continue;
+  if(old&&((old.checkedAt||old.checked||"")>(source.checkedAt||source.checked||"")||source.unavailable)){
+   if(source.stale&&source.attemptedAt&&(old.checkedAt||old.checked||"")<source.attemptedAt){
+    base.sources[provider]={...old,stale:true,attemptedAt:source.attemptedAt};
+   }
+   continue;
+  }
+  if(source.stale&&base.sources[provider]?.checked===source.checked&&!base.sources[provider].stale&&!source.attemptedAt)continue;
   base.sources[provider]=source;
   base.events=base.events.filter(e=>e.provider!==provider).concat(newer.events.filter(e=>e.provider===provider));
  }
