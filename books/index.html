@@ -31,7 +31,7 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .rec-feedback{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:15;width:max-content;max-width:calc(100% - 24px);min-height:38px;display:flex;align-items:center;gap:6px 11px;padding:2px 9px;background:var(--ink);color:#fff;border-radius:9px;box-shadow:0 3px 12px #22193226;font-size:.8rem}.rec-feedback p{padding:0;margin:0}.rec-feedback button,.rec-feedback a{display:inline-flex;min-height:32px;align-items:center;white-space:nowrap;color:#fff;border:0;background:transparent;text-decoration:underline;padding:0;font-size:.8rem}
 </style><link rel="stylesheet" href="../ui/design.css?v=1"><main><header class="suite-header"><h1><a href="./" class="home-link suite-brand" aria-label="동네책찾기 첫 화면"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="../week/">이번 주 아이랑</a><a class="plain-nav suite-link" href="./library/">나의 도서관</a></nav></header>
 <form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><a id="return-week" class="back-week" href="../week/" hidden>보던 프로그램으로 돌아가기</a><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div><ul id="rec-list" class="rec-list" aria-live="polite"></ul></section>
-<details id="known-admin"><summary>숨긴 추천</summary><ul id="known-list"></ul></details><div id="rec-feedback" class="rec-feedback" hidden><p id="known-status" role="status"></p><div id="feedback-action"></div></div><p class="sub" id="status" role="status"></p><div id="results"></div></main>
+<details id="known-admin"><summary>숨긴 추천</summary><ul id="known-list"></ul></details><div id="rec-feedback" class="rec-feedback" hidden><p id="known-status" role="status"></p><div id="feedback-action"></div></div><button id="book-back" type="button" class="quiet-action" hidden>‹ 이전 화면</button><p class="sub" id="status" role="status"></p><div id="results"></div></main>
 <script type="module">
 import {libraries,selectedLibrary,branchMatch,borrowable,weekLink,directLoanLink} from "./bridge.mjs?v=pilot-4";
 import {englishBranchPicks} from "./src/branch-pool.mjs?v=pilot-2";
@@ -383,7 +383,7 @@ function sources(term,book,n,signal,libraryShown,readBasic,libraryIdentity){
  fill();return panel;
 }
 let kyRequest=null;
-function openSearch(term,book){
+function displaySearch(term,book){
  kyRequest?.abort();kyRequest=new AbortController();
  const n=++job;q.value=term;results.replaceChildren();$('chips').hidden=true;status.textContent='';
  const signal=kyRequest.signal,alias=catalogAliases.find(a=>catalogKey(a.title)===catalogKey(term));
@@ -393,19 +393,19 @@ function openSearch(term,book){
  const libraryShown=showCatalog(term,n,book,signal,readBasic,resolveIdentity);
  libraryShown.finally(()=>resolveIdentity(null));
  sources(term,book,n,signal,libraryShown,readBasic,catalogIdentity);
+ return libraryShown;
 }
-$('search').onsubmit=async e=>{
- e.preventDefault();const term=q.value.trim();if(!term)return;
+function submitBookSearch(term,open=openSearch){
+ term=term.trim();if(!term)return;
  const digits=term.replace(/[\s-]/g,'');
  if(/^97[89]\d{10}$/.test(digits)){
   if([...digits].reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10){status.textContent='ISBN-13 마지막 숫자를 확인해 주세요.';return}
   const known=examples.find(x=>x.isbn===digits);
-  openSearch(term,known||{isbn:digits});
-
-  return
+  return open(term,known||{isbn:digits});
  }
- const verified=examples.find(x=>x.isbn==='9788939572591'&&x.title.replace(/\s+/g,'')===term.replace(/\s+/g,''));openSearch(term,verified);
-};
+ const verified=examples.find(x=>x.isbn==='9788939572591'&&x.title.replace(/\s+/g,'')===term.replace(/\s+/g,''));return open(term,verified);
+}
+$('search').onsubmit=e=>{e.preventDefault();submitBookSearch(q.value)};
 let feedbackTimer;
 function recommendationHidden(book){return isKnown(book,knownIndex(localStorage))}
 function tagRecommendationRow(row,book){row.dataset.recKey=recKey(book.title);row.dataset.recIsbn=book.isbn||'';}
@@ -502,7 +502,7 @@ function branchSetup(){
  $('branch-title').textContent=branch?branch.name+'에서 빌릴 책':'';
  $('return-week').hidden=params.get('from')!=='week';
  if(isFromWeek())$('return-week').href=weekLink('',true);
- branchControl?.abort();const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
+ branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
  renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,target:0,seen:new Set(),errors:0}:null;
  if(branch){
@@ -558,11 +558,8 @@ function renderFresh(slug){
 
 function isFromWeek(){return params.get('from')==='week'}
 branchSelect.addEventListener('change',()=>{
- const next=new URL(location.href);branchSlug=branchSelect.value;
- if(branchSlug)next.searchParams.set('library',branchSlug);else next.searchParams.delete('library');
- history.replaceState(null,'',next);branchSetup();
- if(results.childElementCount&&q.value.trim())$('search').requestSubmit();
- else if(branchSlug){const slug=branchSlug;discoveryReady.then(()=>{if(slug===branchSlug&&!branchResults.children.length){branchSetup();checkBranchPicks()}})}
+ if(branchSelect.value===bookView.branch)return;
+ visitBookView({...bookView,branch:branchSelect.value});
 });
 const fallbackReasons={
  '수박 수영장':'수박 한 통이 수영장이 되는 상상놀이. 그림 속에서 물놀이하는 모습을 찾아보며 읽기 좋아요.',
@@ -635,11 +632,66 @@ async function checkBranchPicks(_event,refill=false){
  if(!refill&&work.target>branchResults.children.length&&work.next<work.picks.length)return checkBranchPicks(null,true);
  work.target=0;status(false);
 }
-branchSetup();setUpKnown();
-const incoming=new URLSearchParams(location.hash.slice(1)).get('q');
-if(incoming){q.value=incoming.slice(0,120);$('search').requestSubmit()}
-else if(branchSlug)discoveryReady.then(()=>{if(!branchControl&&branchSlug){branchSetup();checkBranchPicks()}});
-
+// A search is a browser history entry, even though it renders on this page.
+const viewScroll=new Map();
+const backButton=$('book-back');
+function readBookView(){
+ const url=new URL(location.href),linkSearch=new URLSearchParams(url.hash.slice(1));
+ const term=(linkSearch.get('q')||'').trim().slice(0,120),branch=selectedLibrary(url.searchParams.get('library'))?url.searchParams.get('library'):'';
+ const saved=history.state?.bookView;
+ if(saved?.id&&saved.term===term&&saved.branch===branch)return saved;
+ return {id:crypto.randomUUID(),term,branch,book:null,previous:false};
+}
+let bookView=readBookView(), viewRevision=0;
+function visitBookView({term,branch,book}){
+ if(term===bookView.term&&branch===bookView.branch){
+  if(term){bookView={...bookView,book:book||bookView.book};history.replaceState({bookView},'');showBookView(bookView,true)}
+  return;
+ }
+ viewScroll.set(bookView.id,window.scrollY);
+ const url=new URL(location.href);
+ if(branch)url.searchParams.set('library',branch);else url.searchParams.delete('library');
+ url.hash=term?new URLSearchParams({q:term}).toString():'';
+ bookView={id:crypto.randomUUID(),term,branch,book:book||null,previous:true};
+ history.pushState({bookView},'',url);
+ showBookView(bookView,true);
+}
+function openSearch(term,book){visitBookView({term,branch:bookView.branch,book})}
+function showBookView(view,newEntry=false){
+ const revision=++viewRevision;
+ if(branchSlug!==view.branch){
+  branchSlug=view.branch;branchSetup();
+ }else if(!view.term){branchPane.hidden=!branchSlug}
+ // Keep the recommendation list and its expanded sections when leaving search.
+ backButton.hidden=!view.term;
+ const admin=$('known-admin');
+ q.value=view.term;
+ const restore=()=>{if(revision===viewRevision)window.scrollTo(0,newEntry?0:viewScroll.get(view.id)||0)};
+ if(view.term){
+  branchPane.hidden=true;admin.hidden=true;
+  const pending=view.book?displaySearch(view.term,view.book):submitBookSearch(view.term,displaySearch);
+  restore();if(!newEntry&&viewScroll.get(view.id))Promise.resolve(pending).then(restore,restore);
+ }else{
+  kyRequest?.abort();job++;results.replaceChildren();status.textContent='';$('chips').hidden=false;
+  updateKnownAdmin();
+  const slug=branchSlug;
+  if(slug)discoveryReady.then(()=>{if(revision===viewRevision&&!branchControl&&branchSlug===slug){branchSetup();checkBranchPicks()}});
+  requestAnimationFrame(restore);
+ }
+}
+window.addEventListener('popstate',()=>{
+ viewScroll.set(bookView.id,window.scrollY);
+ bookView=readBookView();showBookView(bookView);
+});
+backButton.onclick=()=>{
+ if(bookView.previous){history.back();return}
+ const url=new URL(location.href);url.hash='';
+ bookView={...bookView,term:'',book:null};
+ history.replaceState({bookView},'',url);showBookView(bookView,true);
+};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+history.replaceState({bookView},'');
+branchSetup();setUpKnown();showBookView(bookView);
 
 discoveryReady.then(()=>{if(branchSlug)renderFresh(branchSlug)});
 </script></html>

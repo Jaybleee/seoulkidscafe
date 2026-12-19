@@ -33,7 +33,7 @@ function branchSetup(){
  $('branch-title').textContent=branch?branch.name+'에서 빌릴 책':'';
  $('return-week').hidden=params.get('from')!=='week';
  if(isFromWeek())$('return-week').href=weekLink('',true);
- branchControl?.abort();const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
+ branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
  renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,target:0,seen:new Set(),errors:0}:null;
  if(branch){
@@ -89,11 +89,8 @@ function renderFresh(slug){
 
 function isFromWeek(){return params.get('from')==='week'}
 branchSelect.addEventListener('change',()=>{
- const next=new URL(location.href);branchSlug=branchSelect.value;
- if(branchSlug)next.searchParams.set('library',branchSlug);else next.searchParams.delete('library');
- history.replaceState(null,'',next);branchSetup();
- if(results.childElementCount&&q.value.trim())$('search').requestSubmit();
- else if(branchSlug){const slug=branchSlug;discoveryReady.then(()=>{if(slug===branchSlug&&!branchResults.children.length){branchSetup();checkBranchPicks()}})}
+ if(branchSelect.value===bookView.branch)return;
+ visitBookView({...bookView,branch:branchSelect.value});
 });
 const fallbackReasons={
  '수박 수영장':'수박 한 통이 수영장이 되는 상상놀이. 그림 속에서 물놀이하는 모습을 찾아보며 읽기 좋아요.',
@@ -166,10 +163,65 @@ async function checkBranchPicks(_event,refill=false){
  if(!refill&&work.target>branchResults.children.length&&work.next<work.picks.length)return checkBranchPicks(null,true);
  work.target=0;status(false);
 }
-branchSetup();setUpKnown();
-const incoming=new URLSearchParams(location.hash.slice(1)).get('q');
-if(incoming){q.value=incoming.slice(0,120);$('search').requestSubmit()}
-else if(branchSlug)discoveryReady.then(()=>{if(!branchControl&&branchSlug){branchSetup();checkBranchPicks()}});
-
+// A search is a browser history entry, even though it renders on this page.
+const viewScroll=new Map();
+const backButton=$('book-back');
+function readBookView(){
+ const url=new URL(location.href),linkSearch=new URLSearchParams(url.hash.slice(1));
+ const term=(linkSearch.get('q')||'').trim().slice(0,120),branch=selectedLibrary(url.searchParams.get('library'))?url.searchParams.get('library'):'';
+ const saved=history.state?.bookView;
+ if(saved?.id&&saved.term===term&&saved.branch===branch)return saved;
+ return {id:crypto.randomUUID(),term,branch,book:null,previous:false};
+}
+let bookView=readBookView(), viewRevision=0;
+function visitBookView({term,branch,book}){
+ if(term===bookView.term&&branch===bookView.branch){
+  if(term){bookView={...bookView,book:book||bookView.book};history.replaceState({bookView},'');showBookView(bookView,true)}
+  return;
+ }
+ viewScroll.set(bookView.id,window.scrollY);
+ const url=new URL(location.href);
+ if(branch)url.searchParams.set('library',branch);else url.searchParams.delete('library');
+ url.hash=term?new URLSearchParams({q:term}).toString():'';
+ bookView={id:crypto.randomUUID(),term,branch,book:book||null,previous:true};
+ history.pushState({bookView},'',url);
+ showBookView(bookView,true);
+}
+function openSearch(term,book){visitBookView({term,branch:bookView.branch,book})}
+function showBookView(view,newEntry=false){
+ const revision=++viewRevision;
+ if(branchSlug!==view.branch){
+  branchSlug=view.branch;branchSetup();
+ }else if(!view.term){branchPane.hidden=!branchSlug}
+ // Keep the recommendation list and its expanded sections when leaving search.
+ backButton.hidden=!view.term;
+ const admin=$('known-admin');
+ q.value=view.term;
+ const restore=()=>{if(revision===viewRevision)window.scrollTo(0,newEntry?0:viewScroll.get(view.id)||0)};
+ if(view.term){
+  branchPane.hidden=true;admin.hidden=true;
+  const pending=view.book?displaySearch(view.term,view.book):submitBookSearch(view.term,displaySearch);
+  restore();if(!newEntry&&viewScroll.get(view.id))Promise.resolve(pending).then(restore,restore);
+ }else{
+  kyRequest?.abort();job++;results.replaceChildren();status.textContent='';$('chips').hidden=false;
+  updateKnownAdmin();
+  const slug=branchSlug;
+  if(slug)discoveryReady.then(()=>{if(revision===viewRevision&&!branchControl&&branchSlug===slug){branchSetup();checkBranchPicks()}});
+  requestAnimationFrame(restore);
+ }
+}
+window.addEventListener('popstate',()=>{
+ viewScroll.set(bookView.id,window.scrollY);
+ bookView=readBookView();showBookView(bookView);
+});
+backButton.onclick=()=>{
+ if(bookView.previous){history.back();return}
+ const url=new URL(location.href);url.hash='';
+ bookView={...bookView,term:'',book:null};
+ history.replaceState({bookView},'',url);showBookView(bookView,true);
+};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+history.replaceState({bookView},'');
+branchSetup();setUpKnown();showBookView(bookView);
 
 discoveryReady.then(()=>{if(branchSlug)renderFresh(branchSlug)});

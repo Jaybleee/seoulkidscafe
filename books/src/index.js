@@ -366,19 +366,19 @@ function openSearch(term,book){
  const libraryShown=showCatalog(term,n,book,signal,readBasic,resolveIdentity);
  libraryShown.finally(()=>resolveIdentity(null));
  sources(term,book,n,signal,libraryShown,readBasic,catalogIdentity);
+ return libraryShown;
 }
-$('search').onsubmit=async e=>{
- e.preventDefault();const term=q.value.trim();if(!term)return;
+function submitBookSearch(term,open=openSearch){
+ term=term.trim();if(!term)return;
  const digits=term.replace(/[\s-]/g,'');
  if(/^97[89]\d{10}$/.test(digits)){
   if([...digits].reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10){status.textContent='ISBN-13 마지막 숫자를 확인해 주세요.';return}
   const known=examples.find(x=>x.isbn===digits);
-  openSearch(term,known||{isbn:digits});
-
-  return
+  return open(term,known||{isbn:digits});
  }
- const verified=examples.find(x=>x.isbn==='9788939572591'&&x.title.replace(/\s+/g,'')===term.replace(/\s+/g,''));openSearch(term,verified);
-};
+ const verified=examples.find(x=>x.isbn==='9788939572591'&&x.title.replace(/\s+/g,'')===term.replace(/\s+/g,''));return open(term,verified);
+}
+$('search').onsubmit=e=>{e.preventDefault();submitBookSearch(q.value)};
 if(typeof location!=='undefined'){const incoming=new URLSearchParams(location.hash.slice(1)).get('q');if(incoming){q.value=incoming.slice(0,120);$('search').requestSubmit()}}
 </script></html>`.replace('__DISTRICTS__',JSON.stringify(districts)).replace('__EXAMPLES__',JSON.stringify(examples)).replace('__CATALOG__',JSON.stringify(catalog)).replace('__CATALOG_CODES__',JSON.stringify(catalogCodes)).replace('__CATALOG_ALIASES__',JSON.stringify(catalogAliases)).replace('__RECOMMENDATIONS__',JSON.stringify(recommendationPools.map(pool=>pool.map(({src,...meta})=>meta)))).replace('__RECO_SELECTOR__',()=>selectRecommendationBatch.toString());
 const originalWorker={async fetch(request,env){

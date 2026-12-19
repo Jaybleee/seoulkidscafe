@@ -27,6 +27,8 @@ finder=assertReplace(finder,"sort((a,b)=>Number(nearby.has", "sort((a,b)=>(selec
 finder=assertReplace(finder,"th.title=r.name;th.scope='row';th.append(name);",`const slug=Object.keys(libraries).find(slug=>branchMatch(r.name,libraries[slug]));if(slug){name.className='section-link';const a=branchAction(r.name,weekLink(slug));a.className='section-link';a.setAttribute('aria-label',r.name+' 프로그램 보기');th.append(a);if(slug===branchSlug)tr.classList.add('is-branch');}else th.append(name);th.title=r.name;th.scope='row';`);
 finder=finder.replace(/if\(typeof location!=='undefined'\)\{const incoming=.*?\}\}\n(?=<\/script>)/,()=>read('./src/finder-extra.js'));
 finder=assertReplace(finder,'<p class="sub" id="status" role="status"></p>',`<details id="known-admin"><summary>숨긴 추천</summary><ul id="known-list"></ul></details><div id="rec-feedback" class="rec-feedback" hidden><p id="known-status" role="status"></p><div id="feedback-action"></div></div><p class="sub" id="status" role="status"></p>`);
+finder=assertReplace(finder,'function openSearch(term,book){','function displaySearch(term,book){');
+finder=assertReplace(finder,'<p class="sub" id="status" role="status"></p>','<button id="book-back" type="button" class="quiet-action" hidden>‹ 이전 화면</button><p class="sub" id="status" role="status"></p>');
 finder=assertReplace(finder,'const apiRoot=',read('./src/preferences-extra.js')+'\nconst apiRoot=');
 if(!finder.includes('branchSetup();'))throw Error('Missing branch behavior');
 write('./index.html',finder);
