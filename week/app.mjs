@@ -1,7 +1,7 @@
 import {swipeMotion} from "./swipe-motion.mjs";
 import {enableSwipeTabs} from "./swipe-tabs.mjs?v=2";
 import {autoHideTabs} from "./scroll-tabs.mjs";
-import {familyEnabled,createFamilyClient,isolateItems,validInvite,inviteFromHash,familyInviteState} from "./family-sync.mjs?v=3";
+import {familyEnabled,createFamilyClient,isolateItems,validInvite,inviteFromHash,familyInviteState,familyDisplayName} from "./family-sync.mjs?v=4";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
 import {topics,tagsFor,matchesProgramQuery,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=6";
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=6";
@@ -14,7 +14,7 @@ const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return 
 const F=read(FAVORITES_KEY), E=read("kidsWeekEventFavorites");
 const save=(k,set)=>{try{localStorage.setItem(k,JSON.stringify([...set]));return true}catch{return false}};
 const sync=familyEnabled?createFamilyClient():null;
-let family={connected:false,items:[],devices:0},familyBusy=false,inviteCode="",createdInvite="",syncHadError=false,familyManageOpen=false;
+let family={connected:false,items:[],devices:0,name:"",canName:false},familyBusy=false,inviteCode="",createdInvite="",syncHadError=false,familyManageOpen=false;
 const familyMarker="kidsWeekFamilyLinked";
 function rememberFamily(on){try{if(on)localStorage.setItem(familyMarker,"1");else localStorage.removeItem(familyMarker)}catch{}}
 function wasLinked(){try{return localStorage.getItem(familyMarker)==="1"}catch{return false}}
@@ -27,7 +27,15 @@ function clearFamilyInvite(){
  inviteCode="";
  if(inviteFromHash(location.hash))history.replaceState(history.state,"","#saved");
 }
-const normalizeFamily=data=>({connected:data?.connected===true,items:isolateItems(data?.items),devices:Number(data?.devices)||0});
+const normalizeFamily=data=>({connected:data?.connected===true,items:isolateItems(data?.items),devices:Number(data?.devices)||0,name:familyDisplayName(data?.name)||"",canName:Boolean(data&&Object.hasOwn(data,"name"))});
+function renderFamilyBadge(){
+ const badge=document.querySelector("#family-badge");
+ if(!badge)return;
+ const pending=wasLinked()&&!familyStatusReady;
+ badge.textContent=family.connected?(family.name||"가족 연결됨")+(syncHadError?" · 확인 필요":""):pending?"가족 연결 확인 중":"가족 미연결";
+ badge.dataset.connected=String(family.connected&&!syncHadError);
+ badge.title=family.connected?badge.textContent+" · "+family.devices+"대":badge.textContent;
+}
 function setFamily(data){
  family=normalizeFamily(data);familyStatusReady=true;
  rememberFamily(family.connected);
@@ -54,7 +62,9 @@ function familyPanel(){
  (invitation==="conflict"?'<div class="family-options"><p class="meta family-note">이 브라우저는 이미 다른 가족 목록에 연결돼 있어 새 초대를 바로 수락할 수 없어요.</p><div class="links"><button class="quiet" data-family-action="confirm-leave"'+disabled+'>기존 연결 확인</button><button class="quiet" data-family-action="discard-incoming"'+disabled+'>초대 닫기</button></div></div>':"")+
  (createdInvite?'<div class="family-invite"><p class="meta">24시간 안에 한 브라우저에서만 수락할 수 있어요. 가족에게만 보내 주세요.</p><input type="text" aria-label="가족 초대 링크" readonly value="'+esc(createdInvite)+'">'+
  action("copy","복사")+action("dismiss-invite","닫기","초대 링크 표시 닫기")+'</div>':'')+
- '<div id="family-management" class="family-options"'+(familyManageOpen?'':' hidden')+'><div class="links"><button class="quiet" data-family-action="import"'+disabled+'>이 기기의 기존 즐겨찾기 합치기</button><button class="quiet" data-family-action="retry"'+disabled+'>새로고침</button><button class="quiet" data-family-action="confirm-leave"'+disabled+'>연결 끊기</button></div></div></section>';
+ '<div id="family-management" class="family-options"'+(familyManageOpen?'':' hidden')+'>'+
+ (family.canName?'<form id="family-name-form" class="family-name-form"><label for="family-name">가족 이름</label><input type="text" id="family-name" name="name" maxlength="24" value="'+esc(family.name)+'" placeholder="예: 우리 가족"'+disabled+'><button class="quiet" type="submit"'+disabled+'>저장</button></form>':"")+
+ '<div class="links"><button class="quiet" data-family-action="import"'+disabled+'>이 기기의 기존 즐겨찾기 합치기</button><button class="quiet" data-family-action="retry"'+disabled+'>새로고침</button><button class="quiet" data-family-action="confirm-leave"'+disabled+'>연결 끊기</button></div></div></section>';
 }
 function repaintFamilyPanel(focusKey){
  const panel=root.querySelector(".family-panel");if(!panel)return;
@@ -62,6 +72,7 @@ function repaintFamilyPanel(focusKey){
  root.querySelector('.family-panel [data-family-action="'+focusKey+'"]')?.focus({preventScroll:true});
 }
 function repaintFamily(){
+ renderFamilyBadge();
  if(tab==="map"){showMapList(only);focusPlace(find(pick),{pan:false})}else if(!dlg.open)render();
 }
 async function refreshFamily(showError=false){
@@ -75,6 +86,7 @@ async function refreshFamily(showError=false){
 }
 function familyError(error){
  const message=String(error?.message||"");
+ if(message.includes("invalid_family_name"))return "가족 이름은 24자 이내로 입력해 주세요.";
  if(message.includes("invalid_invite"))return "초대가 만료됐거나 이미 사용됐어요. 새 링크를 받아 주세요.";
  if(message.includes("too_many_devices"))return "연결 가능한 기기 수를 넘었어요.";
  if(message.includes("already_connected"))return "이 기기는 이미 다른 가족 목록에 연결돼 있어요.";
@@ -445,7 +457,16 @@ function refreshExpired(){
 }
 setInterval(()=>{if(!document.hidden)refreshExpired()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshExpired()});
-document.addEventListener("submit",e=>{
+document.addEventListener("submit",async e=>{
+ if(e.target.id==="family-name-form"){
+  e.preventDefault();
+  if(!sync||!family.connected||!family.canName||familyBusy)return;
+  familyBusy=true;
+  try{setFamily(await sync.rename(String(new FormData(e.target).get("name")??"")));syncHadError=false;msg("가족 이름을 저장했어요.")}
+  catch(error){msg(familyError(error))}
+  finally{familyBusy=false;repaintFamily()}
+  return
+ }
  if(e.target.id!=="prefs-form")return;
  e.preventDefault();
  const f=new FormData(e.target);
@@ -456,7 +477,7 @@ document.addEventListener("submit",e=>{
 window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 window.addEventListener("storage",ev=>{if(ev.key===FAVORITES_KEY&&!family.connected){F.clear();for(const id of read(FAVORITES_KEY))F.add(id);if(tab==="map"){if(only&&pick&&!F.has(pick))clearPlace();showMapList(only);focusPlace(find(pick),{pan:false})}else render()}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-render();
+render();renderFamilyBadge();
 const mainNav=document.querySelector("nav");
 autoHideTabs(mainNav);
 enableSwipeTabs(root.closest(".shell"),mainNav,{current:()=>tab,navigate:goto,modalOpen:()=>dlg.open,motion:swipeMotion(root)});

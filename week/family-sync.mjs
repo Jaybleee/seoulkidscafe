@@ -10,6 +10,9 @@ export function inviteFromHash(hash){
  return validInvite(token)?token:"";
 }
 export const familyInviteState=(token,connected,ready=true)=>!validInvite(token)?"none":!ready?"checking":connected?"conflict":"accept";
+export function familyDisplayName(value){
+ return typeof value==="string"&&!/[\u0000-\u001f\u007f]/.test(value)&&[...value.trim()].length<=24?value.trim():null;
+}
 export const isolateItems=items=>Array.isArray(items)?items.filter(e=>e&&["event","place"].includes(e.kind)&&typeof e.id==="string"&&e.id.length>0&&e.id.length<=160).map(e=>({kind:e.kind,id:e.id})):[];
 const blank={connected:false,devices:0,items:[]};
 
@@ -40,6 +43,7 @@ export function createFamilyClient(config=familyConfig,getSDK=()=>import(sdkURL)
   create:()=>call("create",{},true),
   join:(token)=>validInvite(token)?call("join",{token},true):Promise.reject(Error("invalid_invite")),
   invite:()=>call("invite"),
+  rename:(value)=>{const name=familyDisplayName(value);return name===null?Promise.reject(Error("invalid_family_name")):call("rename",{new_name:name})},
   set:(kind,id,saved)=>call("set",{item_kind:kind,item_id:id,is_saved:saved}),
   import:(items)=>call("import",{items:isolateItems(items).slice(0,1000)}),
   leave:()=>call("leave"),

@@ -15,3 +15,7 @@
 .family-invite{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px}
 .family-invite p{grid-column:1/-1}
 .family-invite input{min-width:0;min-height:44px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px;font-size:16px;background:white}
+#family-badge{margin-left:8px;min-width:0;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#family-badge[data-connected=true]{background:var(--soft);color:var(--green);border-color:transparent}
+.family-name-form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:3px 0;font-size:13px}
+.family-name-form input{min-width:0;width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--ink)}

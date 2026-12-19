@@ -236,3 +236,6 @@ html{overflow-x:clip}
 main.tab-sliding{will-change:transform}
 main.tab-sliding .selection{visibility:hidden}
 header,nav{touch-action:pan-y pinch-zoom}
+/* Match the compact native select visually, while keeping a 44px tap target. */
+.saved-toolbar .sort-location{position:relative;isolation:isolate;min-height:44px;padding:0 7px;border:0;background:transparent}
+.saved-toolbar .sort-location::before{content:"";position:absolute;z-index:-1;inset:8px 0;border:1px solid var(--line);border-radius:7px;background:var(--white);pointer-events:none}
