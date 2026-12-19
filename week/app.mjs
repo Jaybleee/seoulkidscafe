@@ -1,3 +1,4 @@
+import {seoulDay,validDay,addDays,weekDays,dateBuckets} from "./calendar.mjs";
 import {swipeMotion} from "./swipe-motion.mjs";
 import {enableSwipeTabs} from "./swipe-tabs.mjs?v=2";
 import {autoHideTabs} from "./scroll-tabs.mjs";
@@ -137,6 +138,7 @@ async function familySave(d){
 let places=[...placesExtra], loaded=false,failed=0,kind="전체",q="",only=false,tab="",pick="",map=null,mapEpoch=0,timer,listLimit=12,savedMode="장소",eventMode="",eventLimit=8;
 let programData={sources:{},events:[]},programReady=false;
 const prefKey="kidsWeekRecommendation";
+let programView="list",calendarDay=seoulDay();
 function readPref(){
  try {const p=JSON.parse(localStorage.getItem(prefKey)||"{}");return {birth:cleanYears(p.birth),district:cleanDistrict(p.district)}}catch{return {birth:[],district:""}}
 }
@@ -158,6 +160,11 @@ function persistPref(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}ca
 function applyPreset(){
  const parts=location.hash.slice(1).split("?");if(parts[0]!=="week"||!parts[1])return;
  const qp=new URLSearchParams(parts[1]);
+ if(qp.get("view")==="calendar"){
+  programView="calendar";
+  if(validDay(qp.get("date"))&&qp.get("date")>=seoulDay())calendarDay=qp.get("date");
+ }
+
  if(qp.has("birth"))pref.birth=cleanYears(qp.get("birth").split(","));
  if(qp.has("district"))pref.district=cleanDistrict(qp.get("district"));
  if(qp.has("nearby"))nearbyOnly=qp.get("nearby")==="1";
@@ -292,28 +299,71 @@ function rankingSettings(){
  const label=[pref.birth.map(x=>String(x).slice(0,4)).join("·")+(pref.birth.length?"년생":""),here?"현재 위치":pref.district].filter(Boolean).join(" · ");
  return '<details id="rank-settings"><summary>추천 기준'+(label?' <small>'+esc(label)+'</small>':' 설정')+'</summary><form id="prefs-form"><label><span>아이 출생연도</span><input name="birth" aria-describedby="prefs-help" inputmode="text" placeholder="예: 2022-05, 2025" value="'+esc(pref.birth.join(", "))+'"></label><label><span>가까운 자치구</span><select name="district">'+['',...seoulDistricts].map(x=>x?option(x,pref.district):'<option value="">선택 안 함</option>').join("")+'</select></label><div class="rank-actions"><button type="button" class="quiet" data-getlocation>'+(here?'현재 위치 해제':'현재 위치 사용')+'</button><button class="quiet" type="submit">적용</button></div><p class="note" id="prefs-help">월은 선택 입력이에요. 출생연도·월과 자치구는 이 브라우저에만 저장해요. 현재 위치는 저장하지 않아요. 나이 기준이 모호한 공지는 원문 확인이 필요해요.</p></form></details>';
 }
-function programResults(){
- if(!programReady)return {count:"불러오는 중…",html:empty("공식 프로그램을 불러오는 중이에요.")};
+function rankWeek(sort){
  const districtOf=e=>find(e.place)?.district||e.district;
  const ev=allEvents().filter(e=>(eventMode!=="관심 기관"||F.has(e.place))&&(!nearbyOnly||nearbyDistricts.includes(districtOf(e))));
- const ranked=rankPrograms(ev,places,{...pref,here,topic:chosenTopic,query:programQuery,sort:programSort,seed:pageSeed,eligible:eligibleOnly});
- const html=ranked.length?'<div class="cards">'+ranked.slice(0,eventLimit).map(r=>eventCard(r.e,r)).join("")+'</div>'+
- (ranked.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty("조건에 맞는 프로그램이 없어요.");
- return {count:ranked.length+"개",html};
+ return rankPrograms(ev,places,{...pref,here,topic:chosenTopic,query:programQuery,sort,seed:pageSeed,eligible:eligibleOnly});
+}
+const calendarLabel=d=>dayFmt.format(new Date(d+"T12:00:00+09:00"));
+const smallDate=d=>Number(d.slice(5,7))+"/"+Number(d.slice(8,10));
+function calendarPicker(days){
+ const dates=weekDays(calendarDay),today=seoulDay(),last=dates[6],prev=dates[0]>today;
+ const change=(n,label,icon,disabled=false)=>'<button class="quiet calendar-arrow" type="button" data-cal-step="'+n+'" aria-label="'+label+'"'+(disabled?' disabled':'')+'>'+icon+'</button>';
+ return '<div class="calendar-head">'+change(-1,"이전 주","‹",!prev)+
+ '<strong class="calendar-span">'+esc(smallDate(dates[0])+"–"+smallDate(last))+'</strong>'+change(1,"다음 주","›")+
+ '<button class="quiet calendar-today" type="button" data-cal-today>오늘</button><label class="calendar-jump"><span class="visually-hidden">날짜 선택</span><input type="date" aria-label="날짜 선택" min="'+today+'" max="2099-12-31" value="'+calendarDay+'"></label></div>'+
+ '<div class="calendar-days" role="group" aria-label="주간 달력">'+dates.map((d,i)=>{
+  const count=days.get(d)?.length||0,disabled=d<today;
+  return '<button type="button" class="calendar-day" data-cal-day="'+d+'" aria-pressed="'+(d===calendarDay)+'"'+(disabled?' disabled':'')+' aria-label="'+esc(calendarLabel(d)+", "+(programReady?count+"개":"일정 불러오는 중"))+'"><small>'+["월","화","수","목","금","토","일"][i]+'</small><strong>'+Number(d.slice(8,10))+'</strong><small>'+(disabled?'':programReady?(count||"–"):"·")+'</small></button>';
+ }).join("")+'</div>';
+}
+function programResults(){
+ const calendar=programView==="calendar";
+ if(calendarDay<seoulDay())calendarDay=seoulDay();
+ if(!programReady)return {count:"불러오는 중…",picker:calendar?calendarPicker(new Map()):"",html:empty("공식 프로그램을 불러오는 중이에요.")};
+ const ranked=rankWeek(calendar?"가까운 날짜":programSort);
+ let entries=ranked,picker="",extras="",heading="";
+ if(calendar){
+  const {days,ranges}=dateBuckets(ranked);
+  entries=days.get(calendarDay)||[];
+  picker=calendarPicker(days);
+  const covering=ranges.filter(x=>x.a<=calendarDay&&calendarDay<=x.b).map(x=>x.rank);
+  heading='<div class="calendar-results-heading"><h3>'+esc(calendarLabel(calendarDay))+'</h3><span>시간순</span></div>';
+  if(covering.length)extras='<details class="region-notices calendar-ranges"><summary>이 기간의 전시·프로그램 <small>'+covering.length+'개</small></summary><p class="meta">기간만 공개된 행사예요. 선택한 날의 운영 여부와 회차는 원문에서 확인해 주세요.</p><div class="cards">'+covering.map(r=>eventCard(r.e,r)).join("")+'</div></details>';
+ }
+ const html=heading+(entries.length?'<div class="cards">'+entries.slice(0,eventLimit).map(r=>eventCard(r.e,r)).join("")+'</div>'+
+ (entries.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty(calendar?"이 날짜에 확인된 프로그램이 없어요.":"조건에 맞는 프로그램이 없어요."))+extras;
+ return {count:entries.length+"개",html,picker};
 }
 function updateProgramResults(){
  const list=document.querySelector("#week-results");if(!list)return;
+ const focused=document.activeElement?.closest?.("#week-calendar");
+ const focusKey=focused?document.activeElement.dataset:{};
  const result=programResults();
  document.querySelector("#week-count").textContent=result.count;list.innerHTML=result.html;
- const notices=document.querySelector("#regional-notices");if(notices)notices.innerHTML=regionalNotices();
+ const calendar=document.querySelector("#week-calendar");if(calendar)calendar.innerHTML=result.picker;
+ if(focused){
+  const selector=focusKey.calStep?'[data-cal-step="'+focusKey.calStep+'"]:not(:disabled)':"calToday" in focusKey?"[data-cal-today]":"[data-cal-day][aria-pressed=true]";
+  calendar?.querySelector(selector)?.focus({preventScroll:true});
+ }
+ const notices=document.querySelector("#regional-notices");if(notices)notices.innerHTML=programView==="list"?regionalNotices():"";
+}
+function syncCalendarURL(){
+ if(tab!=="week")return;
+ const hash=programView==="calendar"?"#week?view=calendar&date="+calendarDay:"#week";
+ if(location.hash!==hash)history.replaceState(history.state,"",hash);
+}
+function selectCalendar(value){
+ if(validDay(value)&&value>=seoulDay()){calendarDay=value;eventLimit=8;syncCalendarURL();updateProgramResults()}
 }
 function week(){
- const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults();
- return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span id="week-count" role="status">'+result.count+'</span></div>'+
- '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+sortLocationSlot(programSort)+'</div>'+
+ const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults(),calendar=programView==="calendar";
+ return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead week-heading"><h2>다가오는 프로그램</h2><div class="week-heading-tools"><span id="week-count" role="status">'+result.count+'</span><div class="view-switch" role="group" aria-label="프로그램 보기">'+
+ '<button type="button" data-program-view="list" aria-pressed="'+(!calendar)+'">목록</button><button type="button" data-program-view="calendar" aria-pressed="'+calendar+'">달력</button></div></div></div>'+
+ '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+(calendar?'':sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+sortLocationSlot(programSort))+'</div>'+
  '<div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
  '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("nearby","동작·인접 지역",nearbyOnly)+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
- '<div id="week-results">'+result.html+'</div><div id="regional-notices">'+regionalNotices()+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><div class="list-tools"><span>'+ps.length+'곳</span>'+(ps.length>1?placeSortSelect():"")+'</div></div>'+
+ '<div id="week-calendar">'+result.picker+'</div><div id="week-results">'+result.html+'</div><div id="regional-notices">'+(calendar?'':regionalNotices())+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><div class="list-tools"><span>'+ps.length+'곳</span>'+(ps.length>1?placeSortSelect():"")+'</div></div>'+
  (ps.length?ps.map(placeBox).join(""):'<div class="links"><button class="quiet" data-openmap>지도에서 찾기</button><button class="quiet" data-jump="library-dongjak-english-maru">동작영어마루도서관</button></div>')+
  '<p class="note">연결된 공식 목록 기준입니다. 연령과 접수 상태는 신청 전에 원문에서 확인해 주세요.</p></section>';
 }
@@ -391,6 +441,10 @@ function render(){loadFamilyInvite();applyPreset();root.classList.remove("has-se
 function reselect(id){pick=id;q="";kind="전체";only=false;if(dlg.open)dlg.close();goto("map")}
 function eventDialog(ev){const p=find(ev.place);showDialog('<div class="between"><div><h2 id="dialogtitle">'+esc(ev.title)+'</h2><p class="meta">'+esc(p?.name||ev.venue)+'</p></div><button class="close" data-close aria-label="닫기">×</button></div><p class="when">'+esc(eventWhen(ev))+'</p><p>'+esc(ev.audience)+'</p><p class="note">공지 확인: '+asOf(ev)+' · 최신 접수 상태는 원문에서 확인해 주세요.</p><a class="cta" href="'+esc(ev.source)+'" target="_blank" rel="noopener">공식 접수 확인</a>'+ (p?'<div class="links"><button class="quiet" data-jump="'+esc(ev.place)+'">지도에서 기관 보기</button></div>':''))}
 document.addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;
+ if(d.programView){programView=d.programView==="calendar"?"calendar":"list";eventLimit=8;syncCalendarURL();render();root.querySelector("[data-program-view][aria-pressed=true]")?.focus({preventScroll:true});return}
+ if(d.calDay){selectCalendar(d.calDay);return}
+ if("calToday" in d){selectCalendar(seoulDay());return}
+ if(d.calStep){const next=addDays(calendarDay,7*Number(d.calStep));selectCalendar(next<seoulDay()?seoulDay():next);return}
  if(d.familyAction){void familyAction(d.familyAction);return}
  if((d.fav||d.esave)&&family.connected){void familySave(d);return}
  if((d.fav||d.esave)&&familyEnabled&&wasLinked()){msg("가족 목록의 연결을 확인하고 있어요.");return}
@@ -423,6 +477,7 @@ document.addEventListener("toggle",e=>{
 },true);
 document.addEventListener("change",e=>{
  const select=e.target;
+ if(select.matches?.(".calendar-jump input")){selectCalendar(select.value);return}
  if(select.id==="program-sort"||select.hasAttribute("data-saved-program-sort")){
   programSort=validateOrder(select.value,PROGRAM_ORDERS);persistOrder();eventLimit=8;
   if(tab==="week"){updateProgramResults();refreshVenueLists();refreshLocationControls()}
