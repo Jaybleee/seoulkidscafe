@@ -169,7 +169,8 @@ test('hiding a recommendation fills the same slot without rotating other books',
  class Item {
   constructor(text,cls){this.textContent=text;this.className=cls;this.children=[];this.dataset={};this.attrs={}}
   append(...items){for(const item of items){item.parent=this;this.children.push(item)}}
-  after(item){item.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,item)}
+  addEventListener(){}
+  classList={toggle(){}};
   replaceWith(item){item.parent=this.parent;this.parent.children[this.parent.children.indexOf(this)]=item}
   remove(){this.parent.children.splice(this.parent.children.indexOf(this),1)}
   replaceChildren(...items){this.children=[];this.append(...items)}
@@ -178,16 +179,18 @@ test('hiding a recommendation fills the same slot without rotating other books',
  }
  const root=new Item(),hidden=new Set();
  const lane=[...Array.from('ABCDEFGH',title=>({title}))], other=[{title:'Z'}];
- const tiles=()=>root.children.flatMap(r=>r.children.filter(x=>x.className?.includes('rec-trigger')));
- const visible=()=>tiles().map(t=>t.children[0].textContent);
+ const tiles=()=>root.children.flatMap(s=>s.children.find(r=>r.className==='rec-cover-row').children);
+ const visible=()=>tiles().map(t=>t.children[1].textContent);
  const sandbox={
-  $:()=>root,el:(_tag,t,c)=>new Item(t,c),pastReco:[],
+  $:()=>root,el:(_tag,t,c)=>new Item(t,c),pastReco:[],recommendationCoverObserver:{observe(){},unobserve(){},disconnect(){}},recommendationCoverQueue:[],
   pickRecommendationBatch:pools=>pools.map(p=>p.slice(0,4)),recoPools:[lane,other],recLaneLabels:['첫 항목','다른 항목'],
   recKey:t=>t.toLowerCase(),recommendationHidden:b=>hidden.has(b.title),localStorage:{setItem:()=>{}},branchWork:null,
   tagRecommendationRow:(r,b)=>{r.dataset.recKey=b.title.toLowerCase()},document:{querySelectorAll:tiles}
  };
  vm.createContext(sandbox);vm.runInContext(render+withdraw+';renderRecommendations()',sandbox);
  assert.deepEqual(visible(),['A','B','C','D','Z']);
+ assert.deepEqual(root.children.map(s=>s.children.filter(r=>r.className==='rec-cover-row').length),[1,1]);
+ assert.equal(tiles()[0].children[0].className,'rec-cover');
  // Skip a saved/hidden candidate that was never shown.
  hidden.add('E');hidden.add('B');sandbox.withdrawRecommendation({title:'B'});
  assert.deepEqual(visible(),['A','F','C','D','Z']);

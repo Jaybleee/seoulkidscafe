@@ -40,8 +40,25 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .rec-list[data-active-lane="6"]>[data-lane]:not([data-lane="6"]),
 .rec-list[data-active-lane="7"]>[data-lane]:not([data-lane="7"]){display:none}
 .branch-visit summary{cursor:pointer;color:var(--green);font-size:.84rem;padding:6px 0}.branch-visit .loantools a{min-height:36px;display:inline-flex;align-items:center}
+/* Each subject owns a single independently scrollable row of three whole tiles. */
+.rec-list#rec-list{display:block}
+.rec-shelf{min-width:0;margin:0;padding:3px 0 7px;border-bottom:1px solid var(--line)}
+.rec-list .rec-shelf-empty{display:none}
+.rec-shelf .rec-lane h3{font-size:.85rem;line-height:1.15;margin:0}
+.rec-shelf .rec-lane-more[hidden]{display:none}
+.rec-cover-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px) / 3);gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;min-width:0;padding:1px 0 3px}
+.rec-list .rec-cover-row .rec-trigger.rec-entry{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;color:var(--ink);font:inherit;background:transparent;border:0;border-radius:6px;min-width:0;margin:0;padding:0 3px 2px;text-align:center;cursor:pointer;min-height:110px;height:auto}
+.rec-list .rec-cover-row .rec-trigger.rec-entry:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.rec-list .rec-cover-row .rec-trigger.rec-entry[aria-expanded="true"]{background:var(--soft)}
+.rec-list .rec-cover-row .rec-trigger .item-label{white-space:normal;width:100%;height:2.56em;font-size:.76rem;font-weight:650;line-height:1.28;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.rec-cover{display:grid;place-items:center;width:100%;max-width:90px;height:84px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rec-cover img{display:block;width:100%;height:100%;object-fit:contain}
+.rec-cover-placeholder{font-size:.68rem;color:var(--dim)}
+@media(min-width:601px){.rec-cover{height:108px;max-width:125px}}
+
+.rec-cover-row .rec-trigger::after{content:none}
 </style><link rel="stylesheet" href="../ui/design.css?v=1"><main><header class="suite-header"><h1><a href="./" class="home-link suite-brand" aria-label="동네책찾기 첫 화면"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="../week/">이번 주 아이랑</a><a class="plain-nav suite-link" href="./library/">나의 도서관</a></nav></header>
-<form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><details id="branch-visit" class="branch-visit" hidden><summary>주소·방문 정보</summary><p id="branch-address" class="sub"></p><div class="loantools"><a id="branch-map" class="plain-nav" target="_blank" rel="noopener noreferrer">네이버지도로 길찾기</a><a id="branch-official" class="plain-nav" target="_blank" rel="noopener noreferrer">공식 도서관 안내</a></div></details><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><div class="reco-top-controls"><select id="rec-lane-choice" aria-label="추천 분야"></select><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div></div><ul id="rec-list" class="rec-list" data-active-lane="mixed" aria-live="polite"></ul></section>
+<form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><details id="branch-visit" class="branch-visit" hidden><summary>주소·방문 정보</summary><p id="branch-address" class="sub"></p><div class="loantools"><a id="branch-map" class="plain-nav" target="_blank" rel="noopener noreferrer">네이버지도로 길찾기</a><a id="branch-official" class="plain-nav" target="_blank" rel="noopener noreferrer">공식 도서관 안내</a></div></details><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><div class="reco-top-controls"><select id="rec-lane-choice" aria-label="추천 분야"></select><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div></div><ul id="rec-list" class="rec-list" data-active-lane="all" aria-live="polite"></ul></section>
 <details id="known-admin"><summary>숨긴 추천</summary><ul id="known-list"></ul></details><div id="rec-feedback" class="rec-feedback" hidden><p id="known-status" role="status"></p><div id="feedback-action"></div></div><button id="book-back" type="button" class="quiet-action" hidden>‹ 이전 화면</button><p class="sub" id="status" role="status"></p><div id="results"></div></main>
 <script type="module">
 import {placesExtra,placeCorrections} from "../week/config.mjs";
@@ -102,61 +119,151 @@ function recommendationReason(book){
  const summary=el('summary','추천 이유');summary.setAttribute('aria-label',book.title+' 추천 이유');
  box.append(summary,recommendationBody(book));return box;
 }
+// Cover lookups are separate from search and never delay the rows or their actions.
+const recommendationCoverCache=new Map();
+const recommendationCoverQueue=[];
+let recommendationCoverActive=0;
+function drainRecommendationCovers(){
+ while(recommendationCoverActive<4&&recommendationCoverQueue.length){
+  const [book,frame]=recommendationCoverQueue.shift();
+  if(!frame.isConnected||frame.closest('[hidden]')||!frame.getClientRects().length)continue;
+  recommendationCoverActive++;
+  loadRecommendationCover(book,frame).finally(()=>{recommendationCoverActive--;drainRecommendationCovers();});
+ }
+}
+async function loadRecommendationCover(book,frame){
+ const validISBN=v=>{
+  const isbn=String(v||'').replace(/[ -]/g,'');
+  return /^97[89][0-9]{10}$/.test(isbn)&&[...isbn].reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10===0?isbn:'';
+ };
+ const isbn=validISBN(book.isbn), title=book.query||book.title, lookup=isbn||title;
+ const key=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ const exact=item=>{
+  if(!item)return false;
+  if(isbn)return validISBN(item.isbn)===isbn;
+  const edition=String(item.title||'').replace(/\s*\([^()]*(?:에디션|개정판|일반판|보급판|양장)[^()]*\)\s*$/i,'').split(/\s+[:：]\s+/)[0];
+  return [title,book.title].some(t=>key(t)===key(edition))&&(!book.author||!item.author||key(item.author).includes(key(book.author))||key(book.author).includes(key(item.author)));
+ };
+ const read=async (route,params,ms)=>{
+  try{
+   const r=await fetch(apiRoot+'/api/'+route+'?'+new URLSearchParams(params),{signal:AbortSignal.timeout(ms),credentials:'omit'});
+   if(r.ok)return r.json();
+  }catch{}
+  return null;
+ };
+ try{
+  const cacheKey=isbn||title+'|'+(book.author||'');
+  if(!recommendationCoverCache.has(cacheKey)){
+   const request=(async()=>{
+    if(isbn)return {isbn};
+    if(book.label!=='영어 그림책'){
+     const item=(await read('kyobo',{q:lookup,phase:'basic'},12000))?.item;
+     if(exact(item)&&validISBN(item.isbn))return item;
+    }
+    const params={q:title,page:'1'};
+    if(book.label==='영어 그림책')params.branch='english-maru';
+    const catalog=await read('dongjak',params,13000);
+    return catalog?.books?.find(item=>validISBN(item.isbn)&&exact(item))||null;
+   })();
+   if(recommendationCoverCache.size>=160)recommendationCoverCache.delete(recommendationCoverCache.keys().next().value);
+   recommendationCoverCache.set(cacheKey,request);
+  }
+  const item=await recommendationCoverCache.get(cacheKey);
+  if(!frame.isConnected||!item)return;
+  const edition=validISBN(item.isbn);
+  const urls=[];
+  const cover=safe(item.cover);if(cover?.startsWith('https://'))urls.push(cover);
+  if(book.label==='영어 그림책')urls.push('https://covers.openlibrary.org/b/isbn/'+edition+'-M.jpg?default=false');
+  urls.push('https://contents.kyobobook.co.kr/sih/fit-in/200x0/pdt/'+edition+'.jpg');
+  const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+  function tryNext(){const url=urls.shift();if(url&&frame.isConnected)img.src=url}
+  img.onload=()=>{if(img.naturalWidth>5&&img.naturalHeight>5)frame.replaceChildren(img);else tryNext()};
+  img.onerror=tryNext;tryNext();
+ }catch{}
+}
+const recommendationCoverObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  const frame=entry.target;recommendationCoverObserver.unobserve(frame);
+  recommendationCoverQueue.push([frame.recommendationBook,frame]);
+ }
+ drainRecommendationCovers();
+},{threshold:.15}):null;
+
 function renderRecommendations(){
- const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');list.replaceChildren();
- const byLane=pickRecommendationBatch(recoPools.map(pool=>pool.filter(b=>!recommendationHidden(b))),seenHistory,4);
+ const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');
+ recommendationCoverObserver?.disconnect();recommendationCoverQueue.length=0;list.replaceChildren();
+ const byLane=pickRecommendationBatch(recoPools.map(pool=>pool.filter(b=>!recommendationHidden(b))),seenHistory,9);
  const recKey=b=>b.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
- pastReco=[byLane.map(items=>items.map(recKey)),...seenHistory].slice(0,3);
+ pastReco=[byLane.map(items=>items.slice(0,3).map(recKey)),...seenHistory].slice(0,3);
  try{localStorage.setItem('nearby-rotation-v4',JSON.stringify(pastReco))}catch{}
  const shown=new Set(byLane.flat().map(recKey));
- let openDrawer=null,drawerId=0;
+ let openDrawer=null;
  const order=[0,6,7,1,2,3,4,5].filter(lane=>lane<byLane.length);
  for(const lane of order){
   const picks=byLane[lane];
-  const header=el('li',recLaneLabels[lane],'rec-lane');header.dataset.lane=lane;
-  const more=el('button','더 보기','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 더 보기');
-  header.append(more);list.append(header);
-  let tail=header;
+  const section=el('li','','rec-shelf');section.dataset.lane=lane;
+  const header=el('div','','rec-lane'), heading=el('h3',recLaneLabels[lane]);
+  heading.id='recommendation-lane-'+lane;
+  const more=el('button','다음 ›','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 다음 추천');
+  header.append(heading,more);
+  const row=el('div','','rec-cover-row');row.id='recommendation-row-'+lane;
+  row.setAttribute('role','group');row.setAttribute('aria-labelledby',heading.id);more.setAttribute('aria-controls',row.id);
+  const detail=el('div','','rec-drawer');detail.hidden=true;detail.id='recommendation-detail-'+lane;
+  section.append(header,row,detail);list.append(section);
   const nextPick=()=>recoPools[lane].find(b=>!shown.has(recKey(b))&&!recommendationHidden(b));
-  function makeTile(b,detail){
+  function makeTile(b){
    const tile=el('button','','rec-entry rec-trigger');tile.type='button';
    tile.setAttribute('aria-label',b.title+' 추천 이유');
    tile.setAttribute('aria-expanded','false');tile.setAttribute('aria-controls',detail.id);
-   tile.append(el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
+   const frame=el('span','','rec-cover');frame.setAttribute('aria-hidden','true');frame.recommendationBook=b;
+   frame.append(el('span','표지 없음','rec-cover-placeholder'));
+   tile.append(frame,el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
+   if(recommendationCoverObserver)recommendationCoverObserver.observe(frame);
+   else queueMicrotask(()=>{recommendationCoverQueue.push([b,frame]);drainRecommendationCovers()});
    function close(){tile.setAttribute('aria-expanded','false');detail.hidden=true;detail.replaceChildren();openDrawer=null;}
    tile.onclick=()=>{
     const wasOpen=tile.getAttribute('aria-expanded')==='true';openDrawer?.();
     if(wasOpen)return;
     tile.setAttribute('aria-expanded','true');
-    detail.replaceChildren(el('h3',b.title,'rec-drawer-title'),recommendationBody(b,true));detail.hidden=false;openDrawer=close;
+    detail.replaceChildren(el('h4',b.title,'rec-drawer-title'),recommendationBody(b,true));detail.hidden=false;openDrawer=close;
    };
    tile.refillRecommendation=()=>{
     const hadFocus=document.activeElement===tile||tile.getAttribute('aria-expanded')==='true'&&detail.contains(document.activeElement);
     if(tile.getAttribute('aria-expanded')==='true')close();
+    recommendationCoverObserver?.unobserve(frame);
     const next=nextPick();
     if(next){
-     shown.add(recKey(next));const replacement=makeTile(next,detail);
+     shown.add(recKey(next));const replacement=makeTile(next);
      tile.replaceWith(replacement);if(hadFocus)replacement.focus({preventScroll:true});
     }else{
-     tile.remove();if(hadFocus)$('rec-more').focus({preventScroll:true});
+     tile.remove();if(hadFocus)(row.firstElementChild||$('rec-more')).focus({preventScroll:true});
     }
-    more.hidden=!nextPick();
+    updateMore();
    };
    return tile;
   }
-  function insert(items){
-   for(let i=0;i<items.length;i+=2){
-    const pair=el('li','','rec-pair'),detail=el('div','','rec-drawer');pair.dataset.lane=lane;
-    detail.hidden=true;detail.id='recommendation-detail-'+(++drawerId);
-    for(const b of items.slice(i,i+2))pair.append(makeTile(b,detail));
-    pair.append(detail);tail.after(pair);tail=pair;
-   }
+  function addMore(){
+   const added=[];
+   while(added.length<6){const b=nextPick();if(!b)break;shown.add(recKey(b));const tile=makeTile(b);row.append(tile);added.push(tile)}
+   return added;
   }
-  insert(picks);
-  more.hidden=!nextPick();
+  function updateMore(){
+   section.classList.toggle('rec-shelf-empty',!row.children.length);
+   more.hidden=row.children.length<=3&&!nextPick();
+  }
+  row.append(...picks.map(makeTile));updateMore();
+  row.addEventListener('scroll',()=>{
+   if(row.clientWidth&&row.scrollLeft>0&&row.scrollLeft+row.clientWidth>=row.scrollWidth-4&&nextPick()){
+    addMore();updateMore();
+   }
+  },{passive:true});
   more.onclick=()=>{
-   const added=[];while(added.length<4){const b=nextPick();if(!b)break;shown.add(recKey(b));added.push(b)}
-   insert(added);more.hidden=!nextPick();
+   const atEnd=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+   if(atEnd&&nextPick())addMore();
+   const target=atEnd&&row.scrollLeft+row.clientWidth>=row.scrollWidth-4?0:row.scrollLeft+row.clientWidth+8;
+   row.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   updateMore();
   };
  }
 }
@@ -751,11 +858,10 @@ backButton.onclick=()=>{
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 history.replaceState({bookView},'');
 const recoLaneChoice=$('rec-lane-choice');
-const mixedLanes=el('option','추천 모아보기');mixedLanes.value='mixed';recoLaneChoice.append(mixedLanes);
+const allLanes=el('option','모든 분야');allLanes.value='all';recoLaneChoice.append(allLanes);
 for(const lane of [0,6,7,1,2,3,4,5]){
  const option=el('option',recLaneLabels[lane]);option.value=lane;recoLaneChoice.append(option);
 }
-const allLanes=el('option','모든 분야');allLanes.value='all';recoLaneChoice.append(allLanes);
 recoLaneChoice.onchange=()=>$('rec-list').dataset.activeLane=recoLaneChoice.value;
 branchSetup();setUpKnown();showBookView(bookView);
 
