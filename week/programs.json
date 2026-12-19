@@ -176,7 +176,8 @@
         "library-dongjak-ys"
       ],
       "scanned": 31,
-      "unmatched": 0
+      "unmatched": 0,
+      "stale": true
     },
     "seoul-culture": {
       "checked": "2026-12-19",
@@ -200,7 +201,8 @@
         "museum-한양도성박물관"
       ],
       "scanned": 283,
-      "unmatched": 0
+      "unmatched": 0,
+      "stale": true
     }
   },
   "events": [
@@ -263,17 +265,6 @@
       "provider": "seoul-culture",
       "allDay": true,
       "venue": "서울우리소리박물관"
-    },
-    {
-      "id": "dongjak-program-5587",
-      "place": "library-dongjak-kkamangdol-lib",
-      "title": "까망돌도서관 어린이 동아리 <독깨비>",
-      "audience": "초등3~4학년 8명 · 까망돌도서관 프로그램실(B1)",
-      "start": "2026-03-21T10:00:00+09:00",
-      "end": "2026-12-19T12:00:00+09:00",
-      "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=58&category_idx=0&teach_idx=5587",
-      "provider": "dongjak",
-      "allDay": false
     },
     {
       "id": "dongjak-program-5598",
@@ -835,42 +826,6 @@
       "provider": "seoul-kids",
       "allDay": false,
       "venue": "서울형키즈카페 용산구한강로동점(용산도담도담실내놀이터)"
-    },
-    {
-      "id": "kids-program-12046",
-      "place": "kids-kc_060",
-      "title": "[동작키즈카페 신대방1동점(서울형)]12월 원어민영어_프로그램_20-26년생",
-      "audience": "0세 ~ 6세",
-      "start": "2026-12-19T11:10:00+09:00",
-      "end": "2026-12-19T12:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12046",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 동작구 신대방1동점(동작키즈카페)"
-    },
-    {
-      "id": "kids-program-12153",
-      "place": "kids-kc_107",
-      "title": "영등포구민(1타임) - 19 Seeds in My watermelon",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T11:20:00+09:00",
-      "end": "2026-12-19T12:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12153",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)"
-    },
-    {
-      "id": "kids-program-12154",
-      "place": "kids-kc_107",
-      "title": "타구민 및 서울생활권자(1타임) - 19 Seeds in My watermelon",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T11:20:00+09:00",
-      "end": "2026-12-19T12:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12154",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)"
     },
     {
       "id": "kids-program-12281",
