@@ -1,0 +1,75 @@
+/* Pass path to a local @electric-sql/pglite/dist directory to run. */
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+const dist=resolve(process.argv[2]);
+const {PGlite}=await import(pathToFileURL(resolve(dist,"index.js")));
+const {pgcrypto}=await import(pathToFileURL(resolve(dist,"contrib/pgcrypto.js")));
+const db=new PGlite({extensions:{pgcrypto}});
+await db.exec(`
+ create role anon; create role authenticated; create schema auth;
+ create table auth.users(id uuid primary key);
+ create function auth.uid() returns uuid language sql stable as
+ 'select nullif(current_setting(''request.jwt.claim.sub'',true),'''')::uuid';
+ insert into auth.users values ('00000000-0000-0000-0000-000000000001'),
+ ('00000000-0000-0000-0000-000000000002'),('00000000-0000-0000-0000-000000000003');
+`);
+await db.exec(await readFile(new URL("./family.sql",import.meta.url),"utf8"));
+const user=async n=>db.exec(`reset role; set request.jwt.claim.sub='00000000-0000-0000-0000-00000000000${n}'; set role authenticated`);
+const val=async(sql,params)=> (await db.query("select "+sql+" as value",params)).rows[0].value;
+
+await user(1);
+await val("public.week_family_create()");
+await val("public.week_family_set('place','library-1',true)");
+await db.exec("reset role");
+const migration=await readFile(new URL("./family-books.sql",import.meta.url),"utf8");
+await db.exec(migration);
+await db.exec(migration);
+await db.exec("set role anon");
+await assert.rejects(val("public.week_family_books_read()"),/permission denied/);
+await assert.rejects(val("public.week_family_books_set('Sample','','',true)"),/permission denied/);
+const state=()=>val("public.week_family_books_read()");
+const set=(t,a,i,s,m={},r=false)=>val("public.week_family_books_set($1,$2,$3,$4,$5::jsonb,$6)",[t,a,i,s,JSON.stringify(m),r]);
+await user(1);
+assert.deepEqual(await state(),{connected:true,devices:1,items:[]});
+const details={stage:"done",owned:true,finish:"2026-12-19",note:"first\nsecond"};
+const shared=(await set("A Book","Writer","978-1234567890",true,details)).items[0];
+assert.deepEqual(shared,{title:"A Book",author:"Writer",isbn:"9781234567890",...details});
+await set("Duplicate","Else","9781234567890",true,{stage:"want"});
+assert.deepEqual((await state()).items,[shared]);
+await set("A Book","Writer","9781234567890",true,{stage:"reading"},true);
+assert.deepEqual((await state()).items,[{title:"A Book",author:"Writer",isbn:"9781234567890",stage:"reading"}]);
+await set("  Other    Book "," A Writer ","",true);
+await set("other book","a writer","",true);
+assert.equal((await state()).items.length,2);
+for(const m of [{forbidden:true},{owned:"true"},{stage:"unknown"},{finish:"2026-02-30"},{note:"x".repeat(1001)},{note:"a\tb"}])
+ await assert.rejects(set("Bad","","",true,m),/invalid_book_meta/);
+const invite=(await val("public.week_family_invite()")).token;
+await user(2);
+await val("public.week_family_join($1)",[invite]);
+assert.equal((await state()).devices,2);
+assert.equal((await state()).items.length,2);
+await assert.rejects(val("(select count(*) from week_private.family_book)"),/permission denied/);
+await assert.rejects(val("week_private.books_snapshot(null)"),/permission denied/);
+await user(3);
+await val("public.week_family_create()");
+assert.deepEqual(await state(),{connected:true,devices:1,items:[]});
+await set("A Book","Writer","9781234567890",false);
+await set("Other Book","A Writer","",true,{note:"separate family"});
+await user(1);
+assert.equal((await state()).items.length,2);
+assert.deepEqual((await val("public.week_family_read()")).items,[{kind:"place",id:"library-1"}]);
+await user(2);
+await val("public.week_family_leave()");
+assert.deepEqual(await state(),{connected:false,devices:0,items:[]});
+await assert.rejects(set("A Book","Writer","9781234567890",false),/not_connected/);
+await user(1);
+assert.equal((await state()).items.length,2);
+await val("public.week_family_leave()");
+await db.exec("reset role");
+assert.equal(await val("(select count(*) from week_private.family_book)"),1);
+await user(3);
+assert.deepEqual((await state()).items,[{title:"Other Book",author:"A Writer",isbn:"",note:"separate family"}]);
+await db.close();
+console.log("Passed: migration replay, privileges, family isolation, disconnect/cascade, dedupe, explicit metadata, and legacy favorites.");
