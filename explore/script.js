@@ -173,6 +173,13 @@ function saveFavorites() {
   }
 }
 
+function syncFavoriteButton(button, placeId) {
+  const saved = state.favorites.has(placeId);
+  button.textContent = saved ? "♥" : "♡";
+  button.setAttribute("aria-label", "즐겨찾기");
+  button.setAttribute("aria-pressed", String(saved));
+}
+
 function toggleFavorite(placeId) {
   if (state.favorites.has(placeId)) {
     state.favorites.delete(placeId);
@@ -180,7 +187,7 @@ function toggleFavorite(placeId) {
     state.favorites.add(placeId);
   }
   saveFavorites();
-  filterPlaces();
+  filterPlaces({ preserveMapView: true });
 }
 
 function ageNumbersToGroups(numbers) {
@@ -732,7 +739,7 @@ function activeSummary() {
   return parts;
 }
 
-function filterPlaces() {
+function filterPlaces({ preserveMapView = false } = {}) {
   const query = elements.searchInput.value.trim().toLowerCase();
   const district = elements.districtFilter.value;
   const theme = elements.themeFilter.value;
@@ -775,7 +782,7 @@ function filterPlaces() {
   elements.activeFilters.textContent = summary.join(" · ");
   updateFilterSummaries();
   renderCards();
-  updateMarkers();
+  updateMarkers({ preserveMapView });
 }
 
 function ensureReservationSheet() {
@@ -847,8 +854,13 @@ function initMap() {
   const handlePopupAction = (event) => {
     const button = event.target.closest("[data-popup-action]");
     if (!button) return;
+    if (button.dataset.popupAction === "favorite" && event.type !== "click") return;
     event.preventDefault();
     event.stopPropagation();
+    if (button.dataset.popupAction === "favorite") {
+      toggleFavorite(button.dataset.placeId);
+      return;
+    }
     if (button.dataset.popupAction === "show-list") {
       showPlaceCardInList(button.dataset.placeId || state.activeId);
       state.map.closePopup();
@@ -932,7 +944,10 @@ function popupHtml(place) {
         <span>${escapeHtml(place.district)}</span>
         <strong>${escapeHtml(place.categoryLabel)}</strong>
       </div>
-      <h3>${escapeHtml(place.name)}</h3>
+      <div class="popup-title">
+        <h3>${escapeHtml(place.name)}</h3>
+        <button type="button" class="favorite-button popup-favorite" data-popup-action="favorite" data-place-id="${escapeHtml(place.id)}" aria-label="즐겨찾기" aria-pressed="${state.favorites.has(place.id)}">${state.favorites.has(place.id) ? "♥" : "♡"}</button>
+      </div>
       ${image}
       <p class="popup-summary">${escapeHtml(place.summary || "")}</p>
       <div class="popup-facts">${facts}</div>
@@ -941,18 +956,28 @@ function popupHtml(place) {
   `;
 }
 
-function updateMarkers() {
-  state.markers.forEach((marker) => marker.remove());
-  state.markers.clear();
+function updateMarkers({ preserveMapView = false } = {}) {
+  const visible = new Set(state.filtered.map((place) => place.id));
+  state.markers.forEach((marker, id) => {
+    if (!preserveMapView || !visible.has(id)) {
+      marker.remove();
+      state.markers.delete(id);
+    } else {
+      const button = marker.getPopup().getElement()?.querySelector(".popup-favorite");
+      if (button) syncFavoriteButton(button, id);
+    }
+  });
   const bounds = [];
   state.filtered.forEach((place) => {
     if (place.lat === null || place.lng === null) return;
+    if (state.markers.has(place.id)) return;
     const marker = L.marker([place.lat, place.lng], { icon: markerIcon(place) }).addTo(state.map);
-    marker.bindPopup(popupHtml(place));
+    marker.bindPopup(() => popupHtml(place));
     marker.on("click", () => setActivePlace(place.id, { openPopup: true, pinToTop: true }));
     state.markers.set(place.id, marker);
     bounds.push([place.lat, place.lng]);
   });
+  if (preserveMapView) return;
   if (bounds.length) {
     state.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
   } else {
@@ -1011,8 +1036,7 @@ function renderCards() {
     const statusLabel = place.statusLabel || "운영 확인";
     statusChip.textContent = statusLabel;
     statusChip.classList.toggle("is-closed", statusLabel.includes("휴무"));
-    favoriteButton.textContent = state.favorites.has(place.id) ? "♥" : "♡";
-    favoriteButton.setAttribute("aria-label", state.favorites.has(place.id) ? "즐겨찾기 해제" : "즐겨찾기 저장");
+    syncFavoriteButton(favoriteButton, place.id);
     name.textContent = place.name;
     summary.textContent = place.summary;
     age.textContent = place.ageLabel || "연령 확인 필요";
@@ -1063,6 +1087,7 @@ function renderCards() {
       setActivePlace(place.id, { openPopup: false, pinToTop: false });
     });
     card.addEventListener("keydown", (event) => {
+      if (event.target !== card) return;
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         setActivePlace(place.id, { openPopup: false, pinToTop: false });

@@ -922,6 +922,33 @@ h1 em {
   width: min(76vw, 292px);
 }
 
+.popup-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.popup-title .popup-favorite {
+  position: static;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border: 1px solid currentColor;
+  box-shadow: none;
+}
+
+.popup-favorite[aria-pressed="true"] {
+  background: #fff2f3;
+}
+
+.popup-favorite:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .popup-card h3 {
   margin: 2px 0 8px;
   font-size: 0.88rem;
