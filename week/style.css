@@ -86,3 +86,9 @@ body:has(main.has-selection) #toast{bottom:calc(var(--nav-height) + 190px + env(
 #prefs-form .note{margin:0}
 .event-tags{margin:4px 0 0;display:flex;gap:4px;flex-wrap:wrap}
 .event-tags span{padding:2px 6px;background:#eff4e5;color:#325a40;border-radius:6px;font-size:11px;font-weight:700}
+.region-notices{margin-top:12px;background:white;border:1px solid var(--line);border-radius:11px;padding:7px 10px}
+.region-notices summary{font-weight:760;cursor:pointer;min-height:30px;color:var(--green);font-size:14px}
+.region-notices summary small{color:var(--muted);font-size:12px}
+.notice-items{display:grid;max-height:420px;overflow:auto;margin:5px 0;border-top:1px solid var(--line)}
+.notice-items a{display:block;padding:7px 3px;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.notice-items small{display:block;color:var(--muted);font-size:12px}

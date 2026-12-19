@@ -1,5 +1,11 @@
 import {https} from "./model.mjs";
-const official={"seoul-kids":"umppa.seoul.go.kr","dongjak":"lib.dongjak.go.kr","seoul-culture":"culture.seoul.go.kr"};
+const official={
+ "seoul-kids":["umppa.seoul.go.kr"],"kids-notices":["umppa.seoul.go.kr"],"dongjak":["lib.dongjak.go.kr"],"seoul-culture":["culture.seoul.go.kr"],
+ "gwanak-libraries":["lib.gwanak.go.kr"],"ydp-libraries":["www.ydplib.or.kr"],"yongsan-libraries":["www.yslibrary.or.kr"],
+ "seocho-libraries":["www.seocholib.or.kr","forest.seocholib.or.kr","seoi.seocholib.or.kr","jamwon.seocholib.or.kr","picturebook.seocholib.or.kr","naegok.seocholib.or.kr","yangjae.seocholib.or.kr","seocho.seocholib.or.kr"],
+ "regional-verified":["blog.naver.com","m.blog.naver.com","www.yslibrary.or.kr","lib.gwanak.go.kr","www.ydplib.or.kr","forest.seocholib.or.kr","yangjae.seocholib.or.kr","www.scscc.or.kr"]
+};
+export const trustedNotice=url=>Boolean(https(url)&&Object.values(official).some(hosts=>hosts.includes(new URL(url).hostname)));
 export function validFeed(data){
  return Boolean(data?.version===1&&data.sources&&typeof data.sources==="object"&&Array.isArray(data.events));
 }
@@ -8,14 +14,15 @@ export function normalizeFeed(data){
  const sources=Object.fromEntries(Object.entries(data.sources).filter(([k,v])=>Object.hasOwn(official,k)&&Array.isArray(v?.places)&&/^\d{4}-\d{2}-\d{2}$/.test(v.checked)));
  const events=data.events.filter(e=>{
   return e&&typeof e.id==="string"&&typeof e.place==="string"&&typeof e.title==="string"&&Object.hasOwn(sources,e.provider)&&
-    https(e.source)&&new URL(e.source).hostname===official[e.provider]&&Number.isFinite(Date.parse(e.start))&&Date.parse(e.end)>=Date.parse(e.start);
+    https(e.source)&&official[e.provider].includes(new URL(e.source).hostname)&&Number.isFinite(Date.parse(e.start))&&Date.parse(e.end)>=Date.parse(e.start);
  });
  return {sources,events};
 }
 export function combineFeeds(seed,remote){
  const base=normalizeFeed(seed), newer=normalizeFeed(remote);
  for(const [provider,source] of Object.entries(newer.sources)){
-  if((base.sources[provider]?.checked||"")>source.checked)continue;
+  const old=base.sources[provider];
+  if((old?.checkedAt||old?.checked||"")>(source.checkedAt||source.checked))continue;
   if(source.stale&&base.sources[provider]?.checked===source.checked&&!base.sources[provider].stale)continue;
   base.sources[provider]=source;
   base.events=base.events.filter(e=>e.provider!==provider).concat(newer.events.filter(e=>e.provider===provider));

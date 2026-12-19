@@ -1,5 +1,5 @@
 export const topics=["전체","그림책·독서","미술·만들기","공연·영화","신체놀이","과학·체험","전시","기타"];
-const topicRules=[/그림책|책 읽|독서|동화|낭독|도서관.*책|독서교실|책놀이|읽어주/,/미술|만들기|공예|색칠|그리기|그림 그|드로잉|클레이|원데이|색종이|리스|케이크/,/공연|극장|영화|뮤지컬|음악회|마술|인형극|콘서트|오케스트라/,/신체|체육|짐짐|댄스|운동|트램펄린|놀이체육|발레|태권/,/과학|체험|실험|로봇|관찰|생태|탐험|오감|감각|코딩/,/전시|갤러리|기획전|특별전/];
+const topicRules=[/그림책|책 읽|독서|동화|낭독|도서관.*책|독서교실|책놀이|읽어주/,/미술|만들기|공예|색칠|그리기|그림 그|드로잉|클레이|원데이|색종이|리스|케이크/,/공연|극장|영화|뮤지컬|음악회|마술|매직|버블쇼|벌룬쇼|뮤직|인형극|콘서트|오케스트라/,/신체|체육|짐짐|댄스|운동|트램펄린|놀이체육|발레|태권/,/과학|체험|실험|로봇|관찰|생태|탐험|오감|감각|코딩/,/전시|갤러리|기획전|특별전/];
 export function tagsFor(e){
  const title=(e.title||"").normalize("NFKC");
  const tags=topicRules.flatMap((re,i)=>re.test(title)?[topics[i+1]]:[]);
@@ -32,7 +32,7 @@ export function ageFit(e,birth,at=Date.now()){
  const aud=(e.audience||"").normalize("NFKC");
  const text=(aud+" "+(e.title||"").normalize("NFKC"));
  const eventAt=Math.max(at,Date.parse(e.start)||at),y=yearOf(eventAt),m=monthOf(eventAt);
- if(/전\s*연령|모든\s*연령|나이\s*제한\s*없/.test(aud)) return birth.map(b=>[b,"yes"]);
+ if(/전\s*연령|모든\s*연령|나이\s*제한\s*없|^\s*누구나(?:\s|$)/.test(aud)) return birth.map(b=>[b,"yes"]);
  const exactYear=text.match(/(20\d{2})\s*(?:년생|년\s*(?:~|∼|～|-))\s*(?:[~∼～-]\s*)?(20\d{2})\s*년생/);
  const monthDated=/20\d{2}\s*[.년]\s*\d{1,2}\s*월?\s*(?:생|~|-)|\d{2}[.]\s*\d{1,2}월생/.test(text);
  const givenYear=exactYear?[]:[...text.matchAll(/(20\d{2})\s*년생/g)].map(x=>+x[1]);
@@ -77,14 +77,15 @@ export function rankPrograms(events,places,{birth=[],district="",here=null,topic
   const possible=fit.some(([,q])=>q==="maybe");
   if(eligible&&!yes)return [];
   const ageRank=fit.length?(yes===fit.length?0:yes?1:possible?2:3):0;
-  const km=distanceKm(here,place),local=Boolean(district&&district===place?.district);
+  const km=distanceKm(here,place),local=Boolean(district&&district===(place?.district||e.district));
+  const closed=/접수마감|프로그램\s*마감|정원\s*마감|종료|취소|신청마감/.test(e.status||"");
   const nearRank=km===null?(here?4:district?(local?0:1):0):km<=2?0:km<=5?1:km<=10?2:3;
   const long=end-start>2*864e5;
   const timing=Math.floor((Math.max(start,at)-at)/864e5)+(long&&start<at?10:0);
-  return [{e,tags,fit,yes,possible,km,local,ageRank,nearRank,timing,start,long}];
+  return [{e,tags,fit,yes,possible,km,local,ageRank,nearRank,timing,start,long,closed}];
  }).sort((a,b)=>{
   if(sort==="가까운 날짜")return a.timing-b.timing||a.start-b.start||a.ageRank-b.ageRank;
   if(sort==="가까운 장소")return a.nearRank-b.nearRank||(a.km??Infinity)-(b.km??Infinity)||a.timing-b.timing||a.ageRank-b.ageRank;
-  return a.ageRank-b.ageRank||a.nearRank-b.nearRank||a.timing-b.timing||a.start-b.start;
+  return Number(a.closed)-Number(b.closed)||a.ageRank-b.ageRank||a.nearRank-b.nearRank||a.timing-b.timing||a.start-b.start;
  });
 }

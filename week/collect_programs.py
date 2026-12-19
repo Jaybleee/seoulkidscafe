@@ -1,5 +1,6 @@
 """Collect only public program metadata; write a portable, checked snapshot."""
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
@@ -124,7 +125,8 @@ def kids_rows(html,names,now):
             place="unlinked-kids-"+hashlib.sha256(name_key(name).encode()).hexdigest()[:16]
         age=has_class(row[1],"pg_lable02")
         url=CITY+"BD_selectKidsCafeProgrm.do?"+urlencode({"q_progrmSn":sid})
-        events.append(dict(record("kids-program-"+sid,place,t,age[0][1] if age else "",period,url,"seoul-kids"),venue=name))
+        events.append(dict(record("kids-program-"+sid,place,t,age[0][1] if age else "",period,url,"seoul-kids"),venue=name,district=(re.search(r"[가-힣]{1,7}구(?=\s)",name) or [""])[0],
+          status=("접수 전" if dates(row[3]["text"]) and dates(row[3]["text"])[0]>now else row[5]["text"])))
     return events,seen,unmatched
 
 def dj_rows(html,now):
@@ -232,10 +234,19 @@ def main():
     now=datetime.now(SEOUL)
     new={"version":1,"sources":{},"events":[]}
     successes=0
-    for key,fn in [("seoul-kids",collect_kids),("dongjak",collect_dongjak),("seoul-culture",collect_culture)]:
+    from regional_programs import providers
+    available=[("seoul-kids",collect_kids),("dongjak",collect_dongjak),("seoul-culture",collect_culture),*providers()]
+    from kids_notices import collect_kids_notices,get_notices
+    def board(at):
+        result=collect_kids_notices(at)
+        return (*result,[dict(n,published=n["posted"]) for n in get_notices(at)])
+    available.append(("kids-notices",board))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs=[(key,pool.submit(fn,now)) for key,fn in available]
+    for key,job in jobs:
         try:
-            events,covers,unknown,scanned=fn(now)
-            new["sources"][key]={"checked":now.date().isoformat(),"places":covers,"scanned":scanned,"unmatched":sum(unknown.values())}
+            events,covers,unknown,scanned,*extra=job.result()
+            new["sources"][key]={"checked":now.date().isoformat(),"checkedAt":now.isoformat(timespec="seconds"),"places":covers,"scanned":scanned,"unmatched":sum(unknown.values()),"notices":extra[0] if extra else []}
             new["events"].extend(events);successes+=1
             print(f"{key}: {scanned} rows, {len(events)} upcoming, {sum(unknown.values())} not linked to map")
             if unknown:print("Unmatched venues: "+", ".join(unknown.keys()))
@@ -245,7 +256,11 @@ def main():
                 new["sources"][key]=dict(previous["sources"][key],stale=True)
                 new["events"].extend(e for e in previous["events"] if e["provider"]==key and datetime.fromisoformat(e["end"])>now)
     if not successes: raise SystemExit("No successful sources; snapshot left unchanged")
-    new["events"]=sorted({e["id"]:e for e in new["events"]}.values(),key=lambda e:(e["start"],e["id"]))
+    distinct={}
+    # Keep the detailed official program when a verified blog duplicates its same occurrence URL.
+    for e in reversed(new["events"]):
+        distinct[(e["source"],e["start"])]=e
+    new["events"]=sorted({e["id"]:e for e in distinct.values()}.values(),key=lambda e:(e["start"],e["id"]))
     dest.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 if __name__=="__main__": main()
