@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {libraries,selectedLibrary,branchMatch,borrowable,weekLink} from './bridge.mjs';
+import {libraries,selectedLibrary,branchMatch,borrowable,weekLink,directLoanLink} from './bridge.mjs';
 import {PILOT_LIBRARIES,bookHref} from '../week/library-bridge.mjs';
 
 test('every pilot library has the same identifier and reciprocal routes',()=>{
@@ -40,7 +40,7 @@ test('generated Pages documents retain static routes and parse their scripts',()
  assert.match(shelf,/'\.\.\/#'/);
  assert.match(shelf,/id="export-records"/);
  assert.match(shelf,/id="import-records"/);
- new vm.Script(finder.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/m,''));
+ new vm.Script(finder.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/gm,''));
  new vm.Script(shelf.match(/<script>([\s\S]*?)<\/script>/)[1]);
 });
 
@@ -63,4 +63,41 @@ test('public API restricts branch codes and cross-origin reads to the new Pages 
   assert.equal(legacy.status,200);
   assert(calls.at(-1).searchParams.getAll('libraryCodes').includes('ALL'));
  }finally{globalThis.fetch=native}
+});
+
+test('an available copy without a detail ID links to the exact branch and title search',()=>{
+ const hit={name:'김영삼도서관',title:'알사탕',isbn:'9788993242300',direct:'yes',detail:null};
+ const a=directLoanLink(hit,['ALL','lib_MK'],'kys');
+ const u=new URL(a.href);
+ assert.equal(a.kind,'search');
+ assert.equal(u.hostname,'lib.dongjak.go.kr');
+ assert.equal(u.searchParams.get('search_text'),'알사탕');
+ assert.deepEqual(u.searchParams.getAll('libraryCodes'),['lib_MK']);
+ const d=directLoanLink({...hit,detail:{manageCode:'MK',regNo:'JK123456'}},[],'kys');
+ assert.equal(d.kind,'detail');
+ assert.equal(new URL(d.href).pathname,'/dj/intro/search/detail.do');
+});
+
+test('the live recommendation pools can grow without duplicates and have reasons',async()=>{
+ const {englishBranchPicks}=await import('./src/branch-pool.mjs');
+ const {recommendationPools}=await import('./src/recommendations.js');
+ const key=x=>x.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ assert.equal(new Set(englishBranchPicks.map(key)).size,50);
+ assert(englishBranchPicks.every(b=>b.reason.length>=15));
+ assert(new Set(recommendationPools.flat().map(key)).size>=175);
+ assert.match(readFileSync(new URL('./index.html',import.meta.url),'utf8'),/대출 가능한 책 더 찾기/);
+});
+
+test('set-ISBN catalog detail preserves the official query and exposes the individual ISBN',async()=>{
+ const {getCatalog}=await import('./src/catalog.js');
+ const original=globalThis.fetch;
+ try{
+  globalThis.fetch=async()=>new Response(`<div class="search-info">총 1건</div><div class="row">
+  <a class="name goDetail" isbn="9788993242300세트 9791158360375" manageCode="MK" regNo="JK0000002205">알사탕</a>
+  <p><font>소장도서관</font> : 김영삼도서관</p><table class="statusBox"><tbody><tr><td>대출가능</td><td>—</td><td>예약불가</td><td>—</td></tr></tbody></table></div>`,{headers:{'content-type':'text/html'}});
+  const x=await getCatalog('알사탕',1,['lib_MK'],()=>true);
+  assert.equal(x.books[0].isbn,'9791158360375');
+  assert.equal(x.books[0].detail.regNo,'JK0000002205');
+  assert.equal(x.books[0].detail.isbn,'9788993242300세트 9791158360375');
+ }finally{globalThis.fetch=original}
 });

@@ -19,3 +19,21 @@ export function borrowable(books,branch,book){
 export function weekLink(slug,fromWeek=false){
   return fromWeek?'../week/?bookReturn=1':selectedLibrary(slug)?'../week/#week?library='+slug:'../week/';
 }
+
+const codes={kys:'lib_MK',kkamangdol:'lib_ML','english-maru':'lib_MC'};
+export function directLoanLink(record, allCodes, slug=''){
+  const base='https://lib.dongjak.go.kr/dj/intro/search/';
+  if(record?.detail){
+    const u=new URL('detail.do',base);
+    u.search=new URLSearchParams(record.detail);
+    return {href:u.href,kind:'detail'};
+  }
+  const term=String(record?.title||'').split(/[:：=＝]/)[0].trim();
+  if(!term)return null;
+  const selected=Object.hasOwn(codes,slug)?codes[slug]:null;
+  const u=new URL('index.do',base);
+  u.search=new URLSearchParams({menu_idx:'111',viewPage:'1',search_type:'L_TITLE',search_type2:'L_TITLE',search_text:term,booktype:'BOOK',rowCount:'10'});
+  for(const code of selected?[selected]:allCodes)u.searchParams.append('libraryCodes',code);
+  u.searchParams.set('_libraryCodes','on');
+  return {href:u.href,kind:'search'};
+}

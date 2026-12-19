@@ -42,15 +42,39 @@ function card(title){const x=el('section','','resultbody');x.append(el('h2',titl
 let pastReco=[];try{pastReco=JSON.parse(localStorage.getItem('nearby-rotation-v4')||localStorage.getItem('nearby-rotation-v3'))||[]}catch{}
 const recLaneLabels=['교보 추천 · 소설·인문·육아','AI · 과학 · 일하는 법','도서관 인기 · 사서 추천','유아 그림책 · 3~7세','아기 그림책 · 0~18개월'];
 const pickRecommendationBatch=__RECO_SELECTOR__;
+function recommendationReason(book){
+ const box=el('details','','rec-why');
+ const summary=el('summary','추천 이유');summary.setAttribute('aria-label',book.title+' 추천 이유');
+ const copy=el('p',book.reason||'함께 읽으며 그림과 이야기를 나누기 좋은 책이에요.');
+ if(book.label||book.author)box.append(summary,copy,el('p',[book.label,book.author].filter(Boolean).join(' · '),'why-source'));else box.append(summary,copy);
+ return box;
+}
 function renderRecommendations(){
  const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');list.replaceChildren();
  const byLane=pickRecommendationBatch(recoPools,seenHistory,4);
  const recKey=b=>b.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  pastReco=[byLane.map(items=>items.map(recKey)),...seenHistory].slice(0,3);
  try{localStorage.setItem('nearby-rotation-v4',JSON.stringify(pastReco))}catch{}
+ const shown=new Set(byLane.flat().map(recKey));
  for(const [lane,picks] of byLane.entries()){
- list.append(el('li',recLaneLabels[lane],'rec-lane'));
- for(const b of picks){const li=el('li','','rec-entry'),x=el('button','','rec-book'),copy=el('span','','rec-copy'),name=el('span',b.title,'rec-name'),reason=el('span',b.reason,'rec-reason'),label=el('span',' · '+b.label,'sr');x.type='button';x.title=[b.title,b.author,b.label,b.reason].filter(Boolean).join(' · ');copy.append(name,reason);x.append(copy,label);x.onclick=()=>{q.value=b.query||b.title;if(b.isbn)openSearch(b.query||b.title,b);else $('search').requestSubmit()};li.append(x);list.append(li)}
+  const header=el('li',recLaneLabels[lane],'rec-lane');
+  const more=el('button','더 보기','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 더 보기');
+  header.append(more);list.append(header);
+  let tail=header;
+  function insert(items){
+   for(const b of items){const li=el('li','','rec-entry'),title=el('button',b.title,'rec-book');
+    title.type='button';title.onclick=()=>{q.value=b.query||b.title;if(b.isbn)openSearch(b.query||b.title,b);else $('search').requestSubmit()};
+    li.append(title,recommendationReason(b));
+    if(tail===header&&header===list.lastChild)list.append(li);else tail.after(li);tail=li;
+   }
+  }
+  insert(picks);
+  const hasMore=()=>recoPools[lane].some(b=>!shown.has(recKey(b)));
+  more.hidden=!hasMore();
+  more.onclick=()=>{
+   const added=[];for(const b of recoPools[lane]){const key=recKey(b);if(shown.has(key))continue;shown.add(key);added.push(b);if(added.length===4)break}
+   insert(added);more.hidden=!hasMore();
+  };
  }
 }
 if($('rec-list'))renderRecommendations();$('rec-more').onclick=renderRecommendations;

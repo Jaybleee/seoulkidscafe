@@ -17,13 +17,16 @@ function parseCatalog(markup,page,eligible){
   recognized++;
   if(!eligible(name))continue;
   const title=plain(a[2]), author=plain(block.match(/<font[^>]*>저자<\/font>\s*:\s*([\s\S]*?)<\/p>/i)?.[1]).replace(/^(?:지은이|글쓴이|저자)\s*[:：]\s*/,'').replace(/\s+(?:지음|글)$/,'');
-  const isbn=attr(a[1],'isbn').match(/^\d{10,13}/)?.[0]||'';
+  const isbnText=attr(a[1],'isbn');
+  // The official link may contain both a set ISBN and the individual book ISBN.
+  const isbnTokens=[...isbnText.matchAll(/(?:^|[^0-9])(97[89][0-9]{10}|[0-9]{10})(?![0-9])/g)];
+  const isbn=(isbnTokens.find(m=>!/^\s*[(（]?\s*세트/.test(isbnText.slice(m.index+m[0].length)))||isbnTokens[0])?.[1]||'';
   const directText=plain(cells[0]).replace(/\s+/g,'');
   const direct=directText==='대출가능'?'yes':/대출중|대출불가|대출정지|관내열람/.test(directText)?'no':'unknown';
   function action(tag){
    if(!tag)return null;
    const raw=attr(tag,'isbn'),manageCode=attr(tag,'manageCode'),regNo=attr(tag,'regNo');
-   if(!/^[A-Z0-9]{2,8}$/i.test(manageCode)||!/^[A-Z0-9]{4,30}$/i.test(regNo)||!/^\d{0,13}(?: \d{1,8})?$/.test(raw))return null;
+   if(!/^[A-Z0-9]{2,8}$/i.test(manageCode)||!/^[A-Z0-9]{4,30}$/i.test(regNo)||!/^(?=.{0,96}$)[\d (),;·:ㆍ/\-（）：세트전권낱개본.ISBN]+$|^$/.test(raw))return null;
    return {menu_idx:'111',isbn:raw,manageCode,regNo,booktype:'BOOK'};
   }
   const sanghoTag=[...cells[3].matchAll(/<a\b[^>]*>/gi)].find(m=>attr(m[0],'class').split(/\s+/).includes('sangho'))?.[0];
