@@ -1,8 +1,21 @@
 export const topics=["전체","영어","그림책·독서","미술·만들기","공연·영화","신체놀이","과학·체험","전시","기타"];
-const topicRules=[/영어(?!마루|도서관|자료실)|파닉스|\b(?:english|phonics)\b/i,/그림책|책 읽|독서|동화|낭독|도서관.*책|독서교실|책놀이|읽어주/,/미술|만들기|공예|색칠|그리기|그림 그|드로잉|클레이|원데이|색종이|리스|케이크/,/공연|극장|영화|뮤지컬|음악회|마술|매직|버블쇼|벌룬쇼|뮤직|인형극|콘서트|오케스트라/,/신체|체육|짐짐|댄스|운동|트램펄린|놀이체육|발레|태권/,/과학|체험|실험|로봇|관찰|생태|탐험|오감|감각|코딩/,/전시|갤러리|기획전|특별전/];
+const topicRules=[/영어(?!\s*(?:마루|도서관|자료실|키즈카페))|파닉스|\b(?:english|phonics)\b/i,/그림책|책 읽|독서|동화|낭독|도서관.*책|독서교실|책놀이|읽어주/,/미술|만들기|공예|색칠|그리기|그림 그|드로잉|클레이|원데이|색종이|리스|케이크/,/공연|극장|영화|뮤지컬|음악회|마술|매직|버블쇼|벌룬쇼|뮤직|인형극|콘서트|오케스트라/,/신체|체육|짐짐|댄스|운동|트램펄린|놀이체육|발레|태권/,/과학|체험|실험|로봇|관찰|생태|탐험|오감|감각|코딩/,/전시|갤러리|기획전|특별전/];
+// Only apply venue context to the official class feed, not general venue announcements.
+const confirmedEnglishPrograms=new Set([
+ "yongsan-libraries-52556" // Official description: Biscuit 시리즈 10권 완독 영어독서 캠프.
+]);
+function hasVerifiedEnglishContext(e){
+ // YDP childcare center's official Yeouido facility guide lists these as native-speaker English classes:
+ // https://www.ydpccic.or.kr/s3_9_2_3.php
+ const yeouidoClass=e.provider==="seoul-kids"&&e.place==="kids-kc_107"
+  &&!/휴관|운영\s*안내|시설\s*점검|설문/.test(e.title||"");
+ return yeouidoClass||confirmedEnglishPrograms.has(e.id);
+}
 export function tagsFor(e){
  const title=(e.title||"").normalize("NFKC");
  const tags=topicRules.flatMap((re,i)=>re.test(title)?[topics[i+1]]:[]);
+ if(!tags.includes("영어")&&hasVerifiedEnglishContext(e))tags.unshift("영어");
+ if(e.id==="yongsan-libraries-52556"&&!tags.includes("그림책·독서"))tags.push("그림책·독서");
  return tags.length?tags:["기타"];
 }
 const yearFmt=new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Seoul"});
@@ -63,7 +76,7 @@ export function distanceKm(a,b){
  return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)));
 }
 export function rankPrograms(events,places,{birth=[],district="",here=null,topic="전체",query="",sort="추천",eligible=false}={},at=Date.now()){
- const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+ const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/여의도동점/g,"여의동점");
  const tokens=query.trim().split(/\s+/).filter(Boolean).map(norm);
  const index=new Map(places.map(p=>[p.id,p]));
  return events.flatMap(e=>{

@@ -33,3 +33,17 @@ test("English filter finds English activities, not any Roman title or an English
  assert.deepEqual(rankPrograms(events,places,{topic:"영어",query:"그림책",eligible:true,birth:["2023-04"]},now).map(x=>x.e.id),["english"]);
  assert.deepEqual(tagsFor(events[4]),["영어","미술·만들기"]);
 });
+test("official English classes are found even when their titles omit the language",()=>{
+ const yeouido={...row,provider:"seoul-kids",place:"kids-kc_107",venue:"서울형 키즈카페 여의동점(영등포구 영어키즈카페)",district:"영등포구"};
+ const events=[
+  {...yeouido,id:"kids-program-12317",title:"영등포구민(1타임) - Worms in Dirt"},
+  {...yeouido,id:"kids-program-12338",title:"Treasure Hunting with Santa Claus(루돌프의 빨간 코를 찾아라!)"},
+  {...yeouido,id:"closure",title:"12월 휴관 안내"},
+  {...yeouido,id:"notice",provider:"kids-notices",title:"새 장난감 안내"},
+  {...row,id:"other",title:"Dance Party"},
+  {...row,id:"yongsan-libraries-52556",title:"[방학특강] Biscuit Reading Camp"}
+ ];
+ assert.deepEqual(rankPrograms(events,[],{topic:"영어",query:"여의도동점"},now).map(x=>x.e.id),["kids-program-12317","kids-program-12338"]);
+ assert.deepEqual(rankPrograms(events,[],{topic:"영어"},now).map(x=>x.e.id),["kids-program-12317","kids-program-12338","yongsan-libraries-52556"]);
+ assert.deepEqual(tagsFor(events[5]),["영어","그림책·독서"]);
+});

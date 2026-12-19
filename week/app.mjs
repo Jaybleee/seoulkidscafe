@@ -1,6 +1,6 @@
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs";
-import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs?v=3";
+import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs?v=4";
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=4";
 import {placesExtra,snapshot} from "./config.mjs";
 import {mountMap} from "./map.mjs?v=mobile-3";
