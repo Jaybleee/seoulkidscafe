@@ -261,11 +261,12 @@ function noticeLinks(items){
 const VENUE_PREVIEW=3;
 const programRows=events=>'<div class="program-rows">'+events.map(e=>'<button class="program-row" data-event="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>').join("")+'</div>';
 function programSection(p){
- const localSort=localProgramSorts.get(p.id)||programSort;
+ const showSort=tab!=="saved";
+ const localSort=showSort?(localProgramSorts.get(p.id)||programSort):"가까운 날짜";
  const events=sortedPrograms(upcoming().filter(e=>e.place===p.id),localSort).map(x=>x.e),src=coverage(p);
  const notices=verifiedNoticeLinks().filter(n=>n.place===p.id);
  const showMore=events.length>VENUE_PREVIEW;
- const title='<div class="venue-program-head"><h3 class="program-heading">이 장소의 프로그램</h3>'+(showMore?sortSelect("이 장소의 프로그램 정렬",PROGRAM_ORDERS,localSort,'data-venue-sort="'+esc(p.id)+'"'):'')+'</div>';
+ const title='<div class="venue-program-head"><h3 class="program-heading">이 장소의 프로그램</h3>'+(showSort&&showMore?sortSelect("이 장소의 프로그램 정렬",PROGRAM_ORDERS,localSort,'data-venue-sort="'+esc(p.id)+'"'):'')+'</div>';
  const dates=events.length?programRows(events.slice(0,VENUE_PREVIEW))+(showMore?
   '<details class="venue-more" data-venue-more="'+esc(p.id)+'"'+(openProgramLists.has(p.id)?' open':'')+'><summary><span class="venue-more-expand">프로그램 더 보기 <small>+'+(events.length-VENUE_PREVIEW)+'회</small></span><span class="venue-more-collapse">프로그램 접기</span></summary>'+programRows(events.slice(VENUE_PREVIEW))+'</details>':''):
   '<p class="meta">'+(src&&!src.stale?"확인된 예정 일정이 없어요.":"예정 일정을 자동으로 확인하지 못했어요.")+'</p>';
