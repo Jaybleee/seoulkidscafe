@@ -212,3 +212,19 @@ test('marking a saved book as owned keeps its reading stage, notes, and completi
  assert.deepEqual([after.id,after.owned,after.stage,after.finish,after.note],['saved-1',true,'done','2026-12-19','그림 감상']);
  assert.equal(JSON.parse(storage).books.length,1);
 });
+
+test('finder and family bookshelf link both ways through one compact top-level menu',()=>{
+ const get=path=>readFileSync(new URL(path,import.meta.url),'utf8');
+ const routes=[['./index.html','./','./library/','동네책찾기'],['./library/index.html','../','./','가족 책장']];
+ for(const [file,finder,shelf,active] of routes){
+  const html=get(file);
+  const menu=html.match(/<nav class="book-bottom-nav"[^>]*>(.*?)<\/nav>/)?.[1];
+  assert.ok(menu);
+  const tabs=[...menu.matchAll(/<a href="([^"]+)"( aria-current="page")?>.*?<span>([^<]+)<\/span><\/a>/g)];
+  assert.deepEqual(tabs.map(tab=>tab[1]),[finder,shelf]);
+  assert.deepEqual(tabs.filter(tab=>tab[2]).map(tab=>tab[3]),[active]);
+  assert.match(html,/<meta name="viewport"[^>]*viewport-fit=cover/);
+  assert.match(html,/<header[^>]*>.*?suite-link--week.*?이번 주 아이랑/);
+ }
+ assert.equal((get('./library/index.html').match(/role="tab" aria-controls="panel"/g)||[]).length,4);
+});

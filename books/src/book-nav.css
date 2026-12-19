@@ -1,0 +1,10 @@
+
+/* Match the weekly planner's compact navigation and keep the iPhone safe area clear. */
+.suite-books{--books-nav-height:49px;--books-safe-bottom:env(safe-area-inset-bottom,0px)}
+.suite-books main{padding-bottom:calc(var(--books-nav-height) + var(--books-safe-bottom) + 12px)}
+.suite-books .book-bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:10;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(100%,var(--suite-frame,850px));padding:2px max(8px,env(safe-area-inset-right,0px)) calc(2px + var(--books-safe-bottom)) max(8px,env(safe-area-inset-left,0px));border-top:1px solid var(--suite-line);background:var(--suite-sheet);font-family:var(--suite-font);box-sizing:border-box}
+.suite-books .book-bottom-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;gap:6px;border-radius:9px;color:var(--suite-muted);font-size:13px;font-weight:650;line-height:1.2;text-decoration:none;white-space:nowrap}
+.suite-books .book-bottom-nav a[aria-current=page]{background:var(--suite-accent-soft);color:var(--suite-accent);font-weight:750}
+.suite-books .book-bottom-nav a:focus-visible{outline:2px solid var(--suite-accent);outline-offset:-2px}
+.suite-books .book-bottom-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.suite-books .rec-feedback{bottom:calc(var(--books-nav-height) + var(--books-safe-bottom) + 9px)}
