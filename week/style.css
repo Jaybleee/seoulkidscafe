@@ -31,7 +31,6 @@ body:has(main.has-selection) #toast{bottom:calc(271px + env(safe-area-inset-bott
 .map-searchbar .chip{min-height:44px;white-space:nowrap;border-radius:12px;padding-inline:9px;font-size:13px}
 .map-searchbar .chip::before{content:"♡";margin-right:3px}
 .map-searchbar .chip[aria-pressed=true]::before{content:"♥"}
-.saved-map{margin-bottom:2px;color:var(--green)}
 
 /* Start on the content instead of repeating the active tab name. */
 .shell:has(main[data-view="week"],main[data-view="saved"]) header{height:49px}
@@ -48,7 +47,6 @@ main:is([data-view="week"],[data-view="saved"]) .place h2{font-size:17px}
 .saved-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
 .saved-toolbar .row{margin:0;gap:5px}
 .saved-toolbar .chip,.saved-toolbar .quiet{min-height:44px;font-size:13px}
-.saved-toolbar .saved-map{margin:0}
 main[data-view="saved"] .saved-content{margin-top:8px}
 main[data-view="saved"] .saved-content>.place:first-child{margin-top:0}
 .program-filters{margin:0 0 7px}
@@ -225,3 +223,7 @@ html.tabs-hidden .selection{bottom:env(safe-area-inset-bottom)}
 html.tabs-hidden #toast{bottom:calc(9px + env(safe-area-inset-bottom))}
 html.tabs-hidden body:has(main.has-selection) #toast{bottom:calc(190px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){nav{transition:none}}
+
+[data-sort-location]:empty{display:none}
+.sort-location{white-space:nowrap;color:var(--green);font-size:12px!important;padding-inline:5px}
+.program-toolbar:has(.sort-location){grid-template-columns:minmax(0,1fr) auto auto;gap:5px}

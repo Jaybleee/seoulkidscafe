@@ -1,3 +1,4 @@
+import {enableSwipeTabs} from "./swipe-tabs.mjs";
 import {autoHideTabs} from "./scroll-tabs.mjs";
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
@@ -225,7 +226,43 @@ function empty(t){return '<div class="empty">'+t+'</div>'}
 const seoulDistricts=["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"];
 const option=(value,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(value)+'</option>';
 const sortSelect=(label,values,selected,attrs="")=>'<select class="compact-sort" aria-label="'+esc(label)+'" '+attrs+'>'+values.map(x=>option(x,selected)).join("")+'</select>';
-const placeSortSelect=()=>sortSelect("기관 정렬",PLACE_ORDERS,placeSort,"data-place-sort");
+function locationControl(sort){
+ if(sort!=="가까운 장소")return "";
+ const label=here?"내 위치":pref.district?pref.district+" 기준":"위치 사용";
+ return '<button type="button" class="quiet sort-location" data-location-refresh aria-label="'+esc(here?"현재 위치 새로 확인":(pref.district?label+", 현재 위치 사용":"현재 위치 사용"))+'">'+esc(label)+'</button>';
+}
+const sortLocationSlot=(sort)=>'<span data-sort-location>'+locationControl(sort)+'</span>';
+const placeSortSelect=()=>sortSelect("기관 정렬",PLACE_ORDERS,placeSort,"data-place-sort")+sortLocationSlot(placeSort);
+function refreshLocationControls(){
+ for(const slot of root.querySelectorAll("[data-sort-location]")){
+  const select=slot.previousElementSibling;
+  slot.innerHTML=locationControl(select?.value);
+ }
+}
+function applyLocation(){
+ eventLimit=8;
+ if(tab==="map"){
+  listLimit=12;showMapList(false);focusPlace(find(pick),{pan:false});
+ }else{
+  const wasOpen=Boolean(root.querySelector("#rank-settings")?.open);
+  render();
+  if(wasOpen){const settings=root.querySelector("#rank-settings");if(settings)settings.open=true}
+ }
+ refreshLocationControls();
+}
+let locating=false;
+function requestLocation(){
+ if(locating)return;
+ if(!navigator.geolocation){msg("이 브라우저에서는 현재 위치를 쓸 수 없어요.");return}
+ locating=true;msg("현재 위치를 확인하고 있어요.");
+ navigator.geolocation.getCurrentPosition(pos=>{
+  locating=false;here={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  applyLocation();msg("현재 위치 기준으로 정렬해요.");
+ },()=>{
+  locating=false;
+  msg(here?"현재 위치를 다시 확인하지 못했어요. 이전 위치를 사용해요.":pref.district?pref.district+" 기준으로 보여드려요.": "위치를 확인하지 못했어요. 위치를 허용하거나 자치구를 선택해 주세요.");
+ },{maximumAge:60000,timeout:10000});
+}
 function rankingSettings(){
  const label=[pref.birth.map(x=>String(x).slice(0,4)).join("·")+(pref.birth.length?"년생":""),here?"현재 위치":pref.district].filter(Boolean).join(" · ");
  return '<details id="rank-settings"><summary>추천 기준'+(label?' <small>'+esc(label)+'</small>':' 설정')+'</summary><form id="prefs-form"><label>아이 출생연도(월 선택 입력)<input name="birth" inputmode="text" placeholder="예: 2022-05, 2025" value="'+esc(pref.birth.join(", "))+'"></label><label>가까운 자치구<select name="district">'+['',...seoulDistricts].map(x=>x?option(x,pref.district):'<option value="">선택 안 함</option>').join("")+'</select></label><div class="rank-actions"><button type="button" class="quiet" data-getlocation>'+(here?'현재 위치 해제':'현재 위치 사용')+'</button><button class="quiet" type="submit">적용</button></div><p class="note">출생연도·월과 자치구는 이 브라우저에만 저장해요. 현재 위치는 저장하지 않아요. 나이 기준이 모호한 공지는 원문 확인이 필요해요.</p></form></details>';
@@ -247,7 +284,7 @@ function updateProgramResults(){
 function week(){
  const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults();
  return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span id="week-count" role="status">'+result.count+'</span></div>'+
- '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+'</div>'+
+ '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+sortLocationSlot(programSort)+'</div>'+
  '<div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
  '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("nearby","동작·인접 지역",nearbyOnly)+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
  '<div id="week-results">'+result.html+'</div><div id="regional-notices">'+regionalNotices()+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><div class="list-tools"><span>'+ps.length+'곳</span>'+(ps.length>1?placeSortSelect():"")+'</div></div>'+
@@ -258,7 +295,7 @@ function saved(){
  const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),ev=sortedPrograms(upcoming().filter(e=>E.has(e.id))),isPlace=savedMode==="장소";
  return '<h1 class="visually-hidden">저장</h1>'+familyPanel()+'<div class="saved-toolbar"><div class="row" role="group" aria-label="저장 항목 종류">'+
  ["장소","프로그램"].map(x=>chip("savedtab",x,savedMode===x)).join("")+'</div>'+
- '<div class="list-tools">'+(isPlace?(ps.length?placeSortSelect()+'<button class="quiet saved-map" data-openfavorites aria-label="저장한 장소를 지도에서 보기">지도</button>':""):sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,"data-saved-program-sort"))+'</div>'+
+ '<div class="list-tools">'+(isPlace?(ps.length?placeSortSelect():""):sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,"data-saved-program-sort")+sortLocationSlot(programSort))+'</div>'+
  '</div><section class="section saved-content">'+(isPlace?(ps.length?ps.map(placeBox).join(""):empty("저장한 장소가 없어요.")):(ev.length?'<div class="cards">'+ev.map(r=>eventCard(r.e,r)).join("")+'</div>':empty("저장한 예정 프로그램이 없어요.")))+
  (isPlace&&ps.length?'<p class="note">'+(family.connected?'가족과 공유하는 장소예요.':'이 브라우저에 저장한 장소예요.')+'</p>':'')+'</section>';
 }
@@ -335,11 +372,8 @@ document.addEventListener("click",e=>{const d=e.target.closest("button")?.datase
  else if(d.eventfilter){eventMode=eventMode===d.eventfilter?"":d.eventfilter;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(Boolean(eventMode)));updateProgramResults()}
  else if(d.topic){chosenTopic=d.topic;eventLimit=8;document.querySelectorAll("[data-topic]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.topic===chosenTopic)));updateProgramResults()}
  else if("eligible" in d){eligibleOnly=!eligibleOnly;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(eligibleOnly));updateProgramResults()}
- else if("getlocation" in d){
-  if(here){here=null;render();return}
-  if(!navigator.geolocation){msg("이 브라우저에서는 현재 위치를 쓸 수 없어요. 자치구를 선택해 주세요.");return}
-  navigator.geolocation.getCurrentPosition(pos=>{here={lat:pos.coords.latitude,lng:pos.coords.longitude};eventLimit=8;if(tab==="week")render()},()=>msg("현재 위치를 확인할 수 없어요. 자치구를 선택해 주세요."),{maximumAge:300000,timeout:10000});
- }
+ else if("getlocation" in d){if(here){here=null;applyLocation()}else requestLocation()}
+ else if("locationRefresh" in d)requestLocation();
  else if("eventmore" in d){eventLimit+=12;updateProgramResults()}
  else if(d.savedtab){savedMode=d.savedtab;render()}
  else if(d.select){document.querySelector("#query").blur();focusPlace(find(d.select),{fromSearch:true})}
@@ -347,7 +381,6 @@ document.addEventListener("click",e=>{const d=e.target.closest("button")?.datase
  else if("clear" in d){clearPlace();document.querySelector('nav a[data-tab="map"]').focus({preventScroll:true})}
  else if("more" in d){listLimit+=24;showMapList(false)}
  else if(d.jump)reselect(d.jump);
- else if("openfavorites" in d){q="";kind="전체";only=true;pick="";listLimit=12;goto("map")}
  else if("openmap" in d)goto("map");
  else if(d.event){const item=upcoming().find(x=>x.id===d.event);if(item)eventDialog(item)}
  else if("close" in d)dlg.close()});
@@ -361,11 +394,11 @@ document.addEventListener("change",e=>{
  const select=e.target;
  if(select.id==="program-sort"||select.hasAttribute("data-saved-program-sort")){
   programSort=validateOrder(select.value,PROGRAM_ORDERS);persistOrder();eventLimit=8;
-  if(tab==="week"){updateProgramResults();refreshVenueLists()}
+  if(tab==="week"){updateProgramResults();refreshVenueLists();refreshLocationControls()}
   else {render();root.querySelector("[data-saved-program-sort]")?.focus({preventScroll:true})}
  }else if(select.hasAttribute("data-place-sort")){
   placeSort=validateOrder(select.value,PLACE_ORDERS);persistOrder();
-  if(tab==="map"){listLimit=12;showMapList(false)}
+  if(tab==="map"){listLimit=12;showMapList(false);refreshLocationControls()}
   else {render();root.querySelector("[data-place-sort]")?.focus({preventScroll:true})}
  }else if(select.dataset.venueSort){
   const p=find(select.dataset.venueSort);if(!p)return;
@@ -405,7 +438,9 @@ window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 window.addEventListener("storage",ev=>{if(ev.key===FAVORITES_KEY&&!family.connected){F.clear();for(const id of read(FAVORITES_KEY))F.add(id);if(tab==="map"){if(only&&pick&&!F.has(pick))clearPlace();showMapList(only);focusPlace(find(pick),{pan:false})}else render()}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
-autoHideTabs(document.querySelector("nav"));
+const mainNav=document.querySelector("nav");
+autoHideTabs(mainNav);
+enableSwipeTabs(root.closest(".shell"),mainNav,{current:()=>tab,navigate:goto,modalOpen:()=>dlg.open});
 if(sync){
  void refreshFamily();
  window.addEventListener("focus",()=>void refreshFamily());
