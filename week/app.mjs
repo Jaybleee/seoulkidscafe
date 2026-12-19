@@ -259,6 +259,7 @@ function placeDialog(p){
  showDialog('<div class="between"><h2 id="dialogtitle">'+esc(p.name)+'</h2><button class="close" data-close aria-label="닫기">×</button></div><p class="meta">'+esc([p.district,p.kind].filter(Boolean).join(" · "))+'</p><p class="place-body">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+
  (p.info?'<p class="place-body">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="place-body">운영 · '+esc(p.hours)+'</p>':'')+placeActions(p,{useExternalMap:true})+programSection(p));
 }
+function releaseMap(){const previous=map;map=null;try{previous?.destroy()}catch(err){console.warn("네이버지도 닫기:",err?.message)}}
 async function mapPage(){
  root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><div class="map-searchbar"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구">'+chip("only","즐겨찾기만",only)+'</div><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+'</div></div><div id="before-map"></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="after-map"><section id="map-list" aria-labelledby="list-label"><div class="listhead"><h2 id="list-label">장소 목록</h2><span class="meta" id="results-count" role="status"></span></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more hidden>더 보기</button></section></div><section id="selected" class="selection" aria-labelledby="selection-title" hidden></section>';
  const input=document.querySelector("#query"),host=document.querySelector("#actual-map"),frame=document.querySelector("#map-frame"),status=document.querySelector("#map-status"),epoch=++mapEpoch;
@@ -267,7 +268,7 @@ async function mapPage(){
  const isCurrent=()=>epoch===mapEpoch;
  const fallback=err=>{
   if(!isCurrent())return;
-  map?.destroy();map=null;frame.hidden=true;
+  releaseMap();frame.hidden=true;
   status.dataset.mapState=err?.code||"initialization-error";
   if(!err?.code) console.warn("네이버지도 초기화 오류:",err?.message);
   status.textContent=err?.code==="missing-client-id"
@@ -280,7 +281,7 @@ async function mapPage(){
   map=m;host.hidden=false;status.textContent="";map.refresh();showMapList();focusPlace(find(pick));
  }catch(err){fallback(err)}
 }
-function render(){loadFamilyInvite();applyPreset();root.classList.remove("has-selection");const wanted=location.hash.slice(1);tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;map?.destroy();map=null;document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
+function render(){loadFamilyInvite();applyPreset();root.classList.remove("has-selection");const wanted=location.hash.slice(1);tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;releaseMap();document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
 function reselect(id){pick=id;q="";kind="전체";only=false;if(dlg.open)dlg.close();goto("map")}
 function eventDialog(ev){const p=find(ev.place);showDialog('<div class="between"><div><h2 id="dialogtitle">'+esc(ev.title)+'</h2><p class="meta">'+esc(p?.name||ev.venue)+'</p></div><button class="close" data-close aria-label="닫기">×</button></div><p class="when">'+esc(eventWhen(ev))+'</p><p>'+esc(ev.audience)+'</p><p class="note">공지 확인: '+asOf(ev)+' · 최신 접수 상태는 원문에서 확인해 주세요.</p><a class="cta" href="'+esc(ev.source)+'" target="_blank" rel="noopener">공식 접수 확인</a>'+ (p?'<div class="links"><button class="quiet" data-jump="'+esc(ev.place)+'">지도에서 기관 보기</button></div>':''))}
 document.addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;
