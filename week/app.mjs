@@ -1,6 +1,6 @@
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs";
-import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs?v=2";
+import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs?v=3";
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=4";
 import {placesExtra,snapshot} from "./config.mjs";
 import {mountMap} from "./map.mjs?v=mobile-3";
@@ -182,7 +182,7 @@ function updateProgramResults(){
 function week(){
  const ps=places.filter(p=>F.has(p.id)),result=programResults();
  return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span id="week-count" role="status">'+result.count+'</span></div>'+
- '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 그림책, 만들기" value="'+esc(programQuery)+'"><select id="program-sort" aria-label="프로그램 정렬">'+["추천","가까운 날짜","가까운 장소"].map(x=>option(x,programSort)).join("")+'</select></div>'+
+ '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'"><select id="program-sort" aria-label="프로그램 정렬">'+["추천","가까운 날짜","가까운 장소"].map(x=>option(x,programSort)).join("")+'</select></div>'+
  '<div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
  '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("nearby","동작·인접 지역",nearbyOnly)+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
  '<div id="week-results">'+result.html+'</div><div id="regional-notices">'+regionalNotices()+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><span>'+ps.length+'곳</span></div>'+

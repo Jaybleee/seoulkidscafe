@@ -19,3 +19,17 @@ test("ranking prioritizes explicit eligibility, then nearby, then soon",()=>{
  assert.deepEqual(tagsFor({title:"과학 체험 도자기 만들기"}),["미술·만들기","과학·체험"]);
  assert.equal(distanceKm({lat:37,lng:127},{lat:37,lng:127}),0);
 });
+test("English filter finds English activities, not any Roman title or an English-named venue",()=>{
+ const events=[
+  {...row,id:"english",title:"원어민 영어 그림책 읽기"},
+  {...row,id:"phonics",title:"Ｐｈｏｎｉｃｓ 놀이"},
+  {...row,id:"robot",title:"Mini’s Robot"},
+  {...row,id:"venue",title:"동작영어마루도서관 겨울 그림책"},
+  {...row,id:"craft",title:"영어미술 트리 만들기"},
+  {...row,id:"expired",title:"Hello English",end:"2026-12-18T10:00:00+09:00"}
+ ];
+ const places=[{id:"near",name:"동작영어마루도서관",district:"동작구"}];
+ assert.deepEqual(rankPrograms(events,places,{topic:"영어"},now).map(x=>x.e.id),["english","phonics","craft"]);
+ assert.deepEqual(rankPrograms(events,places,{topic:"영어",query:"그림책",eligible:true,birth:["2023-04"]},now).map(x=>x.e.id),["english"]);
+ assert.deepEqual(tagsFor(events[4]),["영어","미술·만들기"]);
+});
