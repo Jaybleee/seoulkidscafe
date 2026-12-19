@@ -151,7 +151,6 @@ function loadOrder(){
  try{return JSON.parse(localStorage.getItem(orderKey)||"{}")||{}}catch{return {}}
 }
 const savedOrder=loadOrder();
-let advancedOpen=false;
 let pref=readPref(), nearbyOnly=false, here=null, chosenTopic="전체", programQuery="",
  programSort=validateOrder(savedOrder.program,PROGRAM_ORDERS),placeSort=validateOrder(savedOrder.place,PLACE_ORDERS),eligibleOnly=false;
 function persistOrder(){try{localStorage.setItem(orderKey,JSON.stringify({program:programSort,place:placeSort}))}catch{}}
@@ -357,12 +356,6 @@ function rankWeek(sort){
 }
 const calendarLabel=d=>dayFmt.format(new Date(d+"T12:00:00+09:00"));
 const activeFilterCount=()=>[chosenTopic!=="전체",nearbyOnly,eventMode==="관심 기관",eligibleOnly].filter(Boolean).length;
-function quickDates(){
- const today=seoulDay(),weekday=new Date(today+"T00:00:00Z").getUTCDay(),sat=addDays(today,(6-weekday+7)%7);
- const sunday=weekday===0?today:addDays(sat,1);
- const choices=[[today,"오늘"],[addDays(today,1),"내일"],...(sat>=today?[[sat,"토요일"]]:[]),[sunday,"일요일"]];
- return '<div class="quick-dates" role="group" aria-label="날짜 바로가기">'+choices.map(([d,label])=>'<button type="button" class="quiet" data-quick-date="'+d+'" aria-pressed="'+(programView==="calendar"&&calendarDay===d)+'">'+label+'</button>').join("")+'</div>';
-}
 function programEmpty(calendar,next){
  const canReset=activeFilterCount()||programQuery.trim()||pilotLibrary;
  return '<div class="empty agenda-empty"><p>'+(calendar?"이 날짜에 확인된 프로그램이 없어요.":"조건에 맞는 프로그램이 없어요.")+'</p><div class="links">'+
@@ -407,8 +400,6 @@ function updateProgramResults(){
  const focusKey=focused?document.activeElement.dataset:{};
  const result=programResults();
  document.querySelector("#week-count").textContent=result.count;list.innerHTML=result.html;
- const number=document.querySelector("#agenda-filter-count");if(number)number.textContent=activeFilterCount()?" · "+activeFilterCount()+"개 적용":"";
- root.querySelectorAll("[data-quick-date]").forEach(b=>b.setAttribute("aria-pressed",String(programView==="calendar"&&b.dataset.quickDate===calendarDay)));
  const calendar=document.querySelector("#week-calendar");if(calendar)calendar.innerHTML=result.picker;
  if(focused){
   const selector=focusKey.calStep?'[data-cal-step="'+focusKey.calStep+'"]:not(:disabled)':"calToday" in focusKey?"[data-cal-today]":"[data-cal-day][aria-pressed=true]";
@@ -430,9 +421,9 @@ function week(){
  '<button type="button" data-program-view="list" aria-pressed="'+(!calendar)+'">목록</button><button type="button" data-program-view="calendar" aria-pressed="'+calendar+'">달력</button></div></div></div>'+
  (library?'<div class="library-scope"><strong>'+esc(library.name)+'</strong>'+booksLink(library.id,"quiet books-accent","책 보기")+'<button type="button" class="quiet" data-clear-library>전체 기관</button></div>':'')+
  '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+(calendar?'':sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+sortLocationSlot(programSort))+'</div>'+
- quickDates()+'<details class="agenda-filters" data-agenda-filters'+(advancedOpen?' open':'')+'><summary>필터 <span id="agenda-filter-count">'+(activeFilterCount()?' · '+activeFilterCount()+'개 적용':'')+'</span></summary><div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
+ '<section class="agenda-filters" aria-label="프로그램 필터"><div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
  '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("nearby","동작·인접 지역",nearbyOnly)+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
- '</details><div id="week-calendar">'+result.picker+'</div><div id="week-results">'+result.html+'</div><div id="regional-notices">'+(calendar?'':regionalNotices())+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><div class="list-tools"><span>'+ps.length+'곳</span>'+(ps.length>1?placeSortSelect():"")+'</div></div>'+
+ '</section><div id="week-calendar">'+result.picker+'</div><div id="week-results">'+result.html+'</div><div id="regional-notices">'+(calendar?'':regionalNotices())+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><div class="list-tools"><span>'+ps.length+'곳</span>'+(ps.length>1?placeSortSelect():"")+'</div></div>'+
  (ps.length?ps.map(placeBox).join(""):'<div class="links"><button class="quiet" data-openmap>지도에서 찾기</button><button class="quiet" data-jump="library-dongjak-english-maru">동작영어마루도서관</button></div>')+
  '<p class="note">연결된 공식 목록 기준입니다. 연령과 접수 상태는 신청 전에 원문에서 확인해 주세요.</p></section>';
 }
@@ -513,7 +504,6 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-books-link]")&&
  if("clearLibrary" in d){pilotLibrary="";eventLimit=8;syncCalendarURL();render();return}
  if(d.programView){programView=d.programView==="calendar"?"calendar":"list";eventLimit=8;syncCalendarURL();render();root.querySelector("[data-program-view][aria-pressed=true]")?.focus({preventScroll:true});return}
  if("resetAgenda" in d){chosenTopic="전체";programQuery="";eventMode="";nearbyOnly=false;eligibleOnly=false;pilotLibrary="";eventLimit=8;syncCalendarURL();render();root.querySelector("#program-query")?.focus({preventScroll:true});return}
- if(d.quickDate){programView="calendar";calendarDay=d.quickDate;eventLimit=8;syncCalendarURL();render();root.querySelector('[data-quick-date="'+d.quickDate+'"]')?.focus({preventScroll:true});return}
  if(d.nextEvent){selectCalendar(d.nextEvent);root.querySelector('[data-cal-day][aria-pressed="true"]')?.focus();return}
  if("openagenda" in d){programView="list";goto("week");return}
  if(d.calDay){selectCalendar(d.calDay);return}
@@ -545,7 +535,6 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-books-link]")&&
  else if("close" in d)dlg.close()});
 document.addEventListener("input",e=>{if(e.target.id==="program-query"){programQuery=e.target.value;eventLimit=8;updateProgramResults()}});
 document.addEventListener("toggle",e=>{
- if(e.target.matches?.("details[data-agenda-filters]"))advancedOpen=e.target.open;
  if(e.target.matches?.("details[data-venue-more]")){
   const key=e.target.dataset.venueMore;if(e.target.open)openProgramLists.add(key);else openProgramLists.delete(key);
  }
