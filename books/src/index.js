@@ -42,13 +42,15 @@ function card(title){const x=el('section','','resultbody');x.append(el('h2',titl
 let pastReco=[];try{pastReco=JSON.parse(localStorage.getItem('nearby-rotation-v4')||localStorage.getItem('nearby-rotation-v3'))||[]}catch{}
 const recLaneLabels=['교보 추천 · 소설·인문·육아','AI · 과학 · 일하는 법','도서관 인기 · 사서 추천','유아 그림책 · 3~7세','아기 그림책 · 0~18개월'];
 const pickRecommendationBatch=__RECO_SELECTOR__;
-function recommendationReason(book){
- const box=el('details','','rec-why');
- const summary=el('summary','추천 이유');summary.setAttribute('aria-label',book.title+' 추천 이유');
+function recommendationReason(book,compact=false){
+ const box=el('details','',compact?'rec-why card-reason':'rec-why');
+ const summary=el('summary','');summary.setAttribute('aria-label',book.title+' 추천 이유');
+ summary.append(el('span',compact?book.title:'추천 이유','item-label'));
  const copy=el('p',book.reason||'함께 읽으며 그림과 이야기를 나누기 좋은 책이에요.');
  if(book.label||book.author)box.append(summary,copy,el('p',[book.label,book.author].filter(Boolean).join(' · '),'why-source'));else box.append(summary,copy);
  const actions=el('div','','known-actions');
- for(const [label,reason] of [['이미 읽었어요','read'],['집에 있어요','owned']]){
+ if(compact){const find=el('button','책 정보 보기');find.type='button';find.onclick=()=>{q.value=book.query||book.title;if(book.isbn)openSearch(book.query||book.title,book);else $('search').requestSubmit()};actions.append(find);}
+ for(const [label,reason] of [['이미 읽었어요','read'],['집에 있어요','owned'],['관심 없어요','uninterested']]){
   const button=el('button',label);button.type='button';
   button.onclick=()=>recordKnown(book,reason);actions.append(button);
  }
@@ -68,9 +70,8 @@ function renderRecommendations(){
   header.append(more);list.append(header);
   let tail=header;
   function insert(items){
-   for(const b of items){const li=el('li','','rec-entry'),title=el('button',b.title,'rec-book');
-    title.type='button';title.onclick=()=>{q.value=b.query||b.title;if(b.isbn)openSearch(b.query||b.title,b);else $('search').requestSubmit()};
-    tagRecommendationRow(li,b);li.append(title,recommendationReason(b));
+   for(const b of items){const li=el('li','','rec-entry');
+    tagRecommendationRow(li,b);li.append(recommendationReason(b,true));
     if(tail===header&&header===list.lastChild)list.append(li);else tail.after(li);tail=li;
    }
   }

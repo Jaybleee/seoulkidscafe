@@ -6,7 +6,7 @@ export function readStored(storage,key,fallback){
 }
 export function exclusions(storage){
   const data=readStored(storage,EXCLUSIONS_KEY,[]);
-  return Array.isArray(data)?data.filter(x=>x&&typeof x.title==='string'&&recKey(x.title)&&['read','owned'].includes(x.reason)):[];
+  return Array.isArray(data)?data.filter(x=>x&&typeof x.title==='string'&&recKey(x.title)&&['read','owned','uninterested'].includes(x.reason)):[];
 }
 export function knownIndex(storage){
   const data=readStored(storage,SHELF_KEY,{});

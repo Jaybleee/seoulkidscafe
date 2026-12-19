@@ -112,3 +112,12 @@ test('read and owned books are excluded from old and fresh recommendations witho
  assert.deepEqual(pool.map(b=>b.title),['A New Book','다음에 읽을 책']);
  assert.equal(values[SHELF_KEY].books.length,3);
 });
+
+test('not interested persists separately from already read and excludes only the selected title',async()=>{
+ const {EXCLUSIONS_KEY,exclusions,isKnown,knownIndex}=await import('./preferences.mjs');
+ const storage={getItem:key=>key===EXCLUSIONS_KEY?JSON.stringify([{title:'Peepo!',reason:'uninterested'},{title:'Dear Zoo',reason:'read'}]):null};
+ assert.deepEqual(exclusions(storage).map(x=>x.reason),['uninterested','read']);
+ assert.equal(isKnown({title:'Peepo!'},knownIndex(storage)),true);
+ assert.equal(isKnown({title:'Goodnight Moon'},knownIndex(storage)),false);
+ assert.match(readFileSync(new URL('./index.html',import.meta.url),'utf8'),/관심 없어요/);
+});

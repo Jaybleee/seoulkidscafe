@@ -8,15 +8,14 @@ function recordKnown(book,reason){
   if(row.dataset.recKey===recKey(title)||book.isbn&&row.dataset.recIsbn===book.isbn)row.remove();
  }
  $('known-status').textContent='‘'+title+'’을 추천에서 뺐어요.';
- updateKnownAdmin();renderFresh(branchSlug);
- if(branchWork)writeBranchStatus(branchWork,$('check-picks').disabled);
+ updateKnownAdmin();if(branchWork)writeBranchStatus(branchWork,$('check-picks').disabled);
  return true;
 }
 function tagRecommendationRow(row,book){row.dataset.recKey=recKey(book.title);row.dataset.recIsbn=book.isbn||'';}
 function updateKnownAdmin(){
  const root=$('known-list');root.replaceChildren();
  for(const item of exclusions(localStorage)){
-  const row=el('li',item.title+' · '+(item.reason==='read'?'이미 읽음':'소장')),restore=el('button','다시 추천');
+  const row=el('li',item.title+' · '+({read:'이미 읽음',owned:'소장',uninterested:'관심 없음'}[item.reason])),restore=el('button','다시 추천');
   restore.type='button';
   restore.onclick=()=>{
    try{localStorage.setItem(EXCLUSIONS_KEY,JSON.stringify(exclusions(localStorage).filter(r=>recKey(r.title)!==recKey(item.title))))}

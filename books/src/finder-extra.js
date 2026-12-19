@@ -26,7 +26,7 @@ function branchSetup(){
  const branch=selectedLibrary(branchSlug);if(!branch)branchSlug='';
  branchSelect.value=branchSlug;
  $('recs-title').textContent=branch?'전체 추천 · 대출 상태 미확인':'우리 집 추천책';
- branchPrograms.href=weekLink(branchSlug);
+ branchPrograms.hidden=!branch;branchPrograms.href=weekLink(branchSlug);
  branchPrograms.textContent=branch?'프로그램 보기':'이번 주 프로그램';
  branchPrograms.setAttribute('aria-label',branch?branch.name+' 프로그램 보기':'이번 주 아이랑 프로그램 보기');
  branchPane.hidden=!branch;
