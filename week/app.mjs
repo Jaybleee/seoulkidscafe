@@ -59,7 +59,7 @@ function familyPanel(){
    (syncHadError?'<p class="meta family-note">서버에 연결하지 못했어요. 기존 목록은 이 기기에 남아 있어요.</p>':"")+'</section>';
  }
  return section+head+'<span class="family-state" aria-label="연결된 기기 '+family.devices+'대">'+family.devices+'대</span></div><div class="family-controls">'+
- (invitation!=="conflict"?action("invite","초대","초대 링크 만들기"):"")+action("toggle-manage","관리","관리",' aria-expanded="'+familyManageOpen+'" aria-controls="family-management"')+'</div></div>'+
+ '<a class="family-text-action" href="../books/library/">가족 책장</a>'+(invitation!=="conflict"?action("invite","초대","초대 링크 만들기"):"")+action("toggle-manage","관리","관리",' aria-expanded="'+familyManageOpen+'" aria-controls="family-management"')+'</div></div>'+
  (syncHadError?'<p class="meta family-note">갱신을 확인하지 못했어요. 관리에서 새로고침할 수 있어요.</p>':"")+
  (invitation==="conflict"?'<div class="family-options"><p class="meta family-note">이 브라우저는 이미 다른 가족 목록에 연결돼 있어 새 초대를 바로 수락할 수 없어요.</p><div class="links"><button class="quiet" data-family-action="confirm-leave"'+disabled+'>기존 연결 확인</button><button class="quiet" data-family-action="discard-incoming"'+disabled+'>초대 닫기</button></div></div>':"")+
  (createdInvite?'<div class="family-invite"><p class="meta">24시간 안에 한 브라우저에서만 수락할 수 있어요. 가족에게만 보내 주세요.</p><input type="text" aria-label="가족 초대 링크" readonly value="'+esc(createdInvite)+'">'+
@@ -106,7 +106,7 @@ async function familyAction(action){
  }
  if(action==="retry"){await refreshFamily(true);return}
  if(action==="confirm-leave"){
-  showDialog('<h2 id="dialogtitle">이 기기 연결을 끊을까요?</h2><p>이 기기에 원래 저장한 즐겨찾기는 남아요. 마지막 기기라면 서버의 가족 목록은 삭제됩니다.</p><button class="cta" data-family-action="leave">연결 끊기</button><button class="quiet" data-close>취소</button>');
+  showDialog('<h2 id="dialogtitle">이 기기 연결을 끊을까요?</h2><p>이 기기에 원래 저장한 즐겨찾기는 남아요. 마지막 기기라면 서버의 가족 즐겨찾기와 가족 책장이 삭제됩니다.</p><button class="cta" data-family-action="leave">연결 끊기</button><button class="quiet" data-close>취소</button>');
   return;
  }
  if(familyBusy)return;

@@ -37,10 +37,10 @@ function saveToMyLibrary(book,stage){
  try{
   const saved=libraryMark(localStorage,book,stage);if(!saved)return false;
   withdrawRecommendation(book);
-  recommendationFeedback(saved.stage==='done'?'나의 도서관에 읽은 책으로 저장했어요.':saved.stage==='reading'?'읽는 중 목록에 있어요.':'나의 도서관에 관심책으로 담았어요.',
+  recommendationFeedback(saved.stage==='done'?'내 독서록에 읽은 책으로 저장했어요.':saved.stage==='reading'?'읽는 중 목록에 있어요.':'내 독서록에 관심책으로 담았어요.',
    {label:'목록 보기',href:'./library/?stage='+saved.stage});
   return true;
- }catch{recommendationFeedback('나의 도서관에 저장하지 못했어요.');return false}
+ }catch{recommendationFeedback('내 독서록에 저장하지 못했어요.');return false}
 }
 function updateKnownAdmin(){
  const panel=$('known-admin'),root=$('known-list');root.replaceChildren();

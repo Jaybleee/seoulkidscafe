@@ -32,3 +32,23 @@ test("invite routes surface an existing connection without consuming the invite"
  assert.equal(familyInviteState(token,false,false),"checking");
  assert.equal(familyInviteState(token,false,true),"accept");
 });
+test("books reuse the signed-in device and explicitly whitelist fields; reading or adding does not initialize a new identity",async()=>{
+ let session=null;let auth=0;const ops=[];
+ const c=createFamilyClient({url:"https://mock.supabase.co",publishableKey:"mock"},async()=>({createClient:(_url,_key,options)=>{
+  assert.equal(options.auth.storageKey,"kids-week-family-device-v1");
+  return {auth:{getSession:async()=>({data:{session}}),signInAnonymously:async()=>{auth++;return {error:null}}},
+    rpc:async(name,args)=>{ops.push([name,args]);return {data:{connected:true,devices:2,items:[{title:"공유용 그림책",note:"공유 메모",secret:"excluded"}]}}}};
+ }}));
+ assert.equal((await c.readBooks()).connected,false);assert.equal(auth,0);assert.equal(ops.length,0);
+ session={};
+ const book={title:"공유용 그림책",author:"작가",isbn:"978-8936434595",stage:"done",owned:true,finish:"2026-12-19",note:"공유 메모",id:"local only",personalProfile:"excluded"};
+ const snap=await c.setBook(book,true);
+ assert.deepEqual(ops[0],["week_family_books_set",{book_title:"공유용 그림책",book_author:"작가",book_isbn:"9788936434595",is_saved:true,book_meta:{stage:"done",owned:true,finish:"2026-12-19",note:"공유 메모"},replace_existing:false}]);
+ assert.equal(snap.items[0].secret,undefined);
+ await c.setBook(book,false,{replace:true});
+ assert.deepEqual(ops[1][1].book_meta,{});assert.equal(ops[1][1].replace_existing,false);
+ assert.equal((await c.readBooks()).devices,2);
+ assert.equal(ops[2][0],"week_family_books_read");
+ await c.setBook({title:"읽을 책",note:"첫 줄\r\n둘째\t줄"},true);
+ assert.deepEqual(ops[3][1].book_meta,{stage:"want",owned:false,note:"첫 줄\n둘째 줄"});assert.equal(auth,0);
+});

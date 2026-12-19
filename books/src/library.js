@@ -30,11 +30,11 @@ input[type=checkbox]{min-height:0}input[type=number]{max-width:210px}#panel form
 <header><h1><a href="/" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><span class="plain-nav" aria-current="page">가족 책장</span></header>
 <nav class="tabs" role="tablist" aria-label="가족 책장과 개인 기록"><button id="t-family" role="tab" aria-controls="panel">가족 책장</button><button id="t-log" role="tab" aria-controls="panel">독서록</button><button id="t-shelf" role="tab" aria-controls="panel">소장 도서</button><button id="t-goal" role="tab" aria-controls="panel">독파 챌린지</button></nav>
 <section id="panel" class="panel" role="tabpanel"></section><p id="msg" class="notice" role="status"></p><footer class="sub">가족에 공유하기 전에는 책 기록과 메모가 이 브라우저에만 저장돼요. 독파 목표는 가족에게 공유되지 않아요.</footer>
-<dialog id="edit" aria-labelledby="editorTitle"><div class="toolbar"><h2 id="editorTitle">책 기록</h2><button id="cancel" type="button">닫기</button></div><form id="bookform"><label>제목 <input id="title" maxlength="180" required></label><label>저자 <input id="author" maxlength="100"></label><label>ISBN <input id="isbn" maxlength="13" inputmode="numeric" pattern="[0-9]{10}|[0-9]{13}"></label><label>독서 상태 <select id="stage"><option value="want">읽고 싶어요</option><option value="reading">읽는 중</option><option value="done">완독</option></select></label><label>완독일 <input type="date" id="finish"></label><label>메모 <textarea id="note" rows="3" maxlength="3000"></textarea></label><label><input style="width:auto" id="owned" type="checkbox"> 소장 도서에 표시</label><button class="primary" type="submit">저장</button></form></dialog></main>
+<dialog id="edit" aria-labelledby="editorTitle"><div class="toolbar"><h2 id="editorTitle">책 기록</h2><button id="cancel" type="button">닫기</button></div><form id="bookform"><p id="editor-sharing" class="sub" hidden>이 기록은 연결된 가족 기기에 보여요.</p><label>제목 <input id="title" maxlength="180" required></label><label>저자 <input id="author" maxlength="100"></label><label>ISBN <input id="isbn" maxlength="13" inputmode="numeric" pattern="[0-9]{10}|[0-9]{13}"></label><label>독서 상태 <select id="stage"><option value="want">읽고 싶어요</option><option value="reading">읽는 중</option><option value="done">완독</option></select></label><label>완독일 <input type="date" id="finish"></label><label>메모 <textarea id="note" rows="3" maxlength="3000"></textarea></label><label><input style="width:auto" id="owned" type="checkbox"> 소장 도서에 표시</label><button class="primary" type="submit">저장</button></form></dialog></main>
 <script>
 const $=id=>document.getElementById(id), keys=['family','log','shelf','goal'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
 let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
-const pane=$('panel'), dlg=$('edit');let current='family',filter='all',editing=null,shelfQuery='',shelfSort='recent';
+const pane=$('panel'), dlg=$('edit');let current='family',filter='all',editing=null,shelfQuery='',shelfSort='recent',editFamily=null;
 const stageFromLink=new URLSearchParams(location.search||'').get('stage');if(Object.hasOwn(stages,stageFromLink)){current='log';filter=stageFromLink}
 const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
 function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
@@ -43,11 +43,18 @@ function anchor(s,h){const a=el('a',s,'button');a.href=h;return a}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(db));return true}catch{$('msg').textContent='이 브라우저에서 저장이 막혀 있어요.';return false}}
 function day(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function change(k){current=k;filter='all';render();if(k==='family'&&!familyBusy)void refreshFamilyBooks()}
-keys.forEach((k,i)=>{const t=$('t-'+k);t.onclick=()=>change(k);t.onkeydown=e=>{let n=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:-1;if(n>=0){e.preventDefault();change(keys[n]);$('t-'+keys[n]).focus()}}});
-function openBook(book={},owned=false){editing=book.id||null;$('editorTitle').textContent=editing?'책 기록 수정':'책 담기';for(const k of ['title','author','isbn','note'])$(k).value=book[k]||'';$('stage').value=book.stage||'want';$('finish').value=book.finish||'';$('owned').checked=book.owned??owned;$('finish').disabled=$('stage').value!=='done';dlg.showModal();$('title').focus()}
+keys.forEach((k,i)=>{const t=$('t-'+k);t.onclick=()=>change(k);t.onkeydown=e=>{let n=e.key==='ArrowRight'?(i+1)%keys.length:e.key==='ArrowLeft'?(i+keys.length-1)%keys.length:e.key==='Home'?0:e.key==='End'?keys.length-1:-1;if(n>=0){e.preventDefault();change(keys[n]);$('t-'+keys[n]).focus()}}});
+function openBook(book={},owned=false,familyMode=null){editFamily=familyMode;$('editor-sharing').hidden=!familyMode;$('note').maxLength=familyMode?1000:3000;for(const k of ['title','author','isbn'])$(k).readOnly=familyMode==='edit';editing=book.id||null;$('editorTitle').textContent=familyMode==='edit'?'가족 책 기록 수정':familyMode==='add'?'가족 책장에 담기':editing?'책 기록 수정':'책 담기';for(const k of ['title','author','isbn','note'])$(k).value=book[k]||'';$('stage').value=book.stage||'want';$('finish').value=book.finish||'';$('owned').checked=book.owned??owned;$('finish').disabled=$('stage').value!=='done';dlg.showModal();$('title').focus()}
 $('stage').onchange=()=>{$('finish').disabled=$('stage').value!=='done';if(!$('finish').disabled&&!$('finish').value)$('finish').value=day()};
 $('cancel').onclick=()=>dlg.close();
 $('bookform').onsubmit=e=>{e.preventDefault();const title=tidy($('title').value);if(!title)return;const isbn=$('isbn').value.trim(), books=db.books;
+ if(editFamily){
+  if(familyPhase!=='connected'||familyBusy)return;
+  const stage=$('stage').value,book={title,author:tidy($('author').value),isbn,stage,finish:stage==='done'?$('finish').value||day():'',note:$('note').value.trim(),owned:$('owned').checked};
+  const replace=editFamily==='edit';
+  if(!replace&&familyState.items.some(b=>sharedMatch(b,book))){setFamilyMessage('이미 가족 책장에 있는 책이에요.');dlg.close();return}
+  dlg.close();void shareChange(book,true,replace);return;
+ }
  const same=books.find(b=>b.id!==editing&&(isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!tidy($('author').value)||tidy(b.author)===tidy($('author').value))));
  if(same){$('msg').textContent='이미 담은 책이라 기존 기록을 열었어요.';dlg.close();openBook(same);return}
  const idx=books.findIndex(b=>b.id===editing), stage=$('stage').value;
@@ -124,7 +131,7 @@ async function refreshFamilyBooks(){
  if(!familyConnection||familyBusy)return;
  familyBusy=true;familyPhase='loading';rerenderFamily();
  try{familyState=await familyConnection.readBooks();familyPhase=familyState.connected?'connected':'unconnected'}
- catch{familyPhase='offline'}
+ catch(error){familyPhase=error?.code==='PGRST202'?'pending':'offline'}
  finally{familyBusy=false;rerenderFamily()}
 }
 function sharedFields(b){
@@ -132,7 +139,7 @@ function sharedFields(b){
   isbn:/^\d{10}(?:\d{3})?$/.test(b.isbn||'')?b.isbn:'',
   stage:Object.hasOwn(stages,b.stage)?b.stage:'want',owned:b.owned===true,
   finish:/^\d{4}-\d{2}-\d{2}$/.test(b.finish||'')?b.finish:'',
-  note:String(b.note||'').trim().slice(0,3000)}
+  note:[...String(b.note||'').trim()].slice(0,1000).join('')}
 }
 function sharedMatch(a,b){
  if(a.isbn&&b.isbn)return a.isbn===b.isbn;
@@ -155,12 +162,35 @@ async function reviewShare(book){
  if(!familyState.connected||familyPhase!=='connected'){setFamilyMessage('가족 책장 탭에서 연결 상태를 확인해 주세요. 공유하지 않았어요.');return}
  const fields=sharedFields(book),existing=familyState.items?.some(b=>sharedMatch(b,fields));
  const question=existing?'가족 책장에 있는 「'+fields.title+'」의 공유 기록을 이 기기의 기록으로 바꿀까요?':'가족 책장에 「'+fields.title+'」을(를) 공유할까요?';
- const detail='제목·저자·ISBN, 독서 상태, 소장 여부, 완독일과 메모를 연결된 가족 기기에서 볼 수 있어요.';
+ const detail='제목·저자·ISBN, 독서 상태, 소장 여부, 완독일과 메모(최대 1,000자)를 연결된 가족 기기에서 볼 수 있어요.';
  if(!confirm(question+'\n\n'+detail))return;
  await shareChange(fields,true,Boolean(existing))
 }
+async function importFamilyBooks(){
+ if(!familyConnection||familyBusy||familyPhase!=='connected')return;
+ const existing=familyState.items||[], seen=new Set(), rows=db.books.map(sharedFields).filter(b=>{
+  const key=b.isbn||tidy(b.title).toLowerCase()+'|'+tidy(b.author).toLowerCase();
+  if(!b.title||seen.has(key)||existing.some(it=>sharedMatch(it,b)))return false;
+  seen.add(key);return true;
+ });
+ if(!rows.length){setFamilyMessage('가족 책장에 새로 가져올 책이 없어요.');return}
+ if(!confirm('이 브라우저의 책 '+rows.length+'권을 가족 책장에 복사할까요? 연결된 모든 가족 기기에서 독서 상태·소장 여부·완독일·메모(최대 1,000자)도 볼 수 있어요. 기존 공유 기록은 덮어쓰지 않아요.'))return;
+ familyBusy=true;rerenderFamily();let done=0;
+ try{
+  for(const book of rows){
+   const received=await familyConnection.setBook(book,true);
+   if(!received.connected)throw Error('not_connected');familyState=received;
+   done++;setFamilyMessage('가족 책장으로 가져오는 중 · '+done+'/'+rows.length+'권');
+  }
+  setFamilyMessage(done+'권을 가족 책장에 가져왔어요. 이 기기의 기록은 그대로예요.');
+ }catch{familyPhase='offline';setFamilyMessage(done+'/'+rows.length+'권까지 확인했어요. 연결을 다시 확인한 뒤 남은 책을 가져올 수 있어요.')}
+ finally{familyBusy=false;rerenderFamily()}
+}
 function renderFamilyBooks(head){
  head.append(el('h2','가족 책장'));
+ if(familyPhase==='connected'){
+  const add=button('+ 가족 책 담기',()=>openBook({},false,'add'),'primary');add.disabled=familyBusy;head.append(add);
+ }
  const tools=el('div','','family-tools');pane.append(tools);
  if(familyConnection){
   const refresh=button(familyBusy?'확인 중…':'다시 확인',()=>void refreshFamilyBooks());refresh.disabled=familyBusy;tools.append(refresh);
@@ -171,12 +201,14 @@ function renderFamilyBooks(head){
   status.textContent=familyPhase==='unconnected'?'이 브라우저는 가족 목록에 연결되지 않았어요.':'이 화면에서는 가족 연결을 사용할 수 없어요.';
   tools.append(anchor('가족 연결 설정',familySettings));return
  }
+ if(familyPhase==='pending'){status.textContent='공유 책장 서버를 준비 중이에요. 내 독서록은 그대로 사용할 수 있어요.';return}
+ if(familyPhase==='connected'&&db.books.length){const move=button('가족 책장으로 가져오기',()=>void importFamilyBooks());move.disabled=familyBusy;tools.append(move)}
  if(familyPhase==='offline'){
   status.textContent='연결이 지연되거나 오프라인이에요. 아래 목록은 마지막으로 확인한 내용이며 변경할 수 없어요.';
  }else{
   status.textContent='가족 '+familyState.devices+'대 연결 · 공유한 책 '+(familyState.items?.length||0)+'권';
  }
- pane.append(el('p','내 독서록이나 소장 도서에서 ‘가족에 공유’를 누른 책만 여기에 보여요. 제목·저자·ISBN과 공유할 때의 독서 상태·소장 여부·완독일·메모를 볼 수 있어요. 개인 기록을 바꿔도 공유본은 자동 변경되지 않아요.','sub family-help'));
+ pane.append(el('p','여기서 새로 담거나 개인 기록에서 공유한 책만 보여요. 제목·저자·ISBN과 공유할 때의 독서 상태·소장 여부·완독일·메모를 볼 수 있어요. 개인 기록을 바꿔도 공유본은 자동 변경되지 않아요.','sub family-help'));
  const list=el('div','','list');pane.append(list);
  const items=Array.isArray(familyState.items)?familyState.items:[];
  if(!items.length){list.append(el('p',familyPhase==='offline'?'이 화면에서 확인된 목록이 아직 없어요.':'공유한 책이 아직 없어요.','placeholder'));if(familyPhase==='connected')tools.append(button('독서록에서 골라 공유',()=>change('log')));return}
@@ -186,10 +218,11 @@ function renderFamilyBooks(head){
   if(b.note)box.append(el('p',b.note,'notice'));
   const remove=button('가족 책장에서 빼기',()=>{if(confirm('가족 모두의 책장에서 「'+b.title+'」을(를) 뺄까요? 개인 기록은 그대로 남아요.'))void shareChange(b,false)});
   remove.disabled=familyBusy||familyPhase!=='connected';remove.setAttribute('aria-label',b.title+' 가족 책장에서 빼기');
-  controls.append(loan,remove);box.append(controls);list.append(box)
+  const sharedEdit=button('공유 기록 수정',()=>openBook(b,false,'edit'));sharedEdit.disabled=familyBusy||familyPhase!=='connected';controls.append(loan,sharedEdit,remove);box.append(controls);list.append(box)
  }
 }
 render();
 if(current==='family'&&familyConnection)void refreshFamilyBooks();
+window.addEventListener('focus',()=>{if(current==='family'&&!familyBusy&&familyConnection)void refreshFamilyBooks()});
 const seed=new URLSearchParams(location.hash.slice(1));if(seed.get('title')){change('log');const title=tidy(seed.get('title')).slice(0,180),author=tidy(seed.get('author')).slice(0,100),isbn=/^\d{10}(\d{3})?$/.test(seed.get('isbn')||'')?seed.get('isbn'):'';history.replaceState(null,'','/library');const existing=db.books.find(b=>isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!author||tidy(b.author)===author));openBook(existing||{title,author,isbn})}
 </script></body></html>`;

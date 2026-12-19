@@ -11,7 +11,7 @@ function palette(html,depth='../'){
 const bookMark='<span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>';
 function header(depth){
  const shelf=depth==='../';
- return '<header class="suite-header"><h1><a href="'+(shelf?'../':'./')+'" class="home-link suite-brand" aria-label="동네책찾기 첫 화면">'+bookMark+'동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="'+(shelf?'../../week/':'../week/')+'">이번 주 아이랑</a>'+(shelf?'<span class="plain-nav suite-link" aria-current="page">나의 도서관</span>':'<a class="plain-nav suite-link" href="./library/">나의 도서관</a>')+'</nav></header>';
+ return '<header class="suite-header"><h1><a href="'+(shelf?'../':'./')+'" class="home-link suite-brand" aria-label="동네책찾기 첫 화면">'+bookMark+'동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="'+(shelf?'../../week/':'../week/')+'">이번 주 아이랑</a>'+(shelf?'<span class="plain-nav suite-link" aria-current="page">가족 책장</span>':'<a class="plain-nav suite-link" href="./library/">가족 책장</a>')+'</nav></header>';
 }
 
 let finder=palette(await fork('/'));
@@ -40,5 +40,6 @@ shelf=shelf.replace(/<header>[\s\S]*?<\/header>/,()=>header('../'));
 shelf=shelf.replace('href="/"','href="../"').replace('동네책찾기에서 책 찾기\',\'/','동네책찾기에서 책 찾기\',\'../').replace("'빌릴 곳 찾기','/#'","'빌릴 곳 찾기','../#'").replace("replaceState(null,'','/library')","replaceState(null,'',location.pathname)");
 shelf=assertReplace(shelf,'</footer>',read('./src/backup.html')+'</footer>');
 shelf=assertReplace(shelf,'</script>',read('./src/backup.js')+'</script>');
+shelf=assertReplace(shelf,'<script>','<script type="module">\nimport {familyEnabled,createFamilyClient} from "../../week/family-sync.mjs?v=books-1";\nconst shelfFamilyClient=familyEnabled?createFamilyClient():null;');
 mkdirSync(new URL('./library/',import.meta.url),{recursive:true});
 write('./library/index.html',shelf);

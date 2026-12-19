@@ -41,7 +41,7 @@ test('generated Pages documents retain static routes and parse their scripts',()
  assert.match(shelf,/id="export-records"/);
  assert.match(shelf,/id="import-records"/);
  new vm.Script(finder.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/gm,''));
- new vm.Script(shelf.match(/<script>([\s\S]*?)<\/script>/)[1]);
+ new vm.Script(shelf.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*;$/gm,''));
 });
 
 test('public API restricts branch codes and cross-origin reads to the new Pages origin',async()=>{
