@@ -8,3 +8,13 @@ export const placesExtra = [{id:"library-dongjak-english-maru",name:"동작영�
 {"id":"library-dongjak-haetsal","name":"어린이청소년 북카페 신대방햇살","address":"서울 동작구 여의대방로16길 53","kind":"도서관","district":"동작구","url":"https://www.idfac.or.kr/sub_new/menu03_11.php","register":"https://lib.dongjak.go.kr/dj/module/teach/index.do?menu_idx=32"}
 ];
 export const snapshot = {checked:"2026-12-19",events:[{id:"english-maru-weekend-20261226",place:"library-dongjak-english-maru",title:"[12월] 마루네 주말극장",audience:"전연령 · 다목적실(지하 1층)",start:"2026-12-26T14:00:00+09:00",end:"2026-12-26T15:30:00+09:00",source:"https://lib.dongjak.go.kr/dj/module/teach/index.do?menu_idx=32&searchCate1=16"}]};
+
+// Same building as the city's official Heukseok-dong cafe directions:
+// https://umppa.seoul.go.kr/icare/user/kidsCafe/BD_selectKidsCafeDirections.do?q_fcltyId=DJ241006&q_fcltyStle=
+export const placeCorrections={
+ "library-dongjak-kkamangdol-lib":{
+  address:"서울특별시 동작구 서달로 129 (흑석동)",
+  lat:37.50512,lng:126.96061,
+  url:"https://www.idfac.or.kr/sub_new/menu03_09.php"
+ }
+};

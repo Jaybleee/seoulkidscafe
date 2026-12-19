@@ -1,7 +1,13 @@
-export function frameSearchMatches(map,pins,query){
+export function searchPreferred(pins,query){
  const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
- const exact=pins.filter(p=>norm(p.name)===norm(query));
- if(exact.length===1||pins.length===1)map.focus(exact[0]||pins[0]);
+ const key=norm(query),exact=pins.filter(p=>norm(p.name)===key);
+ if(exact.length===1)return exact[0];
+ if(pins.length===1)return pins[0];
+ const byName=key?pins.filter(p=>norm(p.name).includes(key)):[];
+ return byName.length===1?byName[0]:null;
+}
+export function frameSearchMatches(map,pins,query,preferred=searchPreferred(pins,query)){
+ if(preferred)map.focus(preferred);
  else if(pins.length>1)map.fit(pins);
 }
 

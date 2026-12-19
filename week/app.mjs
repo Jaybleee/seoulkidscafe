@@ -5,8 +5,8 @@ import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./famil
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
 import {topics,tagsFor,matchesProgramQuery,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=6";
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=6";
-import {placesExtra,snapshot} from "./config.mjs";
-import {mountMap,frameSearchMatches} from "./map.mjs?v=mobile-4";
+import {placesExtra,snapshot,placeCorrections} from "./config.mjs?v=2";
+import {mountMap,frameSearchMatches,searchPreferred} from "./map.mjs?v=mobile-5";
 import {FAVORITES_KEY,sources,convert,hasPin,filtered,naverLink,availableEvents} from "./model.mjs";
 const root=document.querySelector("#main"), dlg=document.querySelector("#dialog"),detail=document.querySelector("#detail"),toast=document.querySelector("#toast");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -315,7 +315,13 @@ function showMapList(draw=true,{fit=only}={}){
  document.querySelector("#results").innerHTML=ps.slice(0,limit).map(p=>'<div class="resultline"><button class="namebtn" data-select="'+esc(p.id)+'">'+esc(p.name)+'<small class="meta">'+esc([p.district,p.kind].filter(Boolean).join(" · "))+'</small></button>'+fav(p.id,p.name)+'</div>').join("")||(loaded?empty(only&&!F.size?"아직 저장한 장소가 없어요. 전체 지도에서 ♡를 눌러 저장해 보세요.":"조건에 맞는 장소가 없어요."):"");
  const more=document.querySelector("#more");more.hidden=ps.length<=limit;
  more.textContent="더 보기 ("+(ps.length-limit)+"곳)";
- if(draw&&map){const pins=ps.filter(hasPin);map.draw(pins);if(searching&&!pick)frameSearchMatches(map,pins,q);else if(fit)map.fit(pins)}
+ if(draw&&map){
+  const pins=ps.filter(hasPin), preferred=searching?searchPreferred(pins,q):null;
+  // Keep both rows for facilities sharing a building, but give the searched
+  // name the interactive pin instead of hiding it beneath the other pin.
+  map.draw(preferred?pins.filter(p=>p.id===preferred.id||p.lat!==preferred.lat||p.lng!==preferred.lng):pins);
+  if(searching&&!pick)frameSearchMatches(map,pins,q,preferred);else if(fit)map.fit(pins)
+ }
 }
 function selectedPlace(p){
  const e=upcoming().find(e=>e.place===p.id);
@@ -454,7 +460,7 @@ if(sync){
 const fetchJson=async (url,timeout=6000)=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(timeout)});if(!r.ok)throw new Error("unavailable");return r.json();
 };
-const promises=Promise.allSettled(sources.map(async src=>{const json=await fetchJson("../data/"+src[2]);if(!Array.isArray(json))throw new Error(src[2]);return json.map((x,i)=>convert(x,i,src)).filter(x=>x.name)}));
+const promises=Promise.allSettled(sources.map(async src=>{const json=await fetchJson("../data/"+src[2]);if(!Array.isArray(json))throw new Error(src[2]);return json.map((x,i)=>convert(x,i,src)).filter(x=>x.name).map(p=>({...p,...placeCorrections[p.id]}))}));
 const seed=fetchJson("./programs.json?v=5").catch(()=>null);
 const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){

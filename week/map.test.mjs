@@ -103,6 +103,7 @@ test("map search centers one or an exact venue, and frames multiple matches",asy
  frameSearchMatches(map,[a],"영어마루");
  frameSearchMatches(map,[b,a],"동작 영어마루도서관");
  frameSearchMatches(map,[b,a],"영어마루");
+ frameSearchMatches(map,[{name:"흑석동점",address:"까망돌도서관"},a],"동작영어");
  frameSearchMatches(map,[],"없음");
- assert.deepEqual(log,[a.name,a.name,2]);
+ assert.deepEqual(log,[a.name,a.name,2,a.name]);
 });
