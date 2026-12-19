@@ -20,8 +20,9 @@ function loadFamilyInvite(){
  const k=new URLSearchParams(params).get("family");
  if(area==="saved"&&validInvite(k)){inviteCode=k;history.replaceState(history.state,"","#saved")}
 }
+const normalizeFamily=data=>({connected:data?.connected===true,items:isolateItems(data?.items),devices:Number(data?.devices)||0});
 function setFamily(data){
- family={connected:data?.connected===true,items:isolateItems(data?.items),devices:Number(data?.devices)||0};
+ family=normalizeFamily(data);
  rememberFamily(family.connected);
  const fs=family.connected?family.items.filter(x=>x.kind==="place").map(x=>x.id):read(FAVORITES_KEY);
  const es=family.connected?family.items.filter(x=>x.kind==="event").map(x=>x.id):read("kidsWeekEventFavorites");
@@ -43,7 +44,7 @@ async function refreshFamily(showError=false){
  if(!sync||familyBusy||(!wasLinked()&&!showError))return;
  familyBusy=true;let changed=false;
  try{
-  const fresh=await sync.read();changed=JSON.stringify(fresh)!==JSON.stringify(family)||syncHadError;
+  const fresh=normalizeFamily(await sync.read());changed=JSON.stringify(fresh)!==JSON.stringify(family)||syncHadError;
   if(changed){setFamily(fresh);syncHadError=false;}
  }catch{if(showError)msg("가족 목록을 불러오지 못했어요. 다시 시도해 주세요.");changed=!syncHadError;syncHadError=true;}
  finally{familyBusy=false;if(changed)repaintFamily();}
