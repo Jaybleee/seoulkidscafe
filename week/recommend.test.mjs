@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {ageFit,rankPrograms,tagsFor,distanceKm} from "./recommend.mjs";
+import {ageFit,rankPrograms,tagsFor,distanceKm,orderPlaces} from "./recommend.mjs";
 const now=Date.parse("2026-12-19T09:00:00+09:00");
 const row={id:"a",title:"겨울 그림책 읽어주기",audience:"전연령",start:"2026-12-20T10:00:00+09:00",end:"2026-12-20T11:00:00+09:00",place:"near"};
 test("explicit age matches, boundaries and exceptions are not guessed",()=>{
@@ -46,4 +46,24 @@ test("official English classes are found even when their titles omit the languag
  assert.deepEqual(rankPrograms(events,[],{topic:"영어",query:"여의도동점"},now).map(x=>x.e.id),["kids-program-12317","kids-program-12338"]);
  assert.deepEqual(rankPrograms(events,[],{topic:"영어"},now).map(x=>x.e.id),["kids-program-12317","kids-program-12338","yongsan-libraries-52556"]);
  assert.deepEqual(tagsFor(events[5]),["영어","그림책·독서"]);
+});
+
+test("random order is stable within a view, but changes with a fresh seed",()=>{
+ const places=Array.from({length:15},(_,i)=>({id:`p${i}`,name:`기관${i}`}));
+ const events=places.map(p=>({...row,id:p.id,place:p.id}));
+ const order=(list,seed)=>rankPrograms(list,places,{sort:"랜덤",seed},now).map(x=>x.e.id);
+ assert.deepEqual(order(events,7),order([...events].reverse(),7));
+ assert.notDeepEqual(order(events,7),order(events,22));
+ assert.notDeepEqual(orderPlaces(places,{seed:7}).map(x=>x.id),orderPlaces(places,{seed:22}).map(x=>x.id));
+ assert.equal(orderPlaces(places,{sort:"랜덤",query:"기관4",seed:7})[0].id,"p4");
+ assert.deepEqual(orderPlaces(places,{sort:"가나다순"}).map(x=>x.id),places.map(x=>x.id));
+});
+test("venue and program sorting never returns an event after its scheduled end",()=>{
+ const places=[{id:"far",name:"가까워 보이는 곳",district:"용산구",lat:37.57,lng:126.98},{id:"near",name:"동작 기관",district:"동작구",lat:37.50,lng:126.94}];
+ assert.equal(orderPlaces(places,{sort:"가까운 장소",district:"동작구"})[0].id,"near");
+ assert.equal(orderPlaces(places,{sort:"가까운 장소",here:{lat:37.50,lng:126.94}})[0].id,"near");
+ const expired={...row,id:"expired",end:new Date(now).toISOString()};
+ const later={...row,id:"later",start:"2026-12-21T10:00:00+09:00",end:"2026-12-21T11:00:00+09:00"};
+ assert.deepEqual(rankPrograms([later,expired,row],places,{sort:"가까운 날짜"},now).map(x=>x.e.id),["a","later"]);
+ assert.ok(!rankPrograms([later,expired,row],places,{sort:"랜덤",seed:99},now).some(x=>x.e.id==="expired"));
 });

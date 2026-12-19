@@ -195,3 +195,14 @@ dialog p{margin:4px 0}
 .place-more-links{position:absolute;z-index:3;inset-block-start:100%;inset-inline-start:0;min-width:118px;width:max-content;padding:0 8px;background:var(--white);color:var(--green);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 14px #17172020}
 .place-more-links a{display:flex;align-items:center;min-height:44px;padding:0 4px;font-size:13px;white-space:nowrap}
 .place-more-links a+a{border-top:1px solid var(--line)}
+
+.list-tools,.venue-program-head{display:flex;align-items:center;gap:5px}
+.venue-program-head{justify-content:space-between}
+.venue-program-head .program-heading{margin:5px 0}
+.compact-sort{box-sizing:border-box;min-height:44px;max-width:9rem;padding:3px 5px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);line-height:1.2;font-family:inherit;font-size:12px;font-weight:600}
+.venue-program-head .compact-sort{border-color:transparent;color:var(--green)}
+.venue-more>summary{min-height:44px;display:flex;align-items:center;gap:4px;color:var(--green);font-size:13px;font-weight:650;cursor:pointer;list-style:none;border-top:1px solid var(--line)}
+.venue-more>summary::-webkit-details-marker{display:none}
+.venue-more>summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 4px 3px}
+.venue-more[open]>summary::before{transform:rotate(225deg);margin-bottom:0}
+.venue-more:not([open]) .venue-more-collapse,.venue-more[open] .venue-more-expand{display:none}

@@ -75,7 +75,25 @@ export function distanceKm(a,b){
  const h=Math.sin(dx/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dy/2)**2;
  return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)));
 }
-export function rankPrograms(events,places,{birth=[],district="",here=null,topic="전체",query="",sort="추천",eligible=false}={},at=Date.now()){
+export const PROGRAM_ORDERS=["랜덤","추천","가까운 날짜","가까운 장소","가나다순"];
+export const PLACE_ORDERS=["랜덤","가나다순","가까운 장소"];
+const koNames=new Intl.Collator("ko",{numeric:true});
+const compact=s=>String(s||"").normalize("NFKC").replace(/\s+/g,"");
+function shuffleKey(id,seed){
+ let x=(2166136261^seed)>>>0;
+ for(const c of String(id)){x=Math.imul(x^c.codePointAt(0),16777619)}
+ x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);
+ return (x^(x>>>16))>>>0;
+}
+export function orderPlaces(places,{sort="랜덤",seed=0,here=null,district="",query=""}={}){
+ const target=compact(query);
+ return places.map(p=>({p,km:distanceKm(here,p)??Infinity,local:Boolean(district&&p.district===district),random:shuffleKey(p.id,seed),exact:Boolean(target&&compact(p.name)===target)}))
+  .sort((a,b)=>Number(b.exact)-Number(a.exact)||(
+    sort==="가까운 장소"?(a.km-b.km||Number(b.local)-Number(a.local)||koNames.compare(a.p.name,b.p.name)):
+    sort==="가나다순"?koNames.compare(a.p.name,b.p.name):a.random-b.random
+  )||koNames.compare(a.p.id,b.p.id)).map(x=>x.p);
+}
+export function rankPrograms(events,places,{birth=[],district="",here=null,topic="전체",query="",sort="추천",eligible=false,seed=0}={},at=Date.now()){
  const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/여의도동점/g,"여의동점");
  const tokens=query.trim().split(/\s+/).filter(Boolean).map(norm);
  const index=new Map(places.map(p=>[p.id,p]));
@@ -95,9 +113,11 @@ export function rankPrograms(events,places,{birth=[],district="",here=null,topic
   const nearRank=km===null?(here?4:district?(local?0:1):0):km<=2?0:km<=5?1:km<=10?2:3;
   const long=end-start>2*864e5;
   const timing=Math.floor((Math.max(start,at)-at)/864e5)+(long&&start<at?10:0);
-  return [{e,tags,fit,yes,possible,km,local,ageRank,nearRank,timing,start,long,closed}];
+  return [{e,tags,fit,yes,possible,km,local,ageRank,nearRank,timing,start,long,closed,random:sort==="랜덤"?shuffleKey(e.id,seed):0}];
  }).sort((a,b)=>{
-  if(sort==="가까운 날짜")return a.timing-b.timing||a.start-b.start||a.ageRank-b.ageRank;
+  if(sort==="랜덤")return a.random-b.random||koNames.compare(a.e.id,b.e.id);
+  if(sort==="가나다순")return koNames.compare(a.e.title,b.e.title)||a.start-b.start;
+  if(sort==="가까운 날짜")return a.start-b.start||a.ageRank-b.ageRank;
   if(sort==="가까운 장소")return a.nearRank-b.nearRank||(a.km??Infinity)-(b.km??Infinity)||a.timing-b.timing||a.ageRank-b.ageRank;
   return Number(a.closed)-Number(b.closed)||a.ageRank-b.ageRank||a.nearRank-b.nearRank||a.timing-b.timing||a.start-b.start;
  });

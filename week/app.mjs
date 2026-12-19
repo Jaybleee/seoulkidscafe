@@ -1,6 +1,6 @@
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
-import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs?v=4";
+import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=5";
 import {combineFeeds,trustedNotice} from "./feed.mjs?v=5";
 import {placesExtra,snapshot} from "./config.mjs";
 import {mountMap} from "./map.mjs?v=mobile-3";
@@ -101,7 +101,20 @@ const prefKey="kidsWeekRecommendation";
 function readPref(){
  try {const p=JSON.parse(localStorage.getItem(prefKey)||"{}");return {birth:cleanYears(p.birth),district:cleanDistrict(p.district)}}catch{return {birth:[],district:""}}
 }
-let pref=readPref(), nearbyOnly=false, here=null, chosenTopic="전체", programQuery="", programSort="추천", eligibleOnly=false;
+const orderKey="kidsWeekOrdering";
+const pageSeed=Math.floor(Math.random()*2**32);
+const localProgramSorts=new Map(),openProgramLists=new Set();
+const validateOrder=(value,valid)=>valid.includes(value)?value:"랜덤";
+function loadOrder(){
+ try{return JSON.parse(localStorage.getItem(orderKey)||"{}")||{}}catch{return {}}
+}
+const savedOrder=loadOrder();
+let pref=readPref(), nearbyOnly=false, here=null, chosenTopic="전체", programQuery="",
+ programSort=validateOrder(savedOrder.program,PROGRAM_ORDERS),placeSort=validateOrder(savedOrder.place,PLACE_ORDERS),eligibleOnly=false;
+function persistOrder(){try{localStorage.setItem(orderKey,JSON.stringify({program:programSort,place:placeSort}))}catch{}}
+const recommendedPlaces=(list,query="")=>orderPlaces(list,{sort:placeSort,seed:pageSeed,here,district:pref.district,query});
+const sortedPrograms=(events,sort=programSort)=>rankPrograms(events,places,{...pref,here,sort,seed:pageSeed});
+
 function persistPref(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}catch{/* Use in-memory preference when unavailable. */}}
 function applyPreset(){
  const parts=location.hash.slice(1).split("?");if(parts[0]!=="week"||!parts[1])return;
@@ -149,13 +162,18 @@ function verifiedNoticeLinks(){
 function noticeLinks(items){
  return '<div class="notice-items">'+items.map(n=>link(n.source,esc(n.title)+'<small>'+esc([n.venue,n.published].filter(Boolean).join(" · "))+'</small>')).join("")+'</div>';
 }
+const VENUE_PREVIEW=3;
+const programRows=events=>'<div class="program-rows">'+events.map(e=>'<button class="program-row" data-event="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>').join("")+'</div>';
 function programSection(p){
- const events=upcoming().filter(e=>e.place===p.id),src=coverage(p);
+ const localSort=localProgramSorts.get(p.id)||programSort;
+ const events=sortedPrograms(upcoming().filter(e=>e.place===p.id),localSort).map(x=>x.e),src=coverage(p);
  const notices=verifiedNoticeLinks().filter(n=>n.place===p.id);
- const title='<h3 class="program-heading">이 장소의 프로그램</h3>';
- const dates=events.length?'<div class="program-rows">'+events.map(e=>'<button class="program-row" data-event="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>').join("")+'</div>':
+ const showMore=events.length>VENUE_PREVIEW;
+ const title='<div class="venue-program-head"><h3 class="program-heading">이 장소의 프로그램</h3>'+(showMore?sortSelect("이 장소의 프로그램 정렬",PROGRAM_ORDERS,localSort,'data-venue-sort="'+esc(p.id)+'"'):'')+'</div>';
+ const dates=events.length?programRows(events.slice(0,VENUE_PREVIEW))+(showMore?
+  '<details class="venue-more" data-venue-more="'+esc(p.id)+'"'+(openProgramLists.has(p.id)?' open':'')+'><summary><span class="venue-more-expand">프로그램 더 보기 <small>+'+(events.length-VENUE_PREVIEW)+'회</small></span><span class="venue-more-collapse">프로그램 접기</span></summary>'+programRows(events.slice(VENUE_PREVIEW))+'</details>':''):
   '<p class="meta">'+(src&&!src.stale?"확인된 예정 일정이 없어요.":"예정 일정을 자동으로 확인하지 못했어요.")+'</p>';
- return title+dates+(notices.length?'<details class="region-notices"><summary>이 장소의 공지 <small>'+notices.length+'건</small></summary>'+noticeLinks(notices)+'</details>':'');
+ return '<div data-venue-programs="'+esc(p.id)+'">'+title+dates+(notices.length?'<details class="region-notices"><summary>이 장소의 공지 <small>'+notices.length+'건</small></summary>'+noticeLinks(notices)+'</details>':'')+'</div>';
 }
 function regionalNotices(){
  const items=verifiedNoticeLinks().filter(n=>!nearbyOnly||nearbyDistricts.includes(n.district));
@@ -188,6 +206,8 @@ function placeBox(p){
 function empty(t){return '<div class="empty">'+t+'</div>'}
 const seoulDistricts=["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"];
 const option=(value,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(value)+'</option>';
+const sortSelect=(label,values,selected,attrs="")=>'<select class="compact-sort" aria-label="'+esc(label)+'" '+attrs+'>'+values.map(x=>option(x,selected)).join("")+'</select>';
+const placeSortSelect=()=>sortSelect("기관 정렬",PLACE_ORDERS,placeSort,"data-place-sort");
 function rankingSettings(){
  const label=[pref.birth.map(x=>String(x).slice(0,4)).join("·")+(pref.birth.length?"년생":""),here?"현재 위치":pref.district].filter(Boolean).join(" · ");
  return '<details id="rank-settings"><summary>추천 기준'+(label?' <small>'+esc(label)+'</small>':' 설정')+'</summary><form id="prefs-form"><label>아이 출생연도(월 선택 입력)<input name="birth" inputmode="text" placeholder="예: 2022-05, 2025" value="'+esc(pref.birth.join(", "))+'"></label><label>가까운 자치구<select name="district">'+['',...seoulDistricts].map(x=>x?option(x,pref.district):'<option value="">선택 안 함</option>').join("")+'</select></label><div class="rank-actions"><button type="button" class="quiet" data-getlocation>'+(here?'현재 위치 해제':'현재 위치 사용')+'</button><button class="quiet" type="submit">적용</button></div><p class="note">출생연도·월과 자치구는 이 브라우저에만 저장해요. 현재 위치는 저장하지 않아요. 나이 기준이 모호한 공지는 원문 확인이 필요해요.</p></form></details>';
@@ -196,7 +216,7 @@ function programResults(){
  if(!programReady)return {count:"불러오는 중…",html:empty("공식 프로그램을 불러오는 중이에요.")};
  const districtOf=e=>find(e.place)?.district||e.district;
  const ev=allEvents().filter(e=>(eventMode!=="관심 기관"||F.has(e.place))&&(!nearbyOnly||nearbyDistricts.includes(districtOf(e))));
- const ranked=rankPrograms(ev,places,{...pref,here,topic:chosenTopic,query:programQuery,sort:programSort,eligible:eligibleOnly});
+ const ranked=rankPrograms(ev,places,{...pref,here,topic:chosenTopic,query:programQuery,sort:programSort,seed:pageSeed,eligible:eligibleOnly});
  const html=ranked.length?'<div class="cards">'+ranked.slice(0,eventLimit).map(r=>eventCard(r.e,r)).join("")+'</div>'+
  (ranked.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty("조건에 맞는 프로그램이 없어요.");
  return {count:ranked.length+"개",html};
@@ -207,24 +227,24 @@ function updateProgramResults(){
  document.querySelector("#week-count").textContent=result.count;list.innerHTML=result.html;
 }
 function week(){
- const ps=places.filter(p=>F.has(p.id)),result=programResults();
+ const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults();
  return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span id="week-count" role="status">'+result.count+'</span></div>'+
- '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'"><select id="program-sort" aria-label="프로그램 정렬">'+["추천","가까운 날짜","가까운 장소"].map(x=>option(x,programSort)).join("")+'</select></div>'+
+ '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+'</div>'+
  '<div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
  '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("nearby","동작·인접 지역",nearbyOnly)+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
- '<div id="week-results">'+result.html+'</div><div id="regional-notices">'+regionalNotices()+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><span>'+ps.length+'곳</span></div>'+
+ '<div id="week-results">'+result.html+'</div><div id="regional-notices">'+regionalNotices()+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><div class="list-tools"><span>'+ps.length+'곳</span>'+(ps.length>1?placeSortSelect():"")+'</div></div>'+
  (ps.length?ps.map(placeBox).join(""):'<div class="links"><button class="quiet" data-openmap>지도에서 찾기</button><button class="quiet" data-jump="library-dongjak-english-maru">동작영어마루도서관</button></div>')+
  '<p class="note">연결된 공식 목록 기준입니다. 연령과 접수 상태는 신청 전에 원문에서 확인해 주세요.</p></section>';
 }
 function saved(){
- const ps=places.filter(p=>F.has(p.id)),ev=allEvents().filter(e=>E.has(e.id)),isPlace=savedMode==="장소";
+ const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),ev=sortedPrograms(upcoming().filter(e=>E.has(e.id))),isPlace=savedMode==="장소";
  return '<h1 class="visually-hidden">저장</h1>'+familyPanel()+'<div class="saved-toolbar"><div class="row" role="group" aria-label="저장 항목 종류">'+
  ["장소","프로그램"].map(x=>chip("savedtab",x,savedMode===x)).join("")+'</div>'+
- (isPlace&&ps.length?'<button class="quiet saved-map" data-openfavorites>지도에서 보기</button>':'')+
- '</div><section class="section saved-content">'+(isPlace?(ps.length?ps.map(placeBox).join(""):empty("저장한 장소가 없어요.")):(ev.length?'<div class="cards">'+ev.map(eventCard).join("")+'</div>':empty("찜한 프로그램이 없어요.")))+
+ '<div class="list-tools">'+(isPlace?(ps.length?placeSortSelect()+'<button class="quiet saved-map" data-openfavorites aria-label="저장한 장소를 지도에서 보기">지도</button>':""):sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,"data-saved-program-sort"))+'</div>'+
+ '</div><section class="section saved-content">'+(isPlace?(ps.length?ps.map(placeBox).join(""):empty("저장한 장소가 없어요.")):(ev.length?'<div class="cards">'+ev.map(r=>eventCard(r.e,r)).join("")+'</div>':empty("저장한 예정 프로그램이 없어요.")))+
  (isPlace&&ps.length?'<p class="note">'+(family.connected?'가족과 공유하는 장소예요.':'이 브라우저에 저장한 장소예요.')+'</p>':'')+'</section>';
 }
-function getFiltered(){return filtered(places,{kind,query:q,saved:only},F)}
+function getFiltered(){return recommendedPlaces(filtered(places,{kind,query:q,saved:only},F),q)}
 function showMapList(draw=true,{fit=only}={}){
  const ps=getFiltered(),searching=Boolean(q.trim()),list=document.querySelector("#map-list");
  const target=document.querySelector(searching?"#before-map":"#after-map");
@@ -261,7 +281,7 @@ function placeDialog(p){
 }
 function releaseMap(){const previous=map;map=null;try{previous?.destroy()}catch(err){console.warn("네이버지도 닫기:",err?.message)}}
 async function mapPage(){
- root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><div class="map-searchbar"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구">'+chip("only","즐겨찾기만",only)+'</div><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+'</div></div><div id="before-map"></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="after-map"><section id="map-list" aria-labelledby="list-label"><div class="listhead"><h2 id="list-label">장소 목록</h2><span class="meta" id="results-count" role="status"></span></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more hidden>더 보기</button></section></div><section id="selected" class="selection" aria-labelledby="selection-title" hidden></section>';
+ root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><div class="map-searchbar"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구">'+chip("only","즐겨찾기만",only)+'</div><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+'</div></div><div id="before-map"></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="after-map"><section id="map-list" aria-labelledby="list-label"><div class="listhead"><h2 id="list-label">장소 목록</h2><div class="list-tools"><span class="meta" id="results-count" role="status"></span>'+placeSortSelect()+'</div></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more hidden>더 보기</button></section></div><section id="selected" class="selection" aria-labelledby="selection-title" hidden></section>';
  const input=document.querySelector("#query"),host=document.querySelector("#actual-map"),frame=document.querySelector("#map-frame"),status=document.querySelector("#map-status"),epoch=++mapEpoch;
  input.value=q;input.addEventListener("input",()=>{q=input.value;listLimit=12;clearPlace();showMapList()});
  map=null;showMapList(false);focusPlace(find(pick),{pan:false});
@@ -311,10 +331,50 @@ document.addEventListener("click",e=>{const d=e.target.closest("button")?.datase
  else if(d.jump)reselect(d.jump);
  else if("openfavorites" in d){q="";kind="전체";only=true;pick="";listLimit=12;goto("map")}
  else if("openmap" in d)goto("map");
- else if(d.event){const item=allEvents().find(x=>x.id===d.event);if(item)eventDialog(item)}
+ else if(d.event){const item=upcoming().find(x=>x.id===d.event);if(item)eventDialog(item)}
  else if("close" in d)dlg.close()});
 document.addEventListener("input",e=>{if(e.target.id==="program-query"){programQuery=e.target.value;eventLimit=8;updateProgramResults()}});
-document.addEventListener("change",e=>{if(e.target.id==="program-sort"){programSort=e.target.value;eventLimit=8;updateProgramResults()}});
+document.addEventListener("toggle",e=>{
+ if(e.target.matches?.("details[data-venue-more]")){
+  const key=e.target.dataset.venueMore;if(e.target.open)openProgramLists.add(key);else openProgramLists.delete(key);
+ }
+},true);
+document.addEventListener("change",e=>{
+ const select=e.target;
+ if(select.id==="program-sort"||select.hasAttribute("data-saved-program-sort")){
+  programSort=validateOrder(select.value,PROGRAM_ORDERS);persistOrder();eventLimit=8;
+  if(tab==="week"){updateProgramResults();refreshVenueLists()}
+  else {render();root.querySelector("[data-saved-program-sort]")?.focus({preventScroll:true})}
+ }else if(select.hasAttribute("data-place-sort")){
+  placeSort=validateOrder(select.value,PLACE_ORDERS);persistOrder();
+  if(tab==="map"){listLimit=12;showMapList(false)}
+  else {render();root.querySelector("[data-place-sort]")?.focus({preventScroll:true})}
+ }else if(select.dataset.venueSort){
+  const p=find(select.dataset.venueSort);if(!p)return;
+  localProgramSorts.set(p.id,validateOrder(select.value,PROGRAM_ORDERS));
+  const holder=select.closest("[data-venue-programs]"),restore=holder.querySelector("details[data-venue-more]")?.open;
+  if(restore)openProgramLists.add(p.id);
+  holder.outerHTML=programSection(p);
+  (dlg.open?detail:root).querySelector('[data-venue-sort="'+CSS.escape(p.id)+'"]')?.focus({preventScroll:true});
+ }
+});
+function refreshVenueLists(){
+ for(const holder of (dlg.open?detail:root).querySelectorAll("[data-venue-programs]")){
+  const p=find(holder.dataset.venuePrograms);
+  if(p)holder.outerHTML=programSection(p);
+ }
+}
+let expiryChecked=Date.now();
+function refreshExpired(){
+ const now=Date.now(),last=expiryChecked;expiryChecked=now;
+ if(!allEvents().some(e=>{const end=Date.parse(e.end);return end>last&&end<=now}))return;
+ if(tab==="week")updateProgramResults();
+ if(tab==="saved"&&savedMode==="프로그램"&&!dlg.open)render();
+ else if(tab==="map"&&!dlg.open)focusPlace(find(pick),{pan:false});
+ refreshVenueLists();
+}
+setInterval(()=>{if(!document.hidden)refreshExpired()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshExpired()});
 document.addEventListener("submit",e=>{
  if(e.target.id!=="prefs-form")return;
  e.preventDefault();
