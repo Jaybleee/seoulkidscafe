@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>나의 도서관</title><style>
+:root{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;background:#fff;color:#202427;--green:#125a90;--dim:#555f67;--line:#e4e8e9;--soft:#f3f6f8;--ink:#202427;--paper:#fff;--control:#abb6bc;color-scheme:light;font-size:16px}
+*{box-sizing:border-box}body{margin:0}main{max-width:700px;margin:auto;padding:0 12px 28px}header{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;border-bottom:1px solid var(--line)}header h1{font-size:1rem;margin:0;letter-spacing:-.04em}.home-link{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-decoration:none}.home-link:hover{text-decoration:underline;text-underline-offset:3px}.plain-nav{color:var(--green);text-decoration:none;font-size:.82rem;font-weight:680;padding:7px 0}:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+body{background:var(--paper);color:var(--ink);line-height:1.43}
+h2,h3,p,form{margin:0}h2{font-size:1.125rem;line-height:1.25;letter-spacing:-.04em}h3{font-size:.9375rem}
+a,button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}a{color:var(--green);text-underline-offset:2px}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;gap:4px;padding:4px 8px;border:1px solid var(--control);border-radius:7px;background:var(--soft);color:var(--green);font-size:.8125rem;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.primary{min-height:40px;background:#18476a;border-color:#18476a;color:#fff;font-size:.875rem;padding:0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 10px}
+.tabs button{min-width:0;min-height:40px;padding:4px 2px;letter-spacing:-.03em;border-color:var(--line);font-size:clamp(.72rem,3.3vw,.86rem)}
+.tabs button[aria-selected=true]{background:#18476a;border-color:#18476a;color:#fff}
+.panel{border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
+.toolbar,.filters,.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.toolbar{justify-content:space-between;margin-bottom:6px}.filters{padding:1px 0 5px}
+.filters button{min-height:32px;border-color:var(--line);border-radius:9px;padding:3px 8px}
+.filters button[aria-pressed=true]{background:#e9f1f6;border-color:var(--green);font-weight:760}
+.sub,.notice{color:var(--dim);font-size:.8125rem;line-height:1.45}
+.list{margin-top:5px}.entry{padding:9px 0 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.entry h3{line-height:1.3;letter-spacing:-.02em}.entry .sub{margin-top:2px}.entry .controls{margin-top:2px}
+.list .button,.entry button{min-height:34px;padding:2px 3px;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:2px;border-radius:0}
+.placeholder{padding:8px 0 1px;color:var(--dim);font-size:.85rem}
+footer{border-top:1px solid var(--line);margin-top:11px;padding-top:7px}
+form{display:grid;gap:7px}label{display:block;font-size:.8125rem;font-weight:680}
+input,textarea,select{width:100%;min-width:0;color:var(--ink);background:var(--paper);border:1px solid var(--control);padding:6px 8px;border-radius:8px}input,select{min-height:40px}
+input[type=checkbox]{min-height:0}input[type=number]{max-width:210px}#panel form button{justify-self:start}
+[hidden]{display:none!important}dialog{width:min(100% - 24px,450px);max-height:calc(100% - 32px);padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--control);border-radius:11px}
+dialog::backdrop{background:#12233377}progress{width:100%;accent-color:var(--green)}
+.score{font-size:1.55rem;font-weight:750;margin:2px 0 6px}.notice{margin-top:5px;white-space:pre-line}
+:root{--green:#684390;--focus:#7655a2;--ink:#271e32;--dim:#63596e;--line:#e6dfee;--soft:#f4eff9;--paper:#fff;--control:#cbbbdc;background:#f2eef6;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100dvh;background:var(--paper);padding:0 clamp(12px,4vw,28px) 28px;box-shadow:0 0 48px #4527600c}header{min-height:48px;gap:8px}header h1{font-size:1rem;white-space:nowrap}.home-link{min-height:44px}.navlinks{display:flex;gap:clamp(8px,3vw,16px);align-items:center;min-width:0}.plain-nav{display:inline-flex;align-items:center;min-height:44px;font-size:.81rem;white-space:nowrap;color:var(--green)}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.searchbar{gap:8px;margin:8px 0 4px}.searchbar input,.searchbar button.search-submit,select,.tabs button{min-height:44px;border-radius:10px}.searchbar button.search-submit,.primary,.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}.rec-book,.section-link,.loan-table thead th{background:var(--soft)}.rec-book:hover,.filters button[aria-pressed=true]{background:#ede4f6}.rec-book{border-radius:10px}
+.branch{border-bottom:1px solid var(--line);padding-bottom:4px}.branch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.branch-row select{min-width:0;flex:1;width:auto;background:var(--paper);font-size:.86rem;color:var(--ink);padding:0 29px 0 9px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23684390' fill='none' stroke-linecap='round' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat}.branch-row a,.section-link,.panel-actions a{font-size:.84rem;color:var(--green);font-weight:720}.branch-row a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}.back-week{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem;color:var(--green);font-weight:720}.branch-picks{padding:6px 0}.branch-picks h2{font-size:.95rem;margin:0 0 2px}.panel-actions{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}.panel-actions a{display:inline-flex;align-items:center;min-height:44px}.branch-picks ul{list-style:none;margin:0;padding:0}.branch-picks li{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line);min-height:44px;font-size:.85rem}.branch-picks li:last-child{border:0}.branch-picks li a{flex:none;min-height:44px;display:inline-flex;align-items:center;font-size:.8rem}.branch-picks li button{min-width:0;min-height:44px;border:0;background:none;text-align:left;white-space:normal;padding:2px 0;color:var(--ink)}.branch-picks .muted{color:var(--dim);font-size:.8rem;margin:3px 0}.loan-table .section-link{padding:0;text-align:left;background:transparent;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;display:block}.loan-table tr.is-branch{background:var(--soft)}.backup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}.backup a,.backup button{min-height:44px}.backup input[type=file]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+</style><body><main>
+<header><h1><a href="../" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><span class="plain-nav" aria-current="page">나의 도서관</span></header>
+<nav class="tabs" role="tablist" aria-label="나의 도서관"><button id="t-log" role="tab" aria-controls="panel">🔖 독서록</button><button id="t-shelf" role="tab" aria-controls="panel">📚 소장 도서</button><button id="t-goal" role="tab" aria-controls="panel">🎯 독파 챌린지</button></nav>
+<section id="panel" class="panel" role="tabpanel"></section><p id="msg" class="notice" role="status"></p><footer class="sub">기록은 이 브라우저에만 저장돼요. 다른 기기와는 동기화되지 않아요.<div class="backup"><button id="export-records" type="button">기록 내보내기</button><button id="import-records" type="button">기록 가져오기</button><input id="record-file" type="file" accept=".json,application/json" tabindex="-1" aria-label="독서기록 파일"></div>
+</footer>
+<dialog id="edit" aria-labelledby="editorTitle"><div class="toolbar"><h2 id="editorTitle">책 기록</h2><button id="cancel" type="button">닫기</button></div><form id="bookform"><label>제목 <input id="title" maxlength="180" required></label><label>저자 <input id="author" maxlength="100"></label><label>ISBN <input id="isbn" maxlength="13" inputmode="numeric" pattern="[0-9]{10}|[0-9]{13}"></label><label>독서 상태 <select id="stage"><option value="want">읽고 싶어요</option><option value="reading">읽는 중</option><option value="done">완독</option></select></label><label>완독일 <input type="date" id="finish"></label><label>메모 <textarea id="note" rows="3" maxlength="3000"></textarea></label><label><input style="width:auto" id="owned" type="checkbox"> 소장 도서에 표시</label><button class="primary" type="submit">저장</button></form></dialog></main>
+<script>
+const $=id=>document.getElementById(id), keys=['log','shelf','goal'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
+let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
+const pane=$('panel'), dlg=$('edit');let current='log',filter='all',editing=null;
+const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
+function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
+function button(s,f,c){const b=el('button',s,c);b.type='button';b.onclick=f;return b}
+function anchor(s,h){const a=el('a',s,'button');a.href=h;return a}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(db));return true}catch{$('msg').textContent='이 브라우저에서 저장이 막혀 있어요.';return false}}
+function day(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function change(k){current=k;filter='all';render()}
+keys.forEach((k,i)=>{const t=$('t-'+k);t.onclick=()=>change(k);t.onkeydown=e=>{let n=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:-1;if(n>=0){e.preventDefault();change(keys[n]);$('t-'+keys[n]).focus()}}});
+function openBook(book={},owned=false){editing=book.id||null;$('editorTitle').textContent=editing?'책 기록 수정':'책 담기';for(const k of ['title','author','isbn','note'])$(k).value=book[k]||'';$('stage').value=book.stage||'want';$('finish').value=book.finish||'';$('owned').checked=book.owned??owned;$('finish').disabled=$('stage').value!=='done';dlg.showModal();$('title').focus()}
+$('stage').onchange=()=>{$('finish').disabled=$('stage').value!=='done';if(!$('finish').disabled&&!$('finish').value)$('finish').value=day()};
+$('cancel').onclick=()=>dlg.close();
+$('bookform').onsubmit=e=>{e.preventDefault();const title=tidy($('title').value);if(!title)return;const isbn=$('isbn').value.trim(), books=db.books;
+ const same=books.find(b=>b.id!==editing&&(isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!tidy($('author').value)||tidy(b.author)===tidy($('author').value))));
+ if(same){$('msg').textContent='이미 담은 책이라 기존 기록을 열었어요.';dlg.close();openBook(same);return}
+ const idx=books.findIndex(b=>b.id===editing), stage=$('stage').value;
+ const item={id:editing||crypto.randomUUID(),title,author:tidy($('author').value),isbn,stage,finish:stage==='done'?$('finish').value||day():'',note:$('note').value.trim(),owned:$('owned').checked};
+ if(idx<0)books.unshift(item);else books[idx]=item;
+ if(!save()){if(idx<0)books.shift();return}dlg.close();$('msg').textContent='저장했어요.';if(current==='shelf'&&!item.owned)change('log');else{filter='all';render()}
+};
+function render(){
+ for(const k of keys){const t=$('t-'+k);t.setAttribute('aria-selected',String(k===current));t.tabIndex=k===current?0:-1}pane.setAttribute('aria-labelledby','t-'+current);pane.replaceChildren();
+ const head=el('div','','toolbar');pane.append(head);
+ if(current==='goal'){
+  const year=new Date().getFullYear();head.append(el('h2','올해의 독파 목표'));
+  const done=db.books.filter(b=>b.stage==='done'&&String(b.finish).startsWith(year+'-')).length, goal=Number(db.goals[year])||0;
+  pane.append(el('div',done+'권'+(goal?' / '+goal+'권':''),'score'));if(goal){const bar=el('progress');bar.max=goal;bar.value=Math.min(done,goal);bar.setAttribute('aria-label','올해 독서 목표 진행률');pane.append(bar)}
+  const f=el('form'),lbl=el('label',year+'년 목표 권수'),i=el('input'),b=el('button','목표 저장','primary');i.type='number';i.min=1;i.max=999;i.required=true;i.value=goal||'';lbl.append(i);b.type='submit';f.append(lbl,b);f.onsubmit=e=>{e.preventDefault();db.goals[year]=Number(i.value);if(save()){render();$('msg').textContent='목표를 저장했어요.'}};pane.append(f,el('p','독서록에 올해 완독한 책을 기록하면 자동으로 반영돼요.','notice'));return
+ }
+ head.append(el('h2',current==='log'?'독서 기록':'내 책장'),button(current==='shelf'?'+ 소장 도서':'+ 책 담기',()=>openBook({},current==='shelf'),'primary'));
+ if(current==='log'){const fs=el('div','','filters');for(const [key,label] of Object.entries({all:'전체',...stages})){const b=button(label,()=>{filter=key;render();pane.querySelector('[data-filter="'+key+'"]').focus()});b.dataset.filter=key;b.setAttribute('aria-pressed',String(key===filter));fs.append(b)}pane.append(fs)}
+ const list=el('div','','list');pane.append(list);
+ const books=db.books.filter(b=>current==='shelf'?b.owned:filter==='all'||b.stage===filter);
+ if(!books.length){list.append(el('p',current==='shelf'?'소장한 책을 아직 담지 않았어요.':'표시할 독서 기록이 없어요.','placeholder'),anchor('동네책찾기에서 책 찾기','../'));return}
+ for(const b of books){const box=el('article','','entry'),ct=el('div','','controls');box.append(el('h3',b.title),el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장':''].filter(Boolean).join(' · '),'sub'));if(b.note)box.append(el('p',b.note,'notice'));ct.append(button('수정',()=>openBook(b)),anchor('빌릴 곳 찾기','../#'+new URLSearchParams({q:b.title})));box.append(ct);list.append(box)}
+}
+render();
+const seed=new URLSearchParams(location.hash.slice(1));if(seed.get('title')){const title=tidy(seed.get('title')).slice(0,180),author=tidy(seed.get('author')).slice(0,100),isbn=/^\d{10}(\d{3})?$/.test(seed.get('isbn')||'')?seed.get('isbn'):'';history.replaceState(null,'',location.pathname);const existing=db.books.find(b=>isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!author||tidy(b.author)===author));openBook(existing||{title,author,isbn})}
+$('export-records').onclick=()=>{
+ const blob=new Blob([JSON.stringify({version:1,books:db.books,goals:db.goals},null,2)],{type:'application/json'});
+ const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download='동네책찾기-독서기록.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+};
+$('import-records').onclick=()=>$('record-file').click();
+$('record-file').onchange=async()=>{
+ const input=$('record-file'), file=input.files?.[0];if(!file)return;
+ try{
+  if(file.size>5000000)throw Error();
+  const x=JSON.parse(await file.text());
+  if(x?.version!==1||!Array.isArray(x.books)||!x.goals||typeof x.goals!=='object'||Array.isArray(x.goals)||x.books.length>10000)throw Error();
+  const trimmed=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+  const books=x.books.map(b=>{
+   if(!b||typeof b!=='object'||!trimmed(b.title,180))throw Error();
+   const isbn=trimmed(b.isbn,13),finish=trimmed(b.finish,10);
+   return {id:crypto.randomUUID(),title:trimmed(b.title,180),author:trimmed(b.author,100),isbn:/^\d{10}(?:\d{3})?$/.test(isbn)?isbn:'',stage:Object.hasOwn(stages,b.stage)?b.stage:'want',finish:/^\d{4}-\d{2}-\d{2}$/.test(finish)?finish:'',note:trimmed(b.note,3000),owned:b.owned===true};
+  });
+  const imported={books:db.books.slice(),goals:{...db.goals}};
+  for(const b of books){if(!imported.books.some(q=>b.isbn&&q.isbn?b.isbn===q.isbn:tidy(b.title)===tidy(q.title)&&(!b.author||!q.author||tidy(b.author)===tidy(q.author))))imported.books.push(b)}
+  for(const [year,n] of Object.entries(x.goals))if(/^\d{4}$/.test(year)&&Number.isInteger(n)&&n>=1&&n<=999&&!Object.hasOwn(imported.goals,year))imported.goals[year]=n;
+  const count=imported.books.length-db.books.length;
+  localStorage.setItem(storeKey,JSON.stringify(imported));db=imported;render();$('msg').textContent='책 '+count+'권을 가져왔어요. 이미 있던 기록은 그대로 두었습니다.';
+ }catch{$('msg').textContent='독서기록 파일을 가져오지 못했어요. 내보낸 JSON 파일을 선택해 주세요.'}
+ finally{input.value=''}
+};
+</script></body></html>

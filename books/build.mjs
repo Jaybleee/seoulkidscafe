@@ -1,0 +1,27 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import app from './src/index.js';
+const read=f=>readFileSync(new URL(f,import.meta.url),'utf8');
+const write=(f,data)=>writeFileSync(new URL(f,import.meta.url),data);
+const assertReplace=(s,match,v)=>{if(!s.includes(match))throw Error('Template marker missing: '+match.slice(0,100));return s.replace(match,()=>v);};
+const local='https://build.example';
+const fork=async path=>(await app.fetch(new Request(local+path),{})).text();
+function palette(html){return assertReplace(html,'</style>',read('./src/pages.css')+'</style>')}
+let finder=palette(await fork('/'));
+finder=assertReplace(finder,'<html lang="ko">','<html lang="ko"><meta name="referrer" content="no-referrer">');
+finder=assertReplace(finder,'<a href="/" class="home-link"','<a href="./" class="home-link"');
+finder=assertReplace(finder,'<a class="plain-nav" href="/library">나의 도서관</a>','<nav class="navlinks" aria-label="다른 서비스"><a class="plain-nav" href="../week/">이번 주 아이랑</a><a class="plain-nav" href="./library/">나의 도서관</a></nav>');
+finder=assertReplace(finder,'</form><section id="chips"',`</form><a id="return-week" class="back-week" href="../week/" hidden>보던 프로그램으로 돌아가기</a><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><h2 id="branch-title"></h2><div class="panel-actions"><button id="check-picks" class="quiet-action" type="button">대출 가능한 추천책 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul></section></section><section id="chips"`);
+finder=assertReplace(finder,'<script>','<script type="module">\nimport {libraries,selectedLibrary,branchMatch,borrowable,weekLink} from "./bridge.mjs";');
+finder=finder.replaceAll("fetch('/api/","fetch(apiRoot+'/api/").replaceAll("a.href='/library#'","a.href='./library/#'");
+finder=assertReplace(finder,"sort((a,b)=>Number(nearby.has", "sort((a,b)=>(selectedLibrary(branchSlug)?Number(branchMatch(b.name,selectedLibrary(branchSlug)))-Number(branchMatch(a.name,selectedLibrary(branchSlug))):0)||Number(nearby.has");
+finder=assertReplace(finder,"th.title=r.name;th.scope='row';th.append(name);",`const slug=Object.keys(libraries).find(slug=>branchMatch(r.name,libraries[slug]));if(slug){name.className='section-link';const a=branchAction(r.name,weekLink(slug));a.className='section-link';a.setAttribute('aria-label',r.name+' 프로그램 보기');th.append(a);if(slug===branchSlug)tr.classList.add('is-branch');}else th.append(name);th.title=r.name;th.scope='row';`);
+finder=finder.replace(/if\(typeof location!=='undefined'\)\{const incoming=.*?\}\}\n(?=<\/script>)/,()=>read('./src/finder-extra.js'));
+if(!finder.includes('branchSetup();'))throw Error('Missing branch behavior');
+write('./index.html',finder);
+let shelf=palette(await fork('/library'));
+shelf=assertReplace(shelf,'<html lang="ko">','<html lang="ko"><meta name="referrer" content="no-referrer">');
+shelf=shelf.replace('href="/"','href="../"').replace('동네책찾기에서 책 찾기\',\'/','동네책찾기에서 책 찾기\',\'../').replace("'빌릴 곳 찾기','/#'","'빌릴 곳 찾기','../#'").replace("replaceState(null,'','/library')","replaceState(null,'',location.pathname)");
+shelf=assertReplace(shelf,'</footer>',read('./src/backup.html')+'</footer>');
+shelf=assertReplace(shelf,'</script>',read('./src/backup.js')+'</script>');
+mkdirSync(new URL('./library/',import.meta.url),{recursive:true});
+write('./library/index.html',shelf);

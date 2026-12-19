@@ -1,3 +1,4 @@
+import {libraryBySlug,libraryByPlace,bookHref,weekHash,BOOK_RETURN_KEY} from "./library-bridge.mjs";
 import {seoulDay,validDay,addDays,weekDays,dateBuckets} from "./calendar.mjs";
 import {swipeMotion} from "./swipe-motion.mjs";
 import {enableSwipeTabs} from "./swipe-tabs.mjs?v=2";
@@ -138,7 +139,7 @@ async function familySave(d){
 let places=[...placesExtra], loaded=false,failed=0,kind="전체",q="",only=false,tab="",pick="",map=null,mapEpoch=0,timer,listLimit=12,savedMode="장소",eventMode="",eventLimit=8;
 let programData={sources:{},events:[]},programReady=false;
 const prefKey="kidsWeekRecommendation";
-let programView="list",calendarDay=seoulDay();
+let programView="list",calendarDay=seoulDay(),pilotLibrary="";
 function readPref(){
  try {const p=JSON.parse(localStorage.getItem(prefKey)||"{}");return {birth:cleanYears(p.birth),district:cleanDistrict(p.district)}}catch{return {birth:[],district:""}}
 }
@@ -158,8 +159,9 @@ const sortedPrograms=(events,sort=programSort)=>rankPrograms(events,places,{...p
 
 function persistPref(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}catch{/* Use in-memory preference when unavailable. */}}
 function applyPreset(){
- const parts=location.hash.slice(1).split("?");if(parts[0]!=="week"||!parts[1])return;
+ const parts=location.hash.slice(1).split("?");if(parts[0]!=="week")return;
  const qp=new URLSearchParams(parts[1]);
+ pilotLibrary=libraryBySlug(qp.get("library"))?.slug||"";
  if(qp.get("view")==="calendar"){
   programView="calendar";
   if(validDay(qp.get("date"))&&qp.get("date")>=seoulDay())calendarDay=qp.get("date");
@@ -168,13 +170,48 @@ function applyPreset(){
  if(qp.has("birth"))pref.birth=cleanYears(qp.get("birth").split(","));
  if(qp.has("district"))pref.district=cleanDistrict(qp.get("district"));
  if(qp.has("nearby"))nearbyOnly=qp.get("nearby")==="1";
- if(qp.has("birth")||qp.has("district")||qp.has("nearby")){persistPref();history.replaceState(history.state,"","#week")}
+ if(qp.has("birth")||qp.has("district")||qp.has("nearby")){persistPref();history.replaceState(history.state,"",weekHash({library:pilotLibrary,view:programView,date:calendarDay}))}
 }
 
 const find=id=>places.find(x=>x.id===id);
 const allEvents=()=>programData.sources.dongjak?programData.events:[...snapshot.events,...programData.events];
 const upcoming=()=>availableEvents(allEvents());
 const coverage=(p)=>Object.values(programData.sources).find(src=>src.places.includes(p.id));
+const booksLink=(id,cls="",label="여기서 빌릴 책")=>{
+ const href=bookHref(id);
+ return href?'<a class="'+cls+'" href="'+href+'" data-books-link>'+esc(label)+'</a>':"";
+};
+function saveBookReturn(){
+ try{
+  sessionStorage.setItem(BOOK_RETURN_KEY,JSON.stringify({tab,pick,q,kind,only,savedMode,eventMode,
+   eventLimit,listLimit,programView,calendarDay,pilotLibrary,nearbyOnly,chosenTopic,programQuery,eligibleOnly}));
+ }catch{}
+}
+function restoreBookReturn(){
+ const url=new URL(location.href);
+ if(url.searchParams.get("bookReturn")!=="1")return;
+ url.searchParams.delete("bookReturn");
+ try{
+  const previous=JSON.parse(sessionStorage.getItem(BOOK_RETURN_KEY)||"null");
+  sessionStorage.removeItem(BOOK_RETURN_KEY);
+  if(previous&&["week","map","saved"].includes(previous.tab)){
+   q=String(previous.q||"").slice(0,160);pick=String(previous.pick||"").slice(0,160);
+   kind=["전체","키즈카페","도서관","박물관·체험"].includes(previous.kind)?previous.kind:"전체";
+   only=previous.only===true;savedMode=previous.savedMode==="프로그램"?"프로그램":"장소";
+   eventMode=previous.eventMode==="관심 기관"?previous.eventMode:"";
+   eventLimit=Math.max(8,Math.min(500,Number(previous.eventLimit)||8));
+   listLimit=Math.max(12,Math.min(500,Number(previous.listLimit)||12));
+   programView=previous.programView==="calendar"?"calendar":"list";
+   calendarDay=validDay(previous.calendarDay)&&previous.calendarDay>=seoulDay()?previous.calendarDay:seoulDay();
+   pilotLibrary=libraryBySlug(previous.pilotLibrary)?.slug||"";
+   nearbyOnly=previous.nearbyOnly===true;eligibleOnly=pref.birth.length>0&&previous.eligibleOnly===true;
+   chosenTopic=topics.includes(previous.chosenTopic)?previous.chosenTopic:"전체";
+   programQuery=String(previous.programQuery||"").slice(0,160);
+   url.hash=previous.tab==="week"?weekHash({library:pilotLibrary,view:programView,date:calendarDay}):previous.tab;
+  }
+ }catch{}
+ history.replaceState(history.state,"",url);
+}
 const link=(url,name)=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+name+'</a>':'';
 const chip=(d,x,on)=>'<button class="chip" data-'+d+'="'+esc(x)+'" aria-pressed="'+on+'">'+esc(x)+'</button>';
 const fav=(id,name,set=F,action="fav")=>'<button class="iconbtn" data-'+action+'="'+esc(id)+'" aria-pressed="'+set.has(id)+'" aria-label="'+esc(name+' 즐겨찾기')+'">'+(set.has(id)?'♥':'♡')+'</button>';
@@ -224,7 +261,7 @@ function programSection(p){
 function regionalNotices(){
  const filtered=chosenTopic!=="전체"||Boolean(programQuery.trim())||eventMode==="관심 기관"||eligibleOnly;
  const items=eligibleOnly?[]:verifiedNoticeLinks().filter(n=>
-  (!nearbyOnly||nearbyDistricts.includes(n.district))&&(eventMode!=="관심 기관"||F.has(n.place))&&
+  (!pilotLibrary||libraryByPlace(n.place)?.slug===pilotLibrary)&&(!nearbyOnly||nearbyDistricts.includes(n.district))&&(eventMode!=="관심 기관"||F.has(n.place))&&
   (chosenTopic==="전체"||tagsFor(n).includes(chosenTopic))&&matchesProgramQuery(n,programQuery,find(n.place)));
 
  const status='<details><summary>기관별 공식 채널과 수집 범위</summary><p class="meta">'+esc(Object.entries(programData.sources).map(([k,v])=>(sourceNames[k]||k)+(v.unavailable?" (확인 실패)":v.stale?" (이전 결과)":"")).join(" · "))+'</p><div class="links">'+officialChannels.map(([name,url])=>link(url,name)).join("")+'</div></details>';
@@ -247,7 +284,7 @@ function placeActions(p,{useExternalMap=false}={}){
  const map=useExternalMap?(mapLink?'<a class="place-action" href="'+esc(mapLink)+'" target="_blank" rel="noopener noreferrer" aria-label="네이버지도 열기">'+actionIcon("map")+'<span>지도</span></a>':''):
   '<button type="button" class="place-action" data-jump="'+esc(p.id)+'" aria-label="지도에서 보기">'+actionIcon("map")+'<span>지도</span></button>';
  const more=secondary?'<details class="place-more"><summary class="place-action">'+actionIcon("more")+'<span>더 보기</span></summary><div class="place-more-links">'+secondary+'</div></details>':'';
- return '<div class="place-actions" role="group" aria-label="장소 바로가기">'+apply+map+more+'</div>';
+ return '<div class="place-actions" role="group" aria-label="장소 바로가기">'+apply+map+booksLink(p.id,"place-action books-accent","책 보기")+more+'</div>';
 }
 function placeBox(p){
  const info=placeSummary(p);
@@ -301,7 +338,7 @@ function rankingSettings(){
 }
 function rankWeek(sort){
  const districtOf=e=>find(e.place)?.district||e.district;
- const ev=allEvents().filter(e=>(eventMode!=="관심 기관"||F.has(e.place))&&(!nearbyOnly||nearbyDistricts.includes(districtOf(e))));
+ const ev=allEvents().filter(e=>(!pilotLibrary||libraryByPlace(e.place)?.slug===pilotLibrary)&&(eventMode!=="관심 기관"||F.has(e.place))&&(!nearbyOnly||nearbyDistricts.includes(districtOf(e))));
  return rankPrograms(ev,places,{...pref,here,topic:chosenTopic,query:programQuery,sort,seed:pageSeed,eligible:eligibleOnly});
 }
 const calendarLabel=d=>dayFmt.format(new Date(d+"T12:00:00+09:00"));
@@ -350,16 +387,17 @@ function updateProgramResults(){
 }
 function syncCalendarURL(){
  if(tab!=="week")return;
- const hash=programView==="calendar"?"#week?view=calendar&date="+calendarDay:"#week";
+ const hash=weekHash({library:pilotLibrary,view:programView,date:calendarDay});
  if(location.hash!==hash)history.replaceState(history.state,"",hash);
 }
 function selectCalendar(value){
  if(validDay(value)&&value>=seoulDay()){calendarDay=value;eventLimit=8;syncCalendarURL();updateProgramResults()}
 }
 function week(){
- const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults(),calendar=programView==="calendar";
+ const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults(),calendar=programView==="calendar",library=libraryBySlug(pilotLibrary);
  return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead week-heading"><h2>다가오는 프로그램</h2><div class="week-heading-tools"><span id="week-count" role="status">'+result.count+'</span><div class="view-switch" role="group" aria-label="프로그램 보기">'+
  '<button type="button" data-program-view="list" aria-pressed="'+(!calendar)+'">목록</button><button type="button" data-program-view="calendar" aria-pressed="'+calendar+'">달력</button></div></div></div>'+
+ (library?'<div class="library-scope"><strong>'+esc(library.name)+'</strong>'+booksLink(library.id,"quiet books-accent","책 보기")+'<button type="button" class="quiet" data-clear-library>전체 기관</button></div>':'')+
  '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 영어, 그림책, 만들기" value="'+esc(programQuery)+'">'+(calendar?'':sortSelect("프로그램 정렬",PROGRAM_ORDERS,programSort,'id="program-sort"')+sortLocationSlot(programSort))+'</div>'+
  '<div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
  '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("nearby","동작·인접 지역",nearbyOnly)+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
@@ -397,7 +435,7 @@ function selectedPlace(p){
  const e=upcoming().find(e=>e.place===p.id);
  return '<div class="selection-head"><div><h2 id="selection-title">'+esc(p.name)+'</h2><p class="meta">'+esc([p.district,p.kind].filter(Boolean).join(" · "))+'</p></div>'+fav(p.id,p.name)+'<button class="selection-close" data-clear aria-label="장소 선택 닫기">×</button></div>'+
  (e?'<button class="selection-event" data-event="'+esc(e.id)+'"><span>다음 프로그램</span><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>':'')+
- '<div class="selection-actions">'+link(naverLink(p),"네이버지도 열기")+'<button data-place-detail="'+esc(p.id)+'">상세 보기</button></div>';
+ '<div class="selection-actions">'+link(naverLink(p),"네이버지도 열기")+'<button data-place-detail="'+esc(p.id)+'">상세 보기</button>'+booksLink(p.id,"books-accent","책 보기")+'</div>';
 }
 function focusPlace(p,{pan=true,fromSearch=false}={}){
  if(!p)return;
@@ -439,8 +477,9 @@ async function mapPage(){
 }
 function render(){loadFamilyInvite();applyPreset();root.classList.remove("has-selection");const wanted=location.hash.slice(1).split("?")[0];tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;releaseMap();document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
 function reselect(id){pick=id;q="";kind="전체";only=false;if(dlg.open)dlg.close();goto("map")}
-function eventDialog(ev){const p=find(ev.place);showDialog('<div class="between"><div><h2 id="dialogtitle">'+esc(ev.title)+'</h2><p class="meta">'+esc(p?.name||ev.venue)+'</p></div><button class="close" data-close aria-label="닫기">×</button></div><p class="when">'+esc(eventWhen(ev))+'</p><p>'+esc(ev.audience)+'</p><p class="note">공지 확인: '+asOf(ev)+' · 최신 접수 상태는 원문에서 확인해 주세요.</p><a class="cta" href="'+esc(ev.source)+'" target="_blank" rel="noopener">공식 접수 확인</a>'+ (p?'<div class="links"><button class="quiet" data-jump="'+esc(ev.place)+'">지도에서 기관 보기</button></div>':''))}
-document.addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;
+function eventDialog(ev){const p=find(ev.place);showDialog('<div class="between"><div><h2 id="dialogtitle">'+esc(ev.title)+'</h2><p class="meta">'+esc(p?.name||ev.venue)+'</p></div><button class="close" data-close aria-label="닫기">×</button></div><p class="when">'+esc(eventWhen(ev))+'</p><p>'+esc(ev.audience)+'</p><p class="note">공지 확인: '+asOf(ev)+' · 최신 접수 상태는 원문에서 확인해 주세요.</p><a class="cta" href="'+esc(ev.source)+'" target="_blank" rel="noopener">공식 접수 확인</a>'+ (p||libraryByPlace(ev.place)?'<div class="links">'+(p?'<button class="quiet" data-jump="'+esc(ev.place)+'">지도에서 기관 보기</button>':'')+booksLink(ev.place,"books-accent")+'</div>':''))}
+document.addEventListener("click",e=>{if(e.target.closest("[data-books-link]")&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)saveBookReturn();const d=e.target.closest("button")?.dataset;if(!d)return;
+ if("clearLibrary" in d){pilotLibrary="";eventLimit=8;syncCalendarURL();render();return}
  if(d.programView){programView=d.programView==="calendar"?"calendar":"list";eventLimit=8;syncCalendarURL();render();root.querySelector("[data-program-view][aria-pressed=true]")?.focus({preventScroll:true});return}
  if(d.calDay){selectCalendar(d.calDay);return}
  if("calToday" in d){selectCalendar(seoulDay());return}
@@ -532,7 +571,7 @@ document.addEventListener("submit",async e=>{
 window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 window.addEventListener("storage",ev=>{if(ev.key===FAVORITES_KEY&&!family.connected){F.clear();for(const id of read(FAVORITES_KEY))F.add(id);if(tab==="map"){if(only&&pick&&!F.has(pick))clearPlace();showMapList(only);focusPlace(find(pick),{pan:false})}else render()}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-render();renderFamilyBadge();
+restoreBookReturn();render();renderFamilyBadge();
 const mainNav=document.querySelector("nav");
 autoHideTabs(mainNav);
 enableSwipeTabs(root.closest(".shell"),mainNav,{current:()=>tab,navigate:goto,modalOpen:()=>dlg.open,motion:swipeMotion(root)});
