@@ -1,4 +1,4 @@
-import {familyConfig} from "./family-config.mjs";
+import {familyConfig} from "./family-config.mjs?v=2";
 
 export const familyEnabled=Boolean(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(familyConfig.url)&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(familyConfig.publishableKey));
 const sdkURL="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm";
