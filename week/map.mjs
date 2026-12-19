@@ -59,6 +59,7 @@ export function createMapAdapter(maps,host,picked,viewport=host){
  const position=p=>xy(p.lat,p.lng);
  const map=new maps.Map(host,{center:xy(...center),zoom:11,minZoom:8,zoomControl:true,scrollWheel:false});
  const markers=new Map();
+ const focus=p=>{map.setZoom(15);map.panTo(position(p))};
  function remove(entry){maps.Event.removeListener(entry.listener);entry.marker.setMap(null)}
  let previousSize="";
  function refresh(){
@@ -74,7 +75,12 @@ export function createMapAdapter(maps,host,picked,viewport=host){
  return {
   name:"네이버지도",
   refresh,
-  focus:p=>{map.setZoom(15);map.panTo(position(p))},
+  focus,
+  fit(ps){
+   if(!ps.length)return;
+   if(ps.every(p=>p.lat===ps[0].lat&&p.lng===ps[0].lng)){focus(ps[0]);return}
+   map.fitBounds(ps.map(position),{top:30,right:34,bottom:34,left:34,maxZoom:15});
+  },
   draw(ps){
    const ids=new Set(ps.map(p=>p.id));
    for(const [id,entry] of markers)if(!ids.has(id)){remove(entry);markers.delete(id)}

@@ -41,7 +41,7 @@ test("adapter renders and reuses pins, returns chosen place and cleans up",()=>{
  const all=[], picks=[], removed=[];
  let map;
  const maps={
-  Map:class {constructor(host,opts){this.state=opts;map=this}setSize(size){this.size=size}setZoom(z){this.zoom=z}panTo(pos){this.pos=pos}destroy(){this.destroyed=true}},
+  Map:class {constructor(host,opts){this.state=opts;map=this}setSize(size){this.size=size}setZoom(z){this.zoom=z}panTo(pos){this.pos=pos}fitBounds(points,options){this.fit={points,options}}destroy(){this.destroyed=true}},
   LatLng:class {constructor(lat,lng){Object.assign(this,{lat,lng})}},
   Size:class {constructor(w,h){Object.assign(this,{w,h})}},
   Marker:class {constructor(opts){this.opts=opts;all.push(this)}setMap(m){this.map=m}},
@@ -56,6 +56,9 @@ test("adapter renders and reuses pins, returns chosen place and cleans up",()=>{
  all[0].action();assert.deepEqual(picks,[a]);
  assert.equal(all[1].map,null);
  adapter.focus(a);assert.equal(map.zoom,15);assert.equal(map.pos.lng,127);
+ adapter.fit([]);assert.equal(map.fit,undefined);
+ adapter.fit([a]);assert.equal(map.zoom,15);
+ adapter.fit([a,{...b,lat:37.6}]);assert.deepEqual(map.fit.points.map(p=>p.lat),[37,37.6]);assert.equal(map.fit.options.maxZoom,15);
  adapter.destroy();assert.equal(removed.length,2);assert.ok(map.destroyed&&host.cleared);
 });
 
