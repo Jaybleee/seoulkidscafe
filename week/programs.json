@@ -3,7 +3,7 @@
   "sources": {
     "seoul-kids": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [
         "kids-kc_001",
         "kids-kc_003",
@@ -162,12 +162,12 @@
         "kids-kc_161"
       ],
       "scanned": 2621,
-      "unmatched": 10,
+      "unmatched": 8,
       "notices": []
     },
     "dongjak": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [
         "library-dongjak-english-maru",
         "library-dongjak-haetsal",
@@ -178,7 +178,7 @@
         "library-dongjak-yaksu",
         "library-dongjak-ys"
       ],
-      "scanned": 30,
+      "scanned": 28,
       "unmatched": 0,
       "notices": []
     },
@@ -208,7 +208,7 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-19T13:54:06+09:00"
+      "attemptedAt": "2026-12-19T16:00:44+09:00"
     },
     "gwanak-libraries": {
       "checked": "2026-12-19",
@@ -220,7 +220,7 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-19T13:54:06+09:00"
+      "attemptedAt": "2026-12-19T16:00:44+09:00"
     },
     "ydp-libraries": {
       "checked": "2026-12-19",
@@ -230,11 +230,11 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-19T13:54:06+09:00"
+      "attemptedAt": "2026-12-19T16:00:44+09:00"
     },
     "yongsan-libraries": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [
         "library-yongsan-dreamtree-lib"
       ],
@@ -244,7 +244,7 @@
     },
     "regional-verified": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [],
       "scanned": 6,
       "unmatched": 0,
@@ -341,7 +341,7 @@
     },
     "dongjak-notices": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [
         "library-dongjak-english-maru",
         "library-dongjak-kkamangdol-lib",
@@ -540,7 +540,7 @@
     },
     "seocho-libraries": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [],
       "scanned": 150,
       "unmatched": 0,
@@ -976,7 +976,7 @@
     },
     "kids-notices": {
       "checked": "2026-12-19",
-      "checkedAt": "2026-12-19T13:54:06+09:00",
+      "checkedAt": "2026-12-19T16:00:44+09:00",
       "places": [
         "kids-kc_055",
         "kids-kc_058",
@@ -1001,8 +1001,8 @@
           "published": "2026-12-19",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1016,8 +1016,8 @@
           "published": "2026-12-19",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1031,8 +1031,8 @@
           "published": "2026-12-19",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1046,8 +1046,8 @@
           "published": "2026-12-19",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1063,8 +1063,8 @@
             "미술·만들기"
           ],
           "detailKeywords": [],
-          "detailBasis": "body",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": false,
@@ -1083,8 +1083,8 @@
           "detailKeywords": [
             "음악놀이"
           ],
-          "detailBasis": "body",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": true,
@@ -1098,8 +1098,8 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1113,8 +1113,8 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1131,8 +1131,8 @@
             "신체놀이"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": false,
@@ -1149,8 +1149,8 @@
             "신체놀이"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": true,
@@ -1164,8 +1164,8 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1179,8 +1179,8 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1196,8 +1196,8 @@
           "detailKeywords": [
             "산타"
           ],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1213,8 +1213,8 @@
             "미술·만들기"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": true,
@@ -1228,8 +1228,8 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-19T13:54:06+09:00"
+          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -5554,20 +5554,6 @@
       "venue": "서울우리소리박물관"
     },
     {
-      "id": "gwanak-libraries-54321",
-      "place": "unlinked-library-f55355be0069",
-      "title": "[방문접수] <1Media, 1Book>",
-      "audience": "누구나",
-      "start": "2026-02-21T14:00:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://lib.gwanak.go.kr/galib/program/lectureDetail.do?lectureIdx=54321",
-      "provider": "gwanak-libraries",
-      "allDay": false,
-      "venue": "성현도서관",
-      "district": "관악구",
-      "status": ""
-    },
-    {
       "id": "gwanak-libraries-54674",
       "place": "unlinked-library-7eaf7f798301",
       "title": "[상시운영] [용꿈꾸는작은도서관]용꿈 독서동아리 회원을 찾습니다🐲",
@@ -5605,17 +5591,6 @@
       "venue": "조원도서관",
       "district": "관악구",
       "status": ""
-    },
-    {
-      "id": "dongjak-program-5602",
-      "place": "library-dongjak-solbat",
-      "title": "2026 사당솔밭도서관 <포도알을 모아라!> ...",
-      "audience": "7~10살 어린이 15명 · 3층 문화교실",
-      "start": "2026-03-28T14:00:00+09:00",
-      "end": "2026-12-19T15:00:00+09:00",
-      "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=56&category_idx=0&teach_idx=5602",
-      "provider": "dongjak",
-      "allDay": false
     },
     {
       "id": "seoul-culture-156520",
@@ -6289,17 +6264,6 @@
       "venue": "서울시립과학관"
     },
     {
-      "id": "dongjak-program-6328",
-      "place": "library-dongjak-saemteo",
-      "title": "[12월]책짝꿍 : 책 읽어주세요",
-      "audience": "유아 및 아동 6명 · 동작샘터도서관 이야기방",
-      "start": "2026-12-05T14:00:00+09:00",
-      "end": "2026-12-19T15:00:00+09:00",
-      "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=33&category_idx=0&teach_idx=6328",
-      "provider": "dongjak",
-      "allDay": false
-    },
-    {
       "id": "ydp-libraries-16463",
       "place": "unlinked-library-5943f3aa5465",
       "title": "[조롱박] 손으롱 : 북 파우치 뜨기",
@@ -6436,24 +6400,6 @@
       "venue": "서울시립과학관"
     },
     {
-      "id": "kids-program-11581",
-      "place": "kids-kc_114",
-      "title": "유아 예술가와의 만남",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T13:30:00+09:00",
-      "end": "2026-12-19T15:30:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=11581",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 종로구 혜화동점(종로 혜명 아이들 상상놀이터)",
-      "district": "종로구",
-      "status": "접수중",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:01:12+09:00",
-      "detailBasis": ""
-    },
-    {
       "id": "yongsan-libraries-16677",
       "place": "unlinked-library-2cab71305aef",
       "title": "[청:출어람_유아](12/19 13시~) 훌라후프 탈출 미션",
@@ -6479,267 +6425,6 @@
       "allDay": false
     },
     {
-      "id": "kids-program-11702",
-      "place": "kids-kc_100",
-      "title": "신나는 만들기 3 (2024년~2017년)",
-      "audience": "2세 ~ 9세",
-      "start": "2026-12-19T14:00:00+09:00",
-      "end": "2026-12-19T15:50:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=11702",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 양천구 신트리공원점",
-      "district": "양천구",
-      "status": "접수마감",
-      "detailTags": [
-        "미술·만들기",
-        "과학·체험"
-      ],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T13:52:15+09:00",
-      "detailBasis": "poster"
-    },
-    {
-      "id": "kids-program-12088",
-      "place": "kids-kc_043",
-      "title": "원어민과 함께하는 크리스마스",
-      "audience": "2세 ~ 8세",
-      "start": "2026-12-19T14:00:00+09:00",
-      "end": "2026-12-19T15:50:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12088",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 도봉구 쌍문2동점(쌍문별 탐험대)",
-      "district": "도봉구",
-      "status": "접수마감",
-      "detailTags": [
-        "영어"
-      ],
-      "detailKeywords": [
-        "크리스마스",
-        "산타"
-      ],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": "poster"
-    },
-    {
-      "id": "kids-program-12181",
-      "place": "kids-kc_047",
-      "title": "테마형 체험프로그램 <와글와글 공항 두근구근 기내체험>",
-      "audience": "3세 ~ 8세",
-      "start": "2026-12-19T14:00:00+09:00",
-      "end": "2026-12-19T15:50:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12181",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 도봉구 방학1동점1호점(오르봉내리봉)",
-      "district": "도봉구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12252",
-      "place": "kids-kc_009",
-      "title": "크리스마스 주간 행사 공연",
-      "audience": "4세 ~ 12세",
-      "start": "2026-12-19T14:00:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12252",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 시립 화곡점",
-      "district": "",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T14:01:12+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12282",
-      "place": "kids-kc_004",
-      "title": "크리스마스 프로그램 \"12월의 선물\"",
-      "audience": "3세 ~ 12세",
-      "start": "2026-12-19T14:00:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12282",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 시립 목동점",
-      "district": "",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T14:01:12+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "regional-verified-forest-reader-12219",
-      "place": "unlinked-library-97e5d7e99ff5",
-      "title": "그림책 읽어주세요!",
-      "audience": "아동자료실 이용자",
-      "start": "2026-12-19T14:00:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://forest.seocholib.or.kr/NoticeInfoDetail/26847",
-      "provider": "regional-verified",
-      "allDay": false,
-      "venue": "방배숲환경도서관",
-      "district": "서초구",
-      "status": "별도 예약 없음",
-      "endUnspecified": false
-    },
-    {
-      "id": "kids-program-11928",
-      "place": "kids-kc_108",
-      "title": "그림책 원예교실",
-      "audience": "5세 ~ 9세",
-      "start": "2026-12-19T14:10:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=11928",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형키즈카페 용산구한강로동점(용산도담도담실내놀이터)",
-      "district": "용산구",
-      "status": "접수마감",
-      "detailTags": [
-        "미술·만들기"
-      ],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": "body"
-    },
-    {
-      "id": "kids-program-12144",
-      "place": "kids-kc_124",
-      "title": "크리스마스 스트랩 키링",
-      "audience": "5세 ~ 8세",
-      "start": "2026-12-19T14:10:00+09:00",
-      "end": "2026-12-19T14:40:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12144",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 중랑구 묵동점 (중랑실내놀이터 묵동 장미마을점)",
-      "district": "중랑구",
-      "status": "접수중",
-      "detailTags": [],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12157",
-      "place": "kids-kc_107",
-      "title": "영등포구민(3회차) - 19 Seeds in My watermelon",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T14:10:00+09:00",
-      "end": "2026-12-19T14:50:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12157",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
-      "district": "영등포구",
-      "status": "접수중",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12158",
-      "place": "kids-kc_107",
-      "title": "타구민 및 서울생활권자(3회차) - 19 Seeds in My watermelon",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T14:10:00+09:00",
-      "end": "2026-12-19T14:50:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12158",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
-      "district": "영등포구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12240",
-      "place": "unlinked-kids-4ce7c181365b4f45",
-      "title": "크리스마스 마술쇼 프로그램 '반짝반짝, 마술팡팡!'",
-      "audience": "1세 ~ 6세",
-      "start": "2026-12-19T14:30:00+09:00",
-      "end": "2026-12-19T14:50:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12240",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형키즈카페 마포구 서교동1호점",
-      "district": "마포구",
-      "status": "접수마감",
-      "detailTags": [
-        "공연·영화"
-      ],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T13:59:11+09:00",
-      "detailBasis": "poster"
-    },
-    {
-      "id": "kids-program-11824",
-      "place": "kids-kc_070",
-      "title": "<12월 다중지능영재프로그램> \"빛으로 세상을 따뜻하게(성탄 양초 만들기)\"",
-      "audience": "4세 ~ 8세",
-      "start": "2026-12-19T14:50:00+09:00",
-      "end": "2026-12-19T15:20:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=11824",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 서대문구 북가좌1동점(다정다감 키즈카페)",
-      "district": "서대문구",
-      "status": "접수마감",
-      "detailTags": [
-        "미술·만들기"
-      ],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": "body"
-    },
-    {
-      "id": "kids-program-12095",
-      "place": "unlinked-kids-ea6bb562590d6ff2",
-      "title": "엄마 아빠와 함께하는 이야기 음악회",
-      "audience": "3세 ~ 6세",
-      "start": "2026-12-19T14:50:00+09:00",
-      "end": "2026-12-19T15:20:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12095",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형키즈카페 강서구 등촌3동점",
-      "district": "강서구",
-      "status": "접수마감",
-      "detailTags": [
-        "공연·영화"
-      ],
-      "detailKeywords": [
-        "크리스마스"
-      ],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": "poster"
-    },
-    {
       "id": "seocho-libraries-MD-2969",
       "place": "unlinked-library-4b79634fd61b",
       "title": "[모집] 12/19 크리스마스 영어독서토론 프로그램 안내",
@@ -6751,7 +6436,7 @@
       "allDay": false,
       "venue": "잠원도서관",
       "district": "서초구",
-      "status": "신청가능"
+      "status": "접수마감"
     },
     {
       "id": "ydp-libraries-16703",
@@ -6766,42 +6451,6 @@
       "venue": "대림도서관",
       "district": "영등포구",
       "status": "종료"
-    },
-    {
-      "id": "kids-program-12159",
-      "place": "kids-kc_107",
-      "title": "영등포구민(4회차) - 19 Seeds in My watermelon",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T15:20:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12159",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
-      "district": "영등포구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12160",
-      "place": "kids-kc_107",
-      "title": "타구민 및 서울생활권자(4회차) - 19 Seeds in My watermelon",
-      "audience": "4세 ~ 6세",
-      "start": "2026-12-19T15:20:00+09:00",
-      "end": "2026-12-19T16:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12160",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
-      "district": "영등포구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
     },
     {
       "id": "yongsan-libraries-16678",
@@ -7327,7 +6976,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 중랑구 묵동점 (중랑실내놀이터 묵동 장미마을점)",
       "district": "중랑구",
-      "status": "접수중",
+      "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [
         "크리스마스",
@@ -7895,7 +7544,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 도봉구 도봉2동1호점(봉봉트레킹)",
       "district": "도봉구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [],
       "detailKeywords": [
         "크리스마스"
@@ -7996,7 +7645,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 서대문구 홍제3동점(키즈땅놀이터)",
       "district": "서대문구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [
         "신체놀이"
       ],
@@ -8431,7 +8080,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성북구 정릉3동점",
       "district": "성북구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [
         "미술·만들기"
       ],
@@ -8742,7 +8391,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 서대문구 천연동점",
       "district": "서대문구",
-      "status": "접수중",
+      "status": "접수마감",
       "detailTags": [
         "과학·체험"
       ],
@@ -8784,7 +8433,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
       "district": "영등포구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [],
       "detailKeywords": [],
       "detailChecked": "2026-12-19T13:59:11+09:00",
@@ -9269,7 +8918,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 금천구 시흥1동 나래랑키즈랑점",
       "district": "금천구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [
         "미술·만들기"
       ],
@@ -9423,7 +9072,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
       "district": "영등포구",
-      "status": "접수중",
+      "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
       "detailChecked": "2026-12-19T13:59:11+09:00",
@@ -11209,7 +10858,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 서대문구 천연동점",
       "district": "서대문구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [
         "영어"
       ],
@@ -12123,7 +11772,7 @@
       "allDay": false,
       "venue": "청파도서관",
       "district": "용산구",
-      "status": ""
+      "status": "마감"
     },
     {
       "id": "kids-program-12350",
@@ -13416,8 +13065,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12452",
@@ -13434,8 +13083,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12106",
@@ -13714,8 +13363,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12449",
@@ -13732,8 +13381,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12280",
@@ -13768,8 +13417,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12454",
@@ -13786,8 +13435,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12455",
@@ -13804,8 +13453,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12456",
@@ -13822,8 +13471,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "regional-verified-yangjae-film-0103",
@@ -13855,8 +13504,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12458",
@@ -13873,8 +13522,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12459",
@@ -13891,8 +13540,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12460",
@@ -13909,8 +13558,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "yongsan-libraries-16600",
@@ -14359,6 +14008,46 @@
       "detailBasis": ""
     },
     {
+      "id": "kids-program-12461",
+      "place": "kids-kc_159",
+      "title": "동키 뮤직놀이터(영아: 23~27년생)",
+      "audience": "0세 ~ 4세",
+      "start": "2027-01-07T17:00:00+09:00",
+      "end": "2027-01-07T17:30:00+09:00",
+      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12461",
+      "provider": "seoul-kids",
+      "allDay": false,
+      "venue": "서울형 키즈카페 동작구 노량진2동점(동작키즈카페)",
+      "district": "동작구",
+      "status": "접수 전",
+      "detailTags": [
+        "신체놀이"
+      ],
+      "detailKeywords": [],
+      "detailBasis": "poster",
+      "detailChecked": "2026-12-19T16:00:44+09:00"
+    },
+    {
+      "id": "kids-program-12462",
+      "place": "kids-kc_159",
+      "title": "동키 뮤직놀이터(유아: 21~22년생)",
+      "audience": "5세 ~ 6세",
+      "start": "2027-01-07T17:30:00+09:00",
+      "end": "2027-01-07T18:00:00+09:00",
+      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12462",
+      "provider": "seoul-kids",
+      "allDay": false,
+      "venue": "서울형 키즈카페 동작구 노량진2동점(동작키즈카페)",
+      "district": "동작구",
+      "status": "접수 전",
+      "detailTags": [
+        "신체놀이"
+      ],
+      "detailKeywords": [],
+      "detailBasis": "poster",
+      "detailChecked": "2026-12-19T16:00:44+09:00"
+    },
+    {
       "id": "kids-program-12306",
       "place": "kids-kc_030",
       "title": "신체놀이 짐짐펀(13~25개월) 24. 12~25. 12월생 15:30~16:10(40분)",
@@ -14411,8 +14100,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12307",
@@ -14489,14 +14178,14 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "yongsan-libraries-52821",
       "place": "unlinked-library-2e424c1c8bab",
       "title": "Spark Lab - 1월 9일 토요일",
-      "audience": "초등학생 (초등 1학년~초등 2학년(18년생~19년생))",
+      "audience": "초등학생 (초등 1학년(19년생)~초등 2학년(18년생))",
       "start": "2027-01-09T11:00:00+09:00",
       "end": "2027-01-09T11:50:00+09:00",
       "source": "https://www.yslibrary.or.kr/small/program/lectureDetail.do?lectureIdx=52821",
@@ -14679,8 +14368,8 @@
         "원어민",
         "로봇"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "yongsan-libraries-52830",
@@ -14830,7 +14519,7 @@
       "id": "yongsan-libraries-52813",
       "place": "unlinked-library-2e424c1c8bab",
       "title": "겨울방학특강- 스피치 페스티벌",
-      "audience": "초등학생 (초등2학년(18년생)~초등 5(15년생))",
+      "audience": "초등학생 (초등2학년(18년생)~초등 5학년(15년생))",
       "start": "2027-01-11T11:00:00+09:00",
       "end": "2027-01-23T11:50:00+09:00",
       "source": "https://www.yslibrary.or.kr/small/program/lectureDetail.do?lectureIdx=52813",
@@ -14876,8 +14565,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "kids-notice-20261218161400061-2",
@@ -14901,8 +14590,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "seoul-culture-160514",
@@ -15094,8 +14783,8 @@
         "원어민",
         "로봇"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12428",
@@ -15312,8 +15001,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12390",
@@ -15354,8 +15043,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-notice-20261217104751414-3",
@@ -15402,8 +15091,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "kids-notice-20261218161400061-6",
@@ -15427,8 +15116,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "regional-verified-yangjae-film-01016",
@@ -15487,8 +15176,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12408",
@@ -15529,8 +15218,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-notice-20261219100310272-4",
@@ -15553,8 +15242,8 @@
         "원어민",
         "로봇"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "yongsan-libraries-52832",
@@ -15729,8 +15418,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "kids-program-12316",
@@ -15772,8 +15461,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "gwanak-libraries-64050",
@@ -16046,8 +15735,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12311",
@@ -16106,8 +15795,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12405",
@@ -16164,8 +15853,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-notice-20261218155459665-4",
@@ -16186,14 +15875,14 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "yongsan-libraries-52824",
       "place": "unlinked-library-2e424c1c8bab",
       "title": "Spark Lab - 1월 23일 토요일",
-      "audience": "초등학생 (초등 1학년~초등 2학년(16년생~18년생))",
+      "audience": "초등학생 (초등 1학년(19년생)~초등 2학년(18년생))",
       "start": "2027-01-23T11:00:00+09:00",
       "end": "2027-01-23T11:50:00+09:00",
       "source": "https://www.yslibrary.or.kr/small/program/lectureDetail.do?lectureIdx=52824",
@@ -16248,8 +15937,8 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "kids-notice-20261218161400061-8",
@@ -16273,14 +15962,14 @@
         "로봇",
         "음악놀이"
       ],
-      "detailBasis": "body",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "body"
     },
     {
       "id": "yongsan-libraries-52825",
       "place": "unlinked-library-2e424c1c8bab",
       "title": "Wonder Lab - 1월 23일 토요일",
-      "audience": "초등학생 (6세(21년생)~초등2학년)",
+      "audience": "초등학생 (6세(21년생)~초등2학년(18년생))",
       "start": "2027-01-23T13:00:00+09:00",
       "end": "2027-01-23T14:20:00+09:00",
       "source": "https://www.yslibrary.or.kr/small/program/lectureDetail.do?lectureIdx=52825",
@@ -16351,8 +16040,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12409",
@@ -16393,8 +16082,8 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12375",
@@ -16633,8 +16322,8 @@
         "원어민",
         "로봇"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-19T13:54:06+09:00"
+      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12247",
@@ -16788,5 +16477,577 @@
       "district": "용산구",
       "status": "접수예정"
     }
-  ]
+  ],
+  "bookRecommendations": {
+    "version": 1,
+    "byLibrary": {
+      "english-maru": [
+        {
+          "title": "You're my little cutie pie",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "author": "by Nicola Edwards ; illustrated by Natalie Marshall",
+          "isbn": "9781667204598",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087220&isbn=9781667204598&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "See, Touch, Feel : Busy Book",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "query": "See, Touch, Feel",
+          "author": "by Priddy Books",
+          "isbn": "9781684495337",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087221&isbn=9781684495337&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Mickey and the Dinosaur",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Jerrod Maruyama ; The Disney Storybook Art Team",
+          "isbn": "9781503761704",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087229&isbn=9781503761704&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "I am calm",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "author": "by Lisa Edwards ; illustrated by Sandhya Prabhat",
+          "isbn": "9780063068414",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087230&isbn=9780063068414&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Woody Goes Back to School",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "illustrated by Jerrod Maruyama",
+          "isbn": "9781503762503",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087235&isbn=9781503762503&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Say Thank you!",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by John Townsend ; illustrated by Carolyn Scrace",
+          "isbn": "9781913337964",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087236&isbn=9781913337964&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "(The)Goody",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "text illustrated by Lauren Child",
+          "isbn": "9781408347591",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087238&isbn=9781408347591&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "(The) turtle who turned the tide",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Rachel Bright ; illustrated by Jim Field",
+          "isbn": "9781408366455",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087240&isbn=9781408366455&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Oodles of Poodles",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "author": "by Rachel Morrisroe ; illustrated by Aysha Awwad",
+          "isbn": "9781444972764",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087242&isbn=9781444972764&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "What a Bottom! : Terrific Tales of Mighty Bums",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "What a Bottom!",
+          "author": "by Saskia Gwinn ; illustrated by Lee Cosgrove",
+          "isbn": "9781444979718",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087249&isbn=9781444979718&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Did You Fart?",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Claudia Boldt",
+          "isbn": "9781510232440",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087243&isbn=9781510232440&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "This is the Girl",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Robert Starling",
+          "isbn": "9781408373163",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087246&isbn=9781408373163&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Wee Puffling",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Meg Mclaren",
+          "isbn": "9781444974638",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087251&isbn=9781444974638&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Mazy the Movie Star : On Stage",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "Mazy the Movie Star",
+          "author": "by Isla Fisher ; illustrated by Paula Bowles",
+          "isbn": "9781801300742",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087241&isbn=9781801300742&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Thoughts from a Quiet Bench",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Kes Gray ; illustrated by Nila Aye",
+          "isbn": "9781444972030",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087258&isbn=9781444972030&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Emily vs gravity",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Isabel Thomas ; illustrated by Rosalind Beardshaw",
+          "isbn": "9781526365637",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087253&isbn=9781526365637&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Where Did She Go?",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Cariad Lloyd ; illustrated by Tom Percival",
+          "isbn": "9781444970951",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087261&isbn=9781444970951&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Auntie's Bangles : A moving, lyrical picture book about love and loss",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "Auntie's Bangles",
+          "author": "by Dean Atta ; Alea Marley",
+          "isbn": "9781408370735",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087254&isbn=9781408370735&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Meet the Moods : How to understand your feelings",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "Meet the Moods",
+          "author": "by Agatha Morse ; illustrated by Gemma Correll",
+          "isbn": "9781444975765",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087248&isbn=9781444975765&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "What If?",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Britta Teckentrup",
+          "isbn": "9781408359747",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087247&isbn=9781408359747&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "We Can Be Mermaids",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Lanisha Butterfield ; illustrated by Raissa Figueroa",
+          "isbn": "9781444975895",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087250&isbn=9781444975895&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "101 Ways to Eat Your Veg",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Imogen Foster ; illustrated by Tony Neal",
+          "isbn": "9781444972948",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087259&isbn=9781444972948&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Piper the Puppy Visits her Grandparents",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Beth Hughes",
+          "isbn": "9781526384300",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087257&isbn=9781526384300&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Ten Little Vikings",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "author": "by Michael Brownlow ; illustrated by Simon Rickerty",
+          "isbn": "9781408370575",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087245&isbn=9781408370575&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Duck delivers...cake!",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Tom Tinn-Disbury",
+          "isbn": "9781444976359",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087244&isbn=9781444976359&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Ug want hug",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "author": "by Nancy Leschnikoff",
+          "isbn": "9781444980318",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087255&isbn=9781444980318&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Tiger's perfectly different day",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Alison Murray",
+          "isbn": "9781408369784",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087256&isbn=9781408369784&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Chick",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Flora Lily ; illustrated by Tim Budgen",
+          "isbn": "9781526365781",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087260&isbn=9781526365781&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Bluey : Perfect",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "Bluey",
+          "author": "by Penguin Young Readers Licenses",
+          "isbn": "9780593888971",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087227&isbn=9780593888971&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Merry Christmas, Red Truck",
+          "reason": "동작영어마루 1층 유아 원서 신착 보드북이에요. 짧게 나눠 읽을 원서를 고를 때 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "아기 보드북",
+          "author": "by Kersten Hamilton ; illustrated by Valeria Petrone",
+          "isbn": "9780593528426",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000087228&isbn=9780593528426&menu_idx=16&manageCode=MC&booktype=BOOK"
+        },
+        {
+          "title": "Mixed Rice",
+          "reason": "동작영어마루 1층 유아 원서 신착 그림책이에요. 익숙한 원서 대신 새 그림책을 함께 골라볼 때 좋아요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "by Dipti Sarkar Sophie",
+          "isbn": "9781952692949",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=DJ0000086784&isbn=9781952692949&menu_idx=16&manageCode=MC&booktype=BOOK"
+        }
+      ],
+      "kys": [
+        {
+          "title": "엄마가 도망갔다",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "소복이 지음",
+          "isbn": "9791199605367",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025040&isbn=9791199605367&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "금요일의 호두과자",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "신순재 글 ; 소복이 그림",
+          "isbn": "9791193152485",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025023&isbn=9791193152485&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "셋 더하기 하나는 넷",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "페페 마에스트로 글 ; 네레아 페레스 그림 ; 유아가다 옮김",
+          "isbn": "9788983097514",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025076&isbn=9788983097514&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "소원송편 : 보름달 대작전 : 김지현 그림책",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "소원송편",
+          "author": "김지현 글·그림",
+          "isbn": "9788955828580",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025048&isbn=9788955828580&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "숲속 재봉사와 바느질 가게 : 최향랑 그림책",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "숲속 재봉사와 바느질 가게",
+          "author": "최향랑 지음",
+          "isbn": "9788936429713",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024990&isbn=9788936429713&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "고흥 유자 호랑이 : 백유연 그림책",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "고흥 유자 호랑이",
+          "author": "백유연 지음",
+          "isbn": "9788901300788",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025016&isbn=9788901300788&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "조선 사탕 가게",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "최윤혜 지음",
+          "isbn": "9791165704544",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025030&isbn=9791165704544&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "태몽의 비밀",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "권민조 글·그림",
+          "isbn": "9791199588943",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025002&isbn=9791199588943&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "너의 엄마가 되려고",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "김지수 씀 ; 박서우 그림",
+          "isbn": "9791124575673",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025006&isbn=9791124575673&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "코끼리 ㄱㄴㄷ? : 안정은 그림책",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "코끼리 ㄱㄴㄷ?",
+          "author": "안정은 지음",
+          "isbn": "9791192102542",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025080&isbn=9791192102542&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "아빠 거북의 전설",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "이현영 지음",
+          "isbn": "9791159956089",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025009&isbn=9791159956089&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "가을 숲에서 다람쥐를 만났어",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "천은진 글·그림",
+          "isbn": "9791174578112",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025074&isbn=9791174578112&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "안녕, 버섯",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "이수 글·그림",
+          "isbn": "9788925568508",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024983&isbn=9788925568508&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "끝없는 포옹 : 김민경 그림책",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "query": "끝없는 포옹",
+          "author": "김민경 지음",
+          "isbn": "9791188172184",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024997&isbn=9791188172184&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "안 무서운 부두 인형 부",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "양은봉 글·그림",
+          "isbn": "9791124271162",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024971&isbn=9791124271162&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "추수 좀 하는 고양이 루이",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "의자 글·그림",
+          "isbn": "9791124979013",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000024976&isbn=9791124979013&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "낙엽이 속닥속닥",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "한태희 글·그림",
+          "isbn": "9788930261883",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025041&isbn=9788930261883&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "가을 노래가 보여요",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "명수정 지음",
+          "isbn": "9791193279199",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025012&isbn=9791193279199&menu_idx=16&manageCode=MK&booktype=BOOK"
+        },
+        {
+          "title": "고양이가 좋아하는 바구니, 고구니",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "이미나 지음",
+          "isbn": "9788943318734",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=JK0000025063&isbn=9788943318734&menu_idx=16&manageCode=MK&booktype=BOOK"
+        }
+      ],
+      "kkamangdol": [
+        {
+          "title": "일기 쓰고 싶은 날",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "니시카타 타쿠시 글·그림 ; 김소연 옮김",
+          "isbn": "9788996622406",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=KM0000045967&isbn=9788996622406&menu_idx=16&manageCode=ML&booktype=BOOK"
+        },
+        {
+          "title": "달려도 될까?",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "글·그림: 오하나",
+          "isbn": "9791191667851",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=KM0000045963&isbn=9791191667851&menu_idx=16&manageCode=ML&booktype=BOOK"
+        },
+        {
+          "title": "(빙글빙글 오묘하고 신비로운) 안경 여행",
+          "reason": "이 도서관 유아 자료실에 새로 들어온 책이에요. 아이와 함께 볼 그림책 후보로 살펴보세요.",
+          "addedAt": "2026-12-19",
+          "label": "도서관 유아 신착",
+          "audience": "유아 그림책",
+          "author": "박기연 글·그림",
+          "isbn": "9791196458539",
+          "source": "https://lib.dongjak.go.kr/dj/intro/search/detail.do?regNo=KM0000045965&isbn=9791196458539&menu_idx=16&manageCode=ML&booktype=BOOK"
+        }
+      ]
+    },
+    "sourceStatus": {
+      "english-maru": {
+        "state": "ok",
+        "checkedAt": "2026-12-19T16:00:44+09:00",
+        "new": 0,
+        "total": 31
+      },
+      "kys": {
+        "state": "ok",
+        "checkedAt": "2026-12-19T16:00:44+09:00",
+        "new": 0,
+        "total": 19
+      },
+      "kkamangdol": {
+        "state": "ok",
+        "checkedAt": "2026-12-19T16:00:44+09:00",
+        "new": 0,
+        "total": 3
+      }
+    }
+  }
 }
