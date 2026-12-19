@@ -24,6 +24,13 @@ for(const [slug,info] of Object.entries(libraries)){const option=el('option',inf
 function branchAction(label,href){const a=el('a',label);a.href=href;return a}
 function branchSetup(){
  const branch=selectedLibrary(branchSlug);if(!branch)branchSlug='';
+ const visit=$('branch-visit');visit.hidden=!branch;visit.open=false;
+ if(branch){
+  const place={...placesExtra.find(p=>p.id===branch.place),...placeCorrections[branch.place]};
+  $('branch-address').textContent=place.address||'자세한 주소는 공식 안내에서 확인해 주세요.';
+  $('branch-map').href='https://map.naver.com/p/search/'+encodeURIComponent(branch.name);
+  $('branch-official').hidden=!place.url;if(place.url)$('branch-official').href=place.url;
+ }
  branchSelect.value=branchSlug;
  $('recs-title').textContent=branch?'전체 추천 · 대출 상태 미확인':'우리 집 추천책';
  branchPrograms.hidden=!branch;branchPrograms.href=weekLink(branchSlug);
@@ -222,6 +229,12 @@ backButton.onclick=()=>{
 };
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 history.replaceState({bookView},'');
+const recoLaneChoice=$('rec-lane-choice');
+for(const lane of [0,6,7,1,2,3,4,5]){
+ const option=el('option',recLaneLabels[lane]);option.value=lane;recoLaneChoice.append(option);
+}
+const allLanes=el('option','모든 분야');allLanes.value='all';recoLaneChoice.append(allLanes);
+recoLaneChoice.onchange=()=>$('rec-list').dataset.activeLane=recoLaneChoice.value;
 branchSetup();setUpKnown();showBookView(bookView);
 
 discoveryReady.then(()=>{if(branchSlug)renderFresh(branchSlug)});

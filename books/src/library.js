@@ -25,7 +25,7 @@ input,textarea,select{width:100%;min-width:0;color:var(--ink);background:var(--p
 input[type=checkbox]{min-height:0}input[type=number]{max-width:210px}#panel form button{justify-self:start}
 [hidden]{display:none!important}dialog{width:min(100% - 24px,450px);max-height:calc(100% - 32px);padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--control);border-radius:11px}
 dialog::backdrop{background:#12233377}progress{width:100%;accent-color:var(--green)}
-.score{font-size:1.55rem;font-weight:750;margin:2px 0 6px}.notice{margin-top:5px;white-space:pre-line}
+.shelf-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(6.8rem,auto);gap:5px;margin-top:5px}.shelf-tools input,.shelf-tools select{min-height:38px;font-size:.87rem}.entry .controls{display:flex;gap:6px;flex-wrap:wrap}.entry .controls button,.entry .controls a{min-height:40px}.score{font-size:1.55rem;font-weight:750;margin:2px 0 6px}.notice{margin-top:5px;white-space:pre-line}
 </style><body><main>
 <header><h1><a href="/" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><span class="plain-nav" aria-current="page">나의 도서관</span></header>
 <nav class="tabs" role="tablist" aria-label="나의 도서관"><button id="t-log" role="tab" aria-controls="panel">🔖 독서록</button><button id="t-shelf" role="tab" aria-controls="panel">📚 소장 도서</button><button id="t-goal" role="tab" aria-controls="panel">🎯 독파 챌린지</button></nav>
@@ -34,7 +34,7 @@ dialog::backdrop{background:#12233377}progress{width:100%;accent-color:var(--gre
 <script>
 const $=id=>document.getElementById(id), keys=['log','shelf','goal'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
 let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
-const pane=$('panel'), dlg=$('edit');let current='log',filter='all',editing=null;
+const pane=$('panel'), dlg=$('edit');let current='log',filter='all',editing=null,shelfQuery='',shelfSort='recent';
 const stageFromLink=new URLSearchParams(location.search||'').get('stage');if(Object.hasOwn(stages,stageFromLink))filter=stageFromLink;
 const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
 function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
@@ -55,6 +55,49 @@ $('bookform').onsubmit=e=>{e.preventDefault();const title=tidy($('title').value)
  if(idx<0)books.unshift(item);else books[idx]=item;
  if(!save()){if(idx<0)books.shift();return}dlg.close();$('msg').textContent='저장했어요.';if(current==='shelf'&&!item.owned)change('log');else{filter='all';render()}
 };
+function shelfTools(list){
+ const tools=el('div','','shelf-tools'),search=el('input'),sort=el('select');
+ search.type='search';search.placeholder='내 책 제목·저자';search.setAttribute('aria-label','내 책 제목 또는 저자 검색');search.value=shelfQuery;
+ sort.setAttribute('aria-label','책장 정렬');
+ for(const [value,label] of [['recent','최근 담은 순'],['title','제목순'],['done','최근 완독순']]){const option=el('option',label);option.value=value;sort.append(option)}
+ sort.value=shelfSort;
+ search.oninput=()=>{shelfQuery=search.value;renderShelfList(list)};
+ sort.onchange=()=>{shelfSort=sort.value;renderShelfList(list)};
+ tools.append(search,sort);return tools;
+}
+function moveShelfBook(book,stage,list){
+ const i=db.books.findIndex(b=>b.id===book.id);if(i<0||!Object.hasOwn(stages,stage)||stage===book.stage)return;
+ const next={...book,stage,finish:stage==='done'?(book.finish||day()):''};
+ db.books[i]=next;if(!save()){db.books[i]=book;return}
+ renderShelfList(list);
+ const msg=$('msg');msg.replaceChildren(document.createTextNode((stage==='done'?'오늘 완독':stages[stage])+'으로 변경했어요. '));
+ msg.append(button('되돌리기',()=>{
+  const index=db.books.findIndex(b=>b.id===book.id);if(index<0||db.books[index]!==next)return;
+  db.books[index]=book;if(!save()){db.books[index]=next;return}
+  msg.textContent='이전 독서 상태로 돌렸어요.';render();
+ },'quiet-action'));
+}
+function renderShelfList(list){
+ list.replaceChildren();
+ const query=tidy(shelfQuery).toLocaleLowerCase('ko');
+ const books=db.books.filter(b=>(current==='shelf'?b.owned:filter==='all'||b.stage===filter)&&
+   (!query||[b.title,b.author,b.isbn].some(value=>tidy(value).toLocaleLowerCase('ko').includes(query))));
+ if(shelfSort==='title')books.sort((a,b)=>a.title.localeCompare(b.title,'ko'));
+ if(shelfSort==='done')books.sort((a,b)=>String(b.finish||'').localeCompare(String(a.finish||'')));
+ if(!books.length){
+  if(query){list.append(el('p','검색에 맞는 책이 없어요.','placeholder'),button('검색 지우기',()=>{shelfQuery='';render();pane.querySelector('input[type="search"]')?.focus()}));return}
+  list.append(el('p',current==='shelf'?'소장한 책을 아직 담지 않았어요.':'표시할 독서 기록이 없어요.','placeholder'),anchor('동네책찾기에서 책 찾기','/'));return;
+ }
+ for(const b of books){
+  const box=el('article','','entry'),ct=el('div','','controls'),loan=anchor('빌릴 곳 찾기','/#'+new URLSearchParams({q:/^97[89][0-9]{10}$/.test(b.isbn||'')?b.isbn:b.title}));
+  box.append(el('h3',b.title),el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장':''].filter(Boolean).join(' · '),'sub'));
+  if(b.note)box.append(el('p',b.note,'notice'));
+  if(b.stage!=='done'){const action=button('오늘 완독',()=>moveShelfBook(b,'done',list));action.setAttribute('aria-label',b.title+' 오늘 완독으로 표시');ct.append(action)}
+  if(b.stage==='want'){const action=button('읽기 시작',()=>moveShelfBook(b,'reading',list));action.setAttribute('aria-label',b.title+' 읽기 시작');ct.append(action)}
+  ct.append(loan,button('수정',()=>openBook(b)));
+  box.append(ct);list.append(box);
+ }
+}
 function render(){
  for(const k of keys){const t=$('t-'+k);t.setAttribute('aria-selected',String(k===current));t.tabIndex=k===current?0:-1}pane.setAttribute('aria-labelledby','t-'+current);pane.replaceChildren();
  const head=el('div','','toolbar');pane.append(head);
@@ -66,10 +109,9 @@ function render(){
  }
  head.append(el('h2',current==='log'?'독서 기록':'내 책장'),button(current==='shelf'?'+ 소장 도서':'+ 책 담기',()=>openBook({},current==='shelf'),'primary'));
  if(current==='log'){const fs=el('div','','filters');for(const [key,label] of Object.entries({all:'전체',...stages})){const b=button(label,()=>{filter=key;render();pane.querySelector('[data-filter="'+key+'"]').focus()});b.dataset.filter=key;b.setAttribute('aria-pressed',String(key===filter));fs.append(b)}pane.append(fs)}
- const list=el('div','','list');pane.append(list);
- const books=db.books.filter(b=>current==='shelf'?b.owned:filter==='all'||b.stage===filter);
- if(!books.length){list.append(el('p',current==='shelf'?'소장한 책을 아직 담지 않았어요.':'표시할 독서 기록이 없어요.','placeholder'),anchor('동네책찾기에서 책 찾기','/'));return}
- for(const b of books){const box=el('article','','entry'),ct=el('div','','controls');box.append(el('h3',b.title),el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장':''].filter(Boolean).join(' · '),'sub'));if(b.note)box.append(el('p',b.note,'notice'));ct.append(button('수정',()=>openBook(b)),anchor('빌릴 곳 찾기','/#'+new URLSearchParams({q:b.title})));box.append(ct);list.append(box)}
+ const list=el('div','','list');
+ if(db.books.length)pane.append(shelfTools(list));
+ pane.append(list);renderShelfList(list);
 }
 render();
 const seed=new URLSearchParams(location.hash.slice(1));if(seed.get('title')){const title=tidy(seed.get('title')).slice(0,180),author=tidy(seed.get('author')).slice(0,100),isbn=/^\d{10}(\d{3})?$/.test(seed.get('isbn')||'')?seed.get('isbn'):'';history.replaceState(null,'','/library');const existing=db.books.find(b=>isbn&&b.isbn?b.isbn===isbn:tidy(b.title)===title&&(!b.author||!author||tidy(b.author)===author));openBook(existing||{title,author,isbn})}

@@ -24,7 +24,7 @@ async function naru(key,path,params){
 }
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store'}});
 const html=String.raw`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>동네책찾기</title><style>
-${themeCss}form,p,h2,h3{margin:0}button,input,select,a.action{font:inherit}button,a.action,summary,select{touch-action:manipulation}.searchbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:8px 0 5px}input,select{min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--control);border-radius:8px;padding:5px 8px}input{width:100%;min-height:40px}button,a.action{min-height:32px;padding:4px 8px;border:1px solid var(--control);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;line-height:1.25;background:var(--soft);color:var(--green);font-size:.8125rem;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}button.search-submit{min-height:40px;padding:0 13px;background:#18476a;color:#fff;border-color:#18476a;font-size:.875rem}.actions,.chips,.headrow,.grouphead{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.sub,footer{font-size:.8125rem;color:var(--dim);line-height:1.42}h2{font-size:1.125rem;letter-spacing:-.04em;line-height:1.25}h3{font-size:.9375rem}.headrow{justify-content:space-between;gap:4px 8px}.resultbody{margin:8px 0 0;border-top:1px solid var(--line);padding:8px 0 0}.headrow .sub,.loan-note{margin-top:3px}.loan-table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.8125rem}.loan-table th,.loan-table td{white-space:nowrap;padding:2px 1px;height:38px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}.loan-table thead th{height:28px;font-size:.74rem;font-weight:650;color:var(--dim);background:#f6f8f9}.loan-table .name-head,.loan-table .loanname{text-align:left;padding-left:5px;overflow:hidden;text-overflow:ellipsis}.loan-table .loanname{font-weight:650}.loan-table .loanname .location-full{display:block;overflow:hidden;text-overflow:ellipsis}.loan-table .is-pickup .loanname{color:var(--green)}.loan-table col.short{width:41px}.loan-table col.medium{width:55px}.loan-table .state-action,.quiet-action{display:inline-flex;justify-content:center;align-items:center;min-height:34px;padding:2px 3px;color:var(--green);font-size:.8rem;font-weight:650;line-height:1.15;border:0;border-radius:0;background:transparent;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;cursor:pointer}.loan-table form{display:flex;justify-content:center;margin:0}.loan-table .quiet{color:var(--dim);font-size:.75rem}.loan-table tbody tr:hover{background:#f6f8f9}.loangroup+.loangroup{margin-top:12px}.grouphead{padding:4px 0}.grouphead .quiet-action{min-height:26px}.section-mini{margin:12px 0 5px;font-size:.94rem}.rec-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0 1px}.rec-top h2{font-size:1rem;letter-spacing:-.02em}.rec-top button{text-decoration:none;min-height:32px}.rec-list{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;list-style:none;padding:0 0 3px;margin:3px 0 0}.rec-list .rec-lane{grid-column:1/-1;font-size:.76rem;color:var(--dim);font-weight:720;margin:5px 0 0}.rec-list li{min-width:0;max-width:100%}.rec-book{display:inline-flex;width:100%;max-width:100%;min-height:44px;justify-content:flex-start;text-align:left;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--soft);font-size:.8rem;font-weight:650;color:var(--ink);padding:4px 9px}.rec-book:hover{background:#e9f1f6;border-color:var(--control)}.rec-copy{display:grid;gap:2px;min-width:0}.rec-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.rec-reason{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.74rem;line-height:1.2;color:var(--dim);font-weight:500}
+${themeCss}.loan-decision{padding:12px;margin:10px 0;border:1px solid var(--line,#d2d9e4);border-radius:12px}.loan-decision h3{margin-bottom:4px}.loan-decision .loantools{margin:7px 0}.loangroup>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}form,p,h2,h3{margin:0}button,input,select,a.action{font:inherit}button,a.action,summary,select{touch-action:manipulation}.searchbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:8px 0 5px}input,select{min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--control);border-radius:8px;padding:5px 8px}input{width:100%;min-height:40px}button,a.action{min-height:32px;padding:4px 8px;border:1px solid var(--control);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;line-height:1.25;background:var(--soft);color:var(--green);font-size:.8125rem;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}button.search-submit{min-height:40px;padding:0 13px;background:#18476a;color:#fff;border-color:#18476a;font-size:.875rem}.actions,.chips,.headrow,.grouphead{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.sub,footer{font-size:.8125rem;color:var(--dim);line-height:1.42}h2{font-size:1.125rem;letter-spacing:-.04em;line-height:1.25}h3{font-size:.9375rem}.headrow{justify-content:space-between;gap:4px 8px}.resultbody{margin:8px 0 0;border-top:1px solid var(--line);padding:8px 0 0}.headrow .sub,.loan-note{margin-top:3px}.loan-table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.8125rem}.loan-table th,.loan-table td{white-space:nowrap;padding:2px 1px;height:38px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}.loan-table thead th{height:28px;font-size:.74rem;font-weight:650;color:var(--dim);background:#f6f8f9}.loan-table .name-head,.loan-table .loanname{text-align:left;padding-left:5px;overflow:hidden;text-overflow:ellipsis}.loan-table .loanname{font-weight:650}.loan-table .loanname .location-full{display:block;overflow:hidden;text-overflow:ellipsis}.loan-table .is-pickup .loanname{color:var(--green)}.loan-table col.short{width:41px}.loan-table col.medium{width:55px}.loan-table .state-action,.quiet-action{display:inline-flex;justify-content:center;align-items:center;min-height:34px;padding:2px 3px;color:var(--green);font-size:.8rem;font-weight:650;line-height:1.15;border:0;border-radius:0;background:transparent;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;cursor:pointer}.loan-table form{display:flex;justify-content:center;margin:0}.loan-table .quiet{color:var(--dim);font-size:.75rem}.loan-table tbody tr:hover{background:#f6f8f9}.loangroup+.loangroup{margin-top:12px}.grouphead{padding:4px 0}.grouphead .quiet-action{min-height:26px}.section-mini{margin:12px 0 5px;font-size:.94rem}.rec-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0 1px}.rec-top h2{font-size:1rem;letter-spacing:-.02em}.rec-top button{text-decoration:none;min-height:32px}.rec-list{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;list-style:none;padding:0 0 3px;margin:3px 0 0}.rec-list .rec-lane{grid-column:1/-1;font-size:.76rem;color:var(--dim);font-weight:720;margin:5px 0 0}.rec-list li{min-width:0;max-width:100%}.rec-book{display:inline-flex;width:100%;max-width:100%;min-height:44px;justify-content:flex-start;text-align:left;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--soft);font-size:.8rem;font-weight:650;color:var(--ink);padding:4px 9px}.rec-book:hover{background:#e9f1f6;border-color:var(--control)}.rec-copy{display:grid;gap:2px;min-width:0}.rec-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.rec-reason{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.74rem;line-height:1.2;color:var(--dim);font-weight:500}
 .book-info-body{padding:0 0 5px}.book-info-body h3{font-size:.85rem;margin:7px 0 2px}.book-info-body p{font-size:.8rem;line-height:1.45}.book-info-body .book-meta{margin:2px 0 6px}.info-section{padding:6px 0 8px}.info-section .book-copy{white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}.book-summary{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center;margin:4px 0 2px}.summary-cover{display:block;width:66px;height:87px;object-fit:contain;border-radius:4px;background:#f3f6f8;color:var(--dim)}.cover-placeholder{display:flex;align-items:center;justify-content:center;font-size:.68rem}.summary-title{font-size:1rem;line-height:1.22;overflow-wrap:anywhere;margin:0 0 5px}.summary-meta{font-size:.78rem;color:var(--dim);line-height:1.4;overflow-wrap:anywhere}.book-preview{margin-top:7px;padding-bottom:1px}.bookinfo .book-more{font-size:.8rem;min-height:32px;justify-content:flex-start;gap:10px;color:var(--green);width:max-content}.book-images{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.book-images figure{margin:0}.book-images img{display:block;width:104px;height:148px;object-fit:contain;object-position:bottom;background:#f8fafb;border-radius:4px}.book-images figcaption{font-size:.73rem;color:var(--dim);text-align:center}.book-images a{display:block}.book-sources{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}.book-sources-note{margin:0 0 5px;line-height:1.42}.book-source-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.book-source-links a{display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 6px;text-align:center;font-size:.78rem;color:var(--green);border:1px solid var(--line);border-radius:7px;background:var(--soft);font-weight:660;white-space:normal;text-decoration:none;overflow-wrap:anywhere}.book-source-links a:hover{text-decoration:underline}.bookinfo summary:after{font-size:.9rem}.simple-link{color:var(--green);text-decoration:underline;text-underline-offset:2px;font-size:.82rem;font-weight:650}
 .loantools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0}.loan-note{margin:4px 0;color:var(--dim);font-size:.79rem;line-height:1.4}.bookinfo{border-top:1px solid var(--line);margin-top:6px}.bookinfo summary,.subinfo summary{display:flex;justify-content:space-between;align-items:center;min-height:36px;font-size:.875rem;font-weight:740;cursor:pointer;gap:6px;list-style:none}.bookinfo summary:after,.subinfo summary:after{content:"+";color:var(--green);font-size:1.1em}.bookinfo[open]>summary:after,.subinfo[open]>summary:after{content:"−"}.bookinfo summary::-webkit-details-marker,.subinfo summary::-webkit-details-marker{display:none}.subinfo{border-top:1px solid var(--line);padding:0 3px}.subinfo p{padding-bottom:5px;line-height:1.5}.edition{padding:5px 0;border-top:1px solid var(--line);display:flex;gap:5px;align-items:center;justify-content:space-between;flex-wrap:wrap}.edition span{font-size:.8125rem;color:var(--dim)}a{color:var(--green)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style><main><header><h1><a href="/" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><a class="plain-nav" href="/library">나의 도서관</a></header>
@@ -74,7 +74,7 @@ function renderRecommendations(){
  const order=[0,6,7,1,2,3,4,5].filter(lane=>lane<byLane.length);
  for(const lane of order){
   const picks=byLane[lane];
-  const header=el('li',recLaneLabels[lane],'rec-lane');
+  const header=el('li',recLaneLabels[lane],'rec-lane');header.dataset.lane=lane;
   const more=el('button','더 보기','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 더 보기');
   header.append(more);list.append(header);
   let tail=header;
@@ -107,7 +107,7 @@ function renderRecommendations(){
   }
   function insert(items){
    for(let i=0;i<items.length;i+=2){
-    const pair=el('li','','rec-pair'),detail=el('div','','rec-drawer');
+    const pair=el('li','','rec-pair'),detail=el('div','','rec-drawer');pair.dataset.lane=lane;
     detail.hidden=true;detail.id='recommendation-detail-'+(++drawerId);
     for(const b of items.slice(i,i+2))pair.append(makeTile(b,detail));
     pair.append(detail);tail.after(pair);tail=pair;
@@ -123,7 +123,28 @@ function renderRecommendations(){
 }
 if($('rec-list'))renderRecommendations();$('rec-more').onclick=renderRecommendations;
 function dongjakForm(term,label='동작구 검색 결과 열기'){const f=el('form');f.method='POST';f.action=catalog.split('?')[0];f.target='_blank';f.rel='noopener noreferrer';const params={menu_idx:'111',viewPage:'1',search_type:'L_TITLE',search_type2:'L_TITLE',search_text:term,booktype:'BOOK'};for(const [name,value] of [...Object.entries(params),...catalogCodes.map(code=>['libraryCodes',code])]){const i=el('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}const go=el('button',label);go.type='submit';go.className='quiet-action';f.append(go);return f}
-function saveBook(b){const a=el('a','책장에 담기','quiet-action');a.href='/library#'+new URLSearchParams({title:b.title||b.isbn||'',author:b.author||'',isbn:b.isbn||''});return a}
+function saveBook(b){
+ if(typeof saveToMyLibrary!=='function'){
+  const link=el('a','책장에 담기','quiet-action');link.href='/library#'+new URLSearchParams({title:b.title||b.isbn||'',author:b.author||'',isbn:b.isbn||''});return link
+ }
+ const a=el('button','관심책에 담기','quiet-action');a.type='button';
+ a.onclick=()=>{if(saveToMyLibrary(b,'want')){a.textContent='책장에 담겼어요';a.disabled=true}};
+ return a
+}
+const nearbyLoanNames=new Set(['상도2동 작은도서관','노량진1동 작은도서관']);
+function loanDecision(groups,requested){
+ const choices=[];
+ for(const group of groups){
+  if(requested&&!catalogMatch(group.title,requested))continue;
+  for(const branch of group.branches.values()){
+   const chosen=typeof selectedLibrary==='function'&&selectedLibrary(branchSlug);
+   const near=chosen?branchMatch(branch.name,chosen):nearbyLoanNames.has(branch.name);
+   const candidates=[['direct',branch.direct==='yes'&&branch.detail,near?0:2],['transfer',branch.transfer==='yes'&&branch.transferAction,1],['unmanned',branch.unmannedAction,3],['reservation',branch.reservation==='yes'&&(branch.reservationDetail||branch.detail),4]];
+   for(const [type,params,rank] of candidates)if(params)choices.push({group,branch,type,rank});
+  }
+ }
+ return choices.sort((a,b)=>a.rank-b.rank)[0]||null
+}
 function stateLink(label, href, description){
  const a=el('a',label,'state-action');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.title=description;a.setAttribute('aria-label',description);return a
 }
@@ -137,11 +158,11 @@ function statusCell(rec,type){
   for(const [name,value] of Object.entries(rec.unmannedAction)){const i=el('input');i.type='hidden';i.name=name;i.value=value;f.append(i)}
   const a=el('button','신청','state-action');a.type='submit';a.title=rec.name+' 무인예약 공식 화면';a.setAttribute('aria-label',a.title);f.append(a);td.append(f);
  }else if(state==='yes'&&params){td.append(stateLink(type==='reservation'?'신청':'가능',url(new URL('detail.do',catalog),params),rec.name+' '+name+' 공식 화면'))}
- else{const quiet=el('span',state==='yes'?'가능':state==='no'?'불가':'—','quiet');if(missing)quiet.setAttribute('aria-label',name+' 미확인');td.append(quiet)}
+ else{const quiet=el('span',state==='yes'?'가능':state==='no'?'불가':'미확인','quiet');if(missing)quiet.setAttribute('aria-label',name+' 미확인');td.append(quiet)}
  return td
 }
-function renderLoans(root,rows){
- const groups=new Map(), nearby=new Set(['상도2동 작은도서관','노량진1동 작은도서관']);
+function renderLoans(root,rows,requested){
+ const groups=new Map(), expanded=new Set([...root.querySelectorAll('details[open]')].map(d=>d.dataset.edition));
  for(const r of rows){
   const title=r.title.split(/\s*[:：=＝]\s*/)[0], author=(r.author||'').replace(/^(?:지은이|글쓴이|저자)\s*[:：]\s*/,'').replace(/\s+(?:지음|글)$/,'');
   const key=r.isbn||title+'|'+author;
@@ -153,20 +174,40 @@ function renderLoans(root,rows){
  }
  root.replaceChildren();
  if(!groups.size)root.append(el('p','현재 불러온 결과에 배달북 참여 도서관 소장이 표시되지 않았어요.','sub'));
- for(const g of groups.values()){
-  const box=el('section','','loangroup'), head=el('div','','grouphead');head.append(el('h3',[g.title,g.author].filter(Boolean).join(' · ')),saveBook(g));box.append(head);
+ const decision=loanDecision(groups.values(),requested);
+ const panel=el('section','','loan-decision');
+ if(decision){
+  const {group,branch,type}=decision;
+  const labels={direct:'방문 대출 가능',transfer:'상호대차 가능',unmanned:'무인예약 접수 가능',reservation:'도서 예약 가능'};
+  const actions={direct:'공식 소장정보 열기',transfer:'공식 상호대차 화면 열기',unmanned:'공식 무인예약 화면 열기',reservation:'공식 예약 화면 열기'};
+  panel.append(el('h3',labels[type]+' · '+branch.name),el('p',group.title+(group.isbn?' · ISBN '+group.isbn:''),'sub'));
+  const link=statusCell(branch,type).firstElementChild;
+  if(link){
+   const control=link.matches('form')?link.querySelector('button'):link;
+   control.textContent=actions[type];control.setAttribute('aria-label',actions[type]+' ('+branch.name+')');
+   const tools=el('div','','loantools');tools.append(link,saveBook(group));panel.append(tools);
+  }
+  panel.append(el('p',type==='transfer'?'받을 도서관을 공식 화면에서 선택하세요. 여기서는 신청되지 않아요.':
+   type==='direct'?'확인한 소장 상태입니다. 방문 전 공식 화면에서 다시 확인하세요.':'신청은 공식 화면에서 마무리하세요. 여기서는 예약되지 않아요.','sub'));
+ }else{panel.append(el('p','현재 확인한 판본에서 바로 진행할 수 있는 대출·예약 방법을 아직 확인하지 못했어요.','sub'))}
+ root.append(panel);
+ for(const [key,g] of groups){
+  const box=el('details','','loangroup'),head=el('summary',[g.title,g.author,g.isbn?'ISBN '+g.isbn:'',g.branches.size+'곳'].filter(Boolean).join(' · '));
+  box.dataset.edition=key;box.open=expanded.has(key);box.append(head);
+  const bar=el('div','','loantools');bar.append(saveBook(g));box.append(bar);
   const table=el('table','','loan-table'),cols=el('colgroup');for(const c of ['', 'short','short','medium','medium'])cols.append(el('col','',c));
   const thead=el('thead'),thRow=el('tr'),tb=el('tbody');
   for(const title of ['도서관','대출','예약','상호대차','무인예약']){const th=el('th',title,title==='도서관'?'name-head':'');th.scope='col';thRow.append(th)}
   thead.append(thRow);table.append(cols,thead,tb);table.setAttribute('aria-label',g.title+' 도서관별 대출 및 예약 상태');
-  const sorted=[...g.branches.values()].sort((a,b)=>Number(nearby.has(b.name)&&b.direct==='yes')-Number(nearby.has(a.name)&&a.direct==='yes')||Number(b.transfer==='yes')-Number(a.transfer==='yes')||Number(b.direct==='yes')-Number(a.direct==='yes')||a.name.localeCompare(b.name,'ko'));
+  const sorted=[...g.branches.values()].sort((a,b)=>Number(nearbyLoanNames.has(b.name)&&b.direct==='yes')-Number(nearbyLoanNames.has(a.name)&&a.direct==='yes')||Number(b.transfer==='yes')-Number(a.transfer==='yes')||Number(b.direct==='yes')-Number(a.direct==='yes')||a.name.localeCompare(b.name,'ko'));
   for(const r of sorted){
-   const tr=el('tr','',nearby.has(r.name)?'is-pickup':''),th=el('th','','loanname'),name=el('span',r.name,'location-full');
+   const tr=el('tr','',nearbyLoanNames.has(r.name)?'is-pickup':''),th=el('th','','loanname'),name=el('span',r.name,'location-full');
    th.title=r.name;th.scope='row';th.append(name);tr.append(th,...['direct','reservation','transfer','unmanned'].map(t=>statusCell(r,t)));tb.append(tr);
   }
   box.append(table);root.append(box)
  }
 }
+function requestLimit(signal,ms){return typeof AbortSignal.any==='function'?AbortSignal.any([signal,AbortSignal.timeout(ms)]):signal}
 function catalogKey(title){return String(title||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
 function catalogMatch(title,term){
  const core=String(title||'').split(/[:：=＝]/)[0].replace(/\s*\([^()]*?(?:리커버|개정판|에디션|보급판|양장)[^()]*\)\s*$/u,'');
@@ -174,22 +215,22 @@ function catalogMatch(title,term){
 }
 function catalogIsbn(isbn){return /^97[89]\d{10}$/.test(isbn||'')&&[...isbn].reduce((a,v,i)=>a+Number(v)*(i%2?3:1),0)%10===0}
 async function showCatalog(term,n,book,signal,readBasic,provideIdentity){
- const x=card('동작구 대출 조회'),message=el('p','도서관별 대출 상태 확인 중…','sub'),list=el('div'),more=el('button','더 보기');message.setAttribute('role','status');more.type='button';more.hidden=true;
- const tools=el('div','','loantools');more.className='quiet-action';const hint=el('p','상호대차는 동작구 신청 화면에서 받을 도서관을 고르세요.','loan-note');x.append(message,list,tools,hint);
+ const x=card('동작구에서 이 책 빌리기'),message=el('p','도서관별 대출 상태 확인 중…','sub'),list=el('div'),more=el('button','더 보기');message.setAttribute('role','status');more.type='button';more.hidden=true;
+ const tools=el('div','','loantools');more.className='quiet-action';x.append(message,list,tools);
  const active=()=>n===job&&!signal.aborted;
  const direct=catalogIsbn(book?.isbn)?book.isbn:catalogIsbn(term)?term:'';
  const alias=catalogAliases.find(a=>catalogKey(a.title)===catalogKey(term)||a.isbns.includes(direct));
  let lookup=alias?.title||book?.title||term,only=direct?[direct]:[],exactTerm=alias?.title||'',page=1,rows=[],loaded=0,byIsbn=Boolean(direct),firstData=null;
  const official=()=>tools.replaceChildren(more,...catalogIsbn(lookup)?[]:[dongjakForm(lookup,'동작구 공식 결과')]);official();
  const filter=(books)=>books.filter(b=>only.length?only.includes(b.isbn):!exactTerm||catalogMatch(b.title,exactTerm));
- async function request(q,p){const res=await fetch('/api/dongjak?'+new URLSearchParams({q,page:p}),{signal});if(!res.ok)throw Error('catalog');return res.json()}
+ async function request(q,p){const res=await fetch('/api/dongjak?'+new URLSearchParams({q,page:p}),{signal:requestLimit(signal,10000)});if(!res.ok)throw Error('catalog');return res.json()}
  function show(data){
   rows.push(...filter(data.books));loaded+=data.loaded;
   const matched=rows.filter(b=>catalogIsbn(b.isbn)&&(only.length||catalogMatch(b.title,term)));
   if(new Set(matched.map(b=>b.isbn)).size===1){const b=matched[0];provideIdentity?.({isbn:b.isbn,title:b.title.split(/[:：=＝]/)[0].trim(),author:b.author})}
 
-  if(rows.length)renderLoans(list,rows);else list.replaceChildren();
-  message.textContent=rows.length?(byIsbn?'ISBN 일치 자료 '+rows.length+'건':'소장 자료 '+loaded+'/'+data.total+'건 확인')+' · 배달북 참여관만 표시':data.hasNext?'확인한 페이지에는 일치하는 참여 도서관 소장이 없어요.':byIsbn?'동작구에서 이 ISBN과 일치하는 참여 도서관 소장을 찾지 못했어요.':'동작구에서 일치하는 참여 도서관 소장을 찾지 못했어요.';
+  if(rows.length)renderLoans(list,rows,byIsbn?'':term);else list.replaceChildren();
+  message.textContent=rows.length?(byIsbn?'ISBN 일치 자료 '+rows.length+'건':'소장 자료 '+loaded+'/'+data.total+'건 확인')+' · 현재 불러온 배달북 참여관 기준':data.hasNext?'확인한 페이지에는 일치하는 참여 도서관 소장이 없어요.':byIsbn?'동작구에서 이 ISBN과 일치하는 참여 도서관 소장을 찾지 못했어요.':'동작구에서 일치하는 참여 도서관 소장을 찾지 못했어요.';
   more.hidden=!data.hasNext||page>=10;more.textContent='더 보기';if(data.hasNext&&page>=10)message.textContent+=' · 나머지는 공식 검색에서 확인하세요.';page++;
  }
  async function resolveIdentity(){
@@ -278,7 +319,7 @@ function kyoboSection(root,term,data,state,retry){
  }
 }
 async function readKyobo(term,signal){
- const r=await fetch('/api/kyobo?'+new URLSearchParams({q:term,phase:'basic'}),{signal});if(!r.ok)throw Error('kyobo');return (await r.json()).item;
+ const r=await fetch('/api/kyobo?'+new URLSearchParams({q:term,phase:'basic'}),{signal:requestLimit(signal,7000)});if(!r.ok)throw Error('kyobo');return (await r.json()).item;
 }
 function bookSummary(root,data,term){
  root.replaceChildren();
@@ -296,7 +337,7 @@ function bookSummary(root,data,term){
 }
 function sources(term,book,n,signal,libraryShown,readBasic,libraryIdentity){
  const shell=el('section','','book-preview'),preview=el('div','','book-summary'),panel=el('details','','bookinfo'),body=el('div'),headline=el('summary','더 보기','book-more');panel.append(headline,body);shell.append(preview,panel);shell.hidden=true;preview.hidden=true;
- if(book?.isbn){const bar=el('div','','loantools');bar.append(saveBook(book));panel.append(bar)}results.insertBefore(shell,results.firstChild);
+ if(book?.isbn&&book.title){const bar=el('div','','loantools');bar.append(saveBook(book));panel.append(bar)}results.insertBefore(shell,results.firstChild);
  const active=()=>n===job&&!signal?.aborted;
  let renderJob=0;
  function draw(data,state,retry){

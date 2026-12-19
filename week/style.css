@@ -333,3 +333,16 @@ header,nav{touch-action:pan-y pinch-zoom}
 .selection-actions a.books-accent{background:#f4edfc}
 .library-scope{display:flex;align-items:center;gap:6px;min-height:44px;margin:0 0 4px;padding-inline:8px;background:var(--soft);border-radius:8px;font-size:13px}
 .library-scope strong{margin-inline-end:auto}
+
+/* Agenda: high-frequency actions stay visible; optional filters stay grouped. */
+.quick-dates{display:flex;gap:6px;margin-block:2px 0}
+.quick-dates .quiet,.agenda-empty .quiet{min-height:44px}
+.quick-dates button[aria-pressed="true"]{color:#005bbf;background:#e9f2ff;border-color:#a8c7f1}
+.agenda-filters{min-width:0;margin-block:0 4px}
+.agenda-filters>summary{min-height:44px;display:flex;align-items:center;gap:4px;font-weight:650;font-size:.875rem;cursor:pointer}
+.agenda-filters>summary::before{content:"▸";width:.9rem;color:#526174}
+.agenda-filters[open]>summary::before{content:"▾"}
+#agenda-filter-count{color:#526174;font-weight:500}
+.agenda-empty p{margin:.1em 0 .3em}
+.agenda-empty .links{justify-content:center;margin:0}
+.agenda-empty .links:empty{display:none}
