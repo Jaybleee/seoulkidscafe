@@ -41,12 +41,12 @@ function repaintFamily(){
 }
 async function refreshFamily(showError=false){
  if(!sync||familyBusy||(!wasLinked()&&!showError))return;
- familyBusy=true;
+ familyBusy=true;let changed=false;
  try{
-  const fresh=await sync.read(),changed=JSON.stringify(fresh)!==JSON.stringify(family)||syncHadError;
-  if(changed){setFamily(fresh);syncHadError=false;repaintFamily()}
- }catch{if(showError)msg("가족 목록을 불러오지 못했어요. 다시 시도해 주세요.");if(!syncHadError){syncHadError=true;repaintFamily()}}
- finally{familyBusy=false;}
+  const fresh=await sync.read();changed=JSON.stringify(fresh)!==JSON.stringify(family)||syncHadError;
+  if(changed){setFamily(fresh);syncHadError=false;}
+ }catch{if(showError)msg("가족 목록을 불러오지 못했어요. 다시 시도해 주세요.");changed=!syncHadError;syncHadError=true;}
+ finally{familyBusy=false;if(changed)repaintFamily();}
 }
 function familyError(error){
  const message=String(error?.message||"");
