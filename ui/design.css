@@ -1,0 +1,51 @@
+/* Shared family-app shell. Pages choose an accent; layout and neutral surfaces match. */
+:root{
+ --suite-font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --suite-page:#f5f5f7;--suite-sheet:#fff;--suite-ink:#1c1c1e;--suite-muted:#56565e;--suite-line:#dcdce3;--suite-wash:#ececf1;
+ --suite-week:#0058bf;--suite-week-soft:#e9f2ff;--suite-books:#684390;--suite-books-soft:#f4edfc;
+ --suite-frame:850px;--suite-gutter:clamp(12px,3.5vw,28px);
+ --suite-header:45px;--suite-hit:44px;--suite-radius:8px;--suite-card:11px;
+ --suite-gap:4px;--suite-inset:8px;--suite-section:12px;
+ --suite-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2356565e' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 6 3-3 3 3m-6 4 3 3 3-3'/%3E%3C/svg%3E");
+}
+.suite-week{--suite-accent:var(--suite-week);--suite-accent-soft:var(--suite-week-soft)}
+.suite-books{--suite-accent:var(--suite-books);--suite-accent-soft:var(--suite-books-soft)}
+.suite-header{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--suite-inset);
+ height:var(--suite-header);min-height:var(--suite-header);padding-inline:var(--suite-gutter);
+ border-bottom:1px solid var(--suite-line);background:var(--suite-page);font-family:var(--suite-font);
+}
+.suite-header .suite-brand,.suite-week .shell:has(main[data-view]) .suite-header .suite-brand{
+ display:inline-flex;align-items:center;flex:none;gap:6px;min-width:0;min-height:var(--suite-hit);
+ font:730 14px/1.18 var(--suite-font);letter-spacing:-.015em;text-decoration:none;color:var(--suite-ink);white-space:nowrap;
+}
+.suite-header .suite-mark,.suite-week .shell:has(main[data-view]) .suite-header .suite-mark{
+ display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;
+ background:var(--suite-accent-soft);color:var(--suite-accent);font-size:16px;line-height:1;
+}
+.suite-mark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.suite-header .suite-tools{display:flex;align-items:center;gap:var(--suite-inset);min-width:0;justify-content:flex-end}
+.suite-header .suite-link{display:inline-flex;align-items:center;min-height:var(--suite-hit);padding:0 1px;
+ font:700 12px/1.18 var(--suite-font);text-decoration:none;white-space:nowrap;color:var(--suite-accent)}
+.suite-header .suite-link--books{color:var(--suite-books)}
+.suite-header .suite-link--week{color:var(--suite-week)}
+.suite-header .suite-link[aria-current=page]{color:var(--suite-muted)}
+.suite-header .suite-link:hover,.suite-header .suite-brand:hover{text-decoration:underline;text-underline-offset:2px}
+.suite-books body{background:var(--suite-page);font:15px/1.4 var(--suite-font);color:var(--suite-ink)}
+.suite-books main{max-width:var(--suite-frame);padding-inline:var(--suite-gutter);background:var(--suite-page);box-shadow:none}
+.suite-books .suite-header{margin-inline:calc(-1 * var(--suite-gutter))}
+.suite-books .suite-header h1{margin:0;font-size:14px;line-height:1.18}
+.suite-books :is(.searchbar input,.searchbar button.search-submit,.branch-row select,.tabs button,dialog){border-radius:var(--suite-radius)}
+.suite-books .branch-row select{background-image:var(--suite-chevron);background-size:14px;background-position:right 7px center}
+.suite-books :is(.rec-trigger.rec-entry,.loan-table,.rec-drawer,.panel .list:not(:empty)){border-color:var(--suite-line);background:var(--suite-sheet)}
+.suite-books .rec-trigger.rec-entry{border-radius:var(--suite-radius);color:var(--suite-ink)}
+.suite-books .rec-trigger[aria-expanded=true]{background:var(--suite-accent-soft);color:var(--suite-accent)}
+.suite-books .rec-drawer,.suite-books .branch,.suite-books #known-admin{border-color:var(--suite-line)}
+.suite-books .rec-list .rec-lane,.suite-books .rec-top h2{font-weight:690;letter-spacing:-.012em}
+.suite-books .rec-list .rec-lane{font-size:.8125rem;color:var(--suite-muted)}
+.suite-books .loan-table thead th{background:var(--suite-wash);color:var(--suite-muted)}
+.suite-books .loan-table{border:1px solid var(--suite-line);border-collapse:separate;border-spacing:0;border-radius:var(--suite-card);overflow:hidden}
+.suite-books .loan-table tbody tr:last-child>*{border-bottom:0}
+.suite-books .panel .list:has(.entry){border:1px solid var(--suite-line);border-radius:var(--suite-card);overflow:hidden}
+.suite-books .panel .entry{padding-inline:var(--suite-inset)}
+.suite-books :is(button,a,input,select,summary):focus-visible{outline:2px solid var(--suite-accent);outline-offset:1px}

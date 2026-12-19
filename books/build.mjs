@@ -5,11 +5,18 @@ const write=(f,data)=>writeFileSync(new URL(f,import.meta.url),data);
 const assertReplace=(s,match,v)=>{if(!s.includes(match))throw Error('Template marker missing: '+match.slice(0,100));return s.replace(match,()=>v);};
 const local='https://build.example';
 const fork=async path=>(await app.fetch(new Request(local+path),{})).text();
-function palette(html){return assertReplace(html,'</style>',read('./src/pages.css')+'</style>')}
+function palette(html,depth='../'){
+ return assertReplace(html,'</style>',read('./src/pages.css')+'</style><link rel="stylesheet" href="'+depth+'ui/design.css?v=1">');
+}
+const bookMark='<span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>';
+function header(depth){
+ const shelf=depth==='../';
+ return '<header class="suite-header"><h1><a href="'+(shelf?'../':'./')+'" class="home-link suite-brand" aria-label="동네책찾기 첫 화면">'+bookMark+'동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="'+(shelf?'../../week/':'../week/')+'">이번 주 아이랑</a>'+(shelf?'<span class="plain-nav suite-link" aria-current="page">나의 도서관</span>':'<a class="plain-nav suite-link" href="./library/">나의 도서관</a>')+'</nav></header>';
+}
+
 let finder=palette(await fork('/'));
-finder=assertReplace(finder,'<html lang="ko">','<html lang="ko"><meta name="referrer" content="no-referrer">');
-finder=assertReplace(finder,'<a href="/" class="home-link"','<a href="./" class="home-link"');
-finder=assertReplace(finder,'<a class="plain-nav" href="/library">나의 도서관</a>','<nav class="navlinks" aria-label="다른 서비스"><a class="plain-nav" href="../week/">이번 주 아이랑</a><a class="plain-nav" href="./library/">나의 도서관</a></nav>');
+finder=assertReplace(finder,'<html lang="ko">','<html lang="ko" class="suite-books"><meta name="referrer" content="no-referrer">');
+finder=finder.replace(/<header>[\s\S]*?<\/header>/,()=>header('./'));
 finder=assertReplace(finder,'</form><section id="chips"',`</form><a id="return-week" class="back-week" href="../week/" hidden>보던 프로그램으로 돌아가기</a><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips"`);
 finder=assertReplace(finder,'<script>','<script type="module">\nimport {libraries,selectedLibrary,branchMatch,borrowable,weekLink,directLoanLink} from "./bridge.mjs?v=pilot-4";\nimport {englishBranchPicks} from "./src/branch-pool.mjs?v=pilot-2";\nimport {businessPicks,essayPicks} from "./src/business-essay.mjs";\nimport {EXCLUSIONS_KEY,SHELF_KEY,recKey,exclusions,knownIndex,isKnown,normalizeDiscoveries,mergeCandidates,libraryMark} from "./preferences.mjs?v=pilot-6";');
 finder=assertReplace(finder,";const $=id=>",";recoPools.push(englishBranchPicks.map(b=>({...b,label:'영어 그림책'})),businessPicks,essayPicks);const $=id=>");
@@ -23,8 +30,9 @@ finder=assertReplace(finder,'<p class="sub" id="status" role="status"></p>',`<de
 finder=assertReplace(finder,'const apiRoot=',read('./src/preferences-extra.js')+'\nconst apiRoot=');
 if(!finder.includes('branchSetup();'))throw Error('Missing branch behavior');
 write('./index.html',finder);
-let shelf=palette(await fork('/library'));
-shelf=assertReplace(shelf,'<html lang="ko">','<html lang="ko"><meta name="referrer" content="no-referrer">');
+let shelf=palette(await fork('/library'),'../../');
+shelf=assertReplace(shelf,'<html lang="ko">','<html lang="ko" class="suite-books"><meta name="referrer" content="no-referrer">');
+shelf=shelf.replace(/<header>[\s\S]*?<\/header>/,()=>header('../'));
 shelf=shelf.replace('href="/"','href="../"').replace('동네책찾기에서 책 찾기\',\'/','동네책찾기에서 책 찾기\',\'../').replace("'빌릴 곳 찾기','/#'","'빌릴 곳 찾기','../#'").replace("replaceState(null,'','/library')","replaceState(null,'',location.pathname)");
 shelf=assertReplace(shelf,'</footer>',read('./src/backup.html')+'</footer>');
 shelf=assertReplace(shelf,'</script>',read('./src/backup.js')+'</script>');

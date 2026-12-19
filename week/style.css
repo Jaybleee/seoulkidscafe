@@ -94,7 +94,7 @@ body:has(main.has-selection) #toast{bottom:calc(var(--nav-height) + 190px + env(
 /* Quiet, compact system-style surfaces. Content stays larger than navigation chrome. */
 :root{
  --ink:#1c1c1e;--muted:#56565e;--paper:#f5f5f7;--line:#dcdcE3;
- --green:#0058bf;--soft:#e9f2ff;--white:#fff;
+ --green:var(--suite-week,#0058bf);--soft:var(--suite-week-soft,#e9f2ff);--white:var(--suite-sheet,#fff);
  --wash:#ececf1;--nav-height:49px
 }
 body{background:var(--paper);font-size:15px;line-height:1.4}
@@ -239,8 +239,8 @@ header,nav{touch-action:pan-y pinch-zoom}
 /* Shared geometry: full-width fields and compact controls share one touch
    size; compact controls paint a smaller surface without shrinking the target. */
 :root{
- --ui-hit:44px;--ui-compact:32px;--ui-radius:8px;
- --ui-gap:4px;--ui-inset:8px;--ui-section:12px;
+ --ui-hit:var(--suite-hit,44px);--ui-compact:32px;--ui-radius:var(--suite-radius,8px);
+ --ui-gap:var(--suite-gap,4px);--ui-inset:var(--suite-inset,8px);--ui-section:var(--suite-section,12px);
  --ui-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2356565e' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 6 3-3 3 3m-6 4 3 3 3-3'/%3E%3C/svg%3E");
 }
 .searchfield,#prefs-form input,#prefs-form select,.family-panel input{

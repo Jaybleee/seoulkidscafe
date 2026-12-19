@@ -148,3 +148,16 @@ test('business and essay have separate pools of real titles with original recomm
  assert.match(finder,/관심책에 담기/);
  assert.doesNotMatch(finder,/id="known-form"/);
 });
+
+test('Week, Books and the private shelf use the same versioned shell without mixing service accents',()=>{
+ const css=readFileSync(new URL('../ui/design.css',import.meta.url),'utf8');
+ assert.match(css,/\.suite-week\{--suite-accent:var\(--suite-week\)/);
+ assert.match(css,/\.suite-books\{--suite-accent:var\(--suite-books\)/);
+ for(const [path,kind,href] of [['../week/index.html','week','../ui/design.css?v=1'],['./index.html','books','../ui/design.css?v=1'],['./library/index.html','books','../../ui/design.css?v=1']]){
+  const page=readFileSync(new URL(path,import.meta.url),'utf8');
+  assert(page.includes('class="suite-'+kind+'"'));
+  assert(page.includes('href="'+href+'"'));
+  assert.match(page,/<header class="suite-header">/);
+  assert.match(page,/suite-brand/);
+ }
+});
