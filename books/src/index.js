@@ -78,34 +78,46 @@ function renderRecommendations(){
   const more=el('button','더 보기','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 더 보기');
   header.append(more);list.append(header);
   let tail=header;
+  const nextPick=()=>recoPools[lane].find(b=>!shown.has(recKey(b))&&!recommendationHidden(b));
+  function makeTile(b,detail){
+   const tile=el('button','','rec-entry rec-trigger');tile.type='button';
+   tile.setAttribute('aria-label',b.title+' 추천 이유');
+   tile.setAttribute('aria-expanded','false');tile.setAttribute('aria-controls',detail.id);
+   tile.append(el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
+   function close(){tile.setAttribute('aria-expanded','false');detail.hidden=true;detail.replaceChildren();openDrawer=null;}
+   tile.onclick=()=>{
+    const wasOpen=tile.getAttribute('aria-expanded')==='true';openDrawer?.();
+    if(wasOpen)return;
+    tile.setAttribute('aria-expanded','true');
+    detail.replaceChildren(el('h3',b.title,'rec-drawer-title'),recommendationBody(b,true));detail.hidden=false;openDrawer=close;
+   };
+   tile.refillRecommendation=()=>{
+    const hadFocus=document.activeElement===tile||tile.getAttribute('aria-expanded')==='true'&&detail.contains(document.activeElement);
+    if(tile.getAttribute('aria-expanded')==='true')close();
+    const next=nextPick();
+    if(next){
+     shown.add(recKey(next));const replacement=makeTile(next,detail);
+     tile.replaceWith(replacement);if(hadFocus)replacement.focus({preventScroll:true});
+    }else{
+     tile.remove();if(hadFocus)$('rec-more').focus({preventScroll:true});
+    }
+    more.hidden=!nextPick();
+   };
+   return tile;
+  }
   function insert(items){
    for(let i=0;i<items.length;i+=2){
     const pair=el('li','','rec-pair'),detail=el('div','','rec-drawer');
     detail.hidden=true;detail.id='recommendation-detail-'+(++drawerId);
-    for(const b of items.slice(i,i+2)){
-     const tile=el('button','','rec-entry rec-trigger');tile.type='button';
-     tile.setAttribute('aria-label',b.title+' 추천 이유');
-     tile.setAttribute('aria-expanded','false');tile.setAttribute('aria-controls',detail.id);
-     tile.append(el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
-     function close(){tile.setAttribute('aria-expanded','false');detail.hidden=true;detail.replaceChildren();openDrawer=null;}
-     tile.onclick=()=>{
-      const wasOpen=tile.getAttribute('aria-expanded')==='true';openDrawer?.();
-      if(wasOpen)return;
-      tile.setAttribute('aria-expanded','true');
-      detail.replaceChildren(el('h3',b.title,'rec-drawer-title'),recommendationBody(b,true,close));detail.hidden=false;openDrawer=close;
-     };
-     pair.append(tile);
-    }
-    pair.append(detail);
-    if(tail===header&&header===list.lastChild)list.append(pair);else tail.after(pair);tail=pair;
+    for(const b of items.slice(i,i+2))pair.append(makeTile(b,detail));
+    pair.append(detail);tail.after(pair);tail=pair;
    }
   }
   insert(picks);
-  const hasMore=()=>recoPools[lane].some(b=>!shown.has(recKey(b))&&!recommendationHidden(b));
-  more.hidden=!hasMore();
+  more.hidden=!nextPick();
   more.onclick=()=>{
-   const added=[];for(const b of recoPools[lane]){const key=recKey(b);if(shown.has(key)||recommendationHidden(b))continue;shown.add(key);added.push(b);if(added.length===4)break}
-   insert(added);more.hidden=!hasMore();
+   const added=[];while(added.length<4){const b=nextPick();if(!b)break;shown.add(recKey(b));added.push(b)}
+   insert(added);more.hidden=!nextPick();
   };
  }
 }

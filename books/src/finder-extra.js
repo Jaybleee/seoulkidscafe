@@ -35,7 +35,7 @@ function branchSetup(){
  if(isFromWeek())$('return-week').href=weekLink('',true);
  branchControl?.abort();const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
  renderFresh(branchSlug);
- branchWork=branch?{picks:branchCandidates(branchSlug),next:0,matched:0,seen:new Set(),errors:0}:null;
+ branchWork=branch?{picks:branchCandidates(branchSlug),next:0,target:0,seen:new Set(),errors:0}:null;
  if(branch){
   const fresh=normalizeDiscoveries(discoveryFeed,branchSlug);
   const update=discoveryFeed?.sourceStatus?.[branchSlug]?.checkedAt||discoveryFeed?.sourceStatus?.[branchSlug]?.checked||'';
@@ -65,16 +65,26 @@ function setBranchButton(short,accessible){
 function renderFresh(slug){
  const panel=$('fresh-panel'),list=$('fresh-list'),more=$('fresh-more');
  const fresh=mergeCandidates(normalizeDiscoveries(discoveryFeed,slug),[],knownIndex(localStorage));
- panel.hidden=!fresh.length;
- $('fresh-title').textContent='신착 후보 '+fresh.length+'권 보기';
- list.replaceChildren();let index=0;
- function append(){
-  for(const b of fresh.slice(index,index+6)){
-   list.append(compactBranchRow(b));
-  }
-  index+=6;more.hidden=index>=fresh.length;
+ list.replaceChildren();let index=0,remaining=fresh.length;
+ function refresh(){
+  panel.hidden=!remaining;
+  $('fresh-title').textContent='신착 후보 '+remaining+'권 보기';
+  more.hidden=index>=fresh.length;
  }
- more.onclick=append;if(fresh.length)append();
+ function nextRow(){
+  while(index<fresh.length){
+   const b=fresh[index++];if(recommendationHidden(b))continue;
+   const row=compactBranchRow(b);
+   row.refillRecommendation=()=>{
+    remaining--;const next=nextRow();
+    if(next)row.replaceWith(next);else row.remove();
+    refresh();
+   };
+   return row;
+  }
+ }
+ function append(){for(let i=0;i<6;i++){const row=nextRow();if(!row)break;list.append(row)}refresh()}
+ more.onclick=append;append();
 }
 
 function isFromWeek(){return params.get('from')==='week'}
@@ -111,26 +121,30 @@ function directLinkFor(row,preferred='',label='대출 가능'){
  return stateLink(label,target.href,[row.title,row.name,explanation].filter(Boolean).join(' '));
 }
 $('check-picks').addEventListener('click',checkBranchPicks);
+function refillBranchRow(row,work){
+ work.target=Math.max(work.target,branchResults.children.length);
+ row.remove();
+ if(!$('check-picks').disabled&&work.next<work.picks.length)checkBranchPicks(null,true);
+}
 function writeBranchStatus(work,running){
  const count=branchResults.children.length;
  const lead=count?'대출 가능 '+count+'권':running?'대출 가능 여부 확인 중':'이번까지 확인한 후보에서 대출 가능한 책을 찾지 못했어요.';
  const fresh=normalizeDiscoveries(discoveryFeed,branchSlug).length;
  branchStatus.textContent=lead+' · 후보 '+work.next+'/'+work.picks.length+'권'+(fresh?' · 신착 누적 '+fresh+'권':'')+(work.errors?' · 일부 조회 실패':'')+(running?' · 더 확인 중':'');
 }
-async function checkBranchPicks(){
- const slug=branchSlug,branch=selectedLibrary(slug);if(!branch||!branchWork)return;
- if(branchWork.next>=branchWork.picks.length)branchSetup();
+async function checkBranchPicks(_event,refill=false){
+ const slug=branchSlug,branch=selectedLibrary(slug);if(!branch||!branchWork||$('check-picks').disabled)return;
+ if(branchWork.next>=branchWork.picks.length){if(refill)return;branchSetup()}
  const work=branchWork;
  const tried=new Set(work.picks.slice(0,work.next).map(b=>recKey(b.title)));
  work.picks=[...work.picks.slice(0,work.next),...branchCandidates(slug).filter(b=>!tried.has(recKey(b.title)))];
  if(!work.picks.length){branchStatus.textContent='이미 읽었거나 소장한 책을 제외하니 남은 추천 후보가 없어요.';return;}
-branchControl?.abort();const ctrl=branchControl=new AbortController();
+ const ctrl=branchControl=new AbortController();
  const signal=ctrl.signal,btn=$('check-picks');
- const end=Math.min(work.next+(work.next===0?8:12),work.picks.length),initial=work.next;
+ const end=Math.min(work.next+(work.next===0?8:12),work.picks.length);
  btn.disabled=true;setBranchButton('확인 중…','대출 확인 중');
  const status=running=>writeBranchStatus(work,running);
- const clicked=new Set();
- const tasks=Array.from({length:2},async()=>{while(work.next<end&&!signal.aborted){
+ const tasks=Array.from({length:refill?1:2},async()=>{while(work.next<end&&!signal.aborted&&(!refill||branchResults.children.length<work.target)){
   const book=work.picks[work.next++];
   try{
    if(recommendationHidden(book))continue;
@@ -138,17 +152,19 @@ branchControl?.abort();const ctrl=branchControl=new AbortController();
    if(!res.ok)throw Error('catalog');
    const data=await res.json(),hit=borrowable(data.books,branch,book);
    if(!hit||signal.aborted||work.seen.has(book.title)||recommendationHidden(book))continue;
-   work.seen.add(book.title);work.matched++;
+   work.seen.add(book.title);
    const a=directLinkFor(hit,slug);
-   branchResults.append(compactBranchRow({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet')));
+   const row=compactBranchRow({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet'));
+   row.refillRecommendation=()=>refillBranchRow(row,work);branchResults.append(row);
   }catch{if(!signal.aborted)work.errors++}
-  finally {if(!signal.aborted){clicked.add(book.title);status(clicked.size<end-initial)}}
+  finally {if(!signal.aborted)status(true)}
  }});
  status(true);await Promise.all(tasks);
  if(signal.aborted)return;
  btn.disabled=false;
  if(work.next<work.picks.length)setBranchButton('더 찾기','대출 가능한 책 더 찾기');else setBranchButton('다시 확인','처음부터 다시 확인');
- status(false);
+ if(!refill&&work.target>branchResults.children.length&&work.next<work.picks.length)return checkBranchPicks(null,true);
+ work.target=0;status(false);
 }
 branchSetup();setUpKnown();
 const incoming=new URLSearchParams(location.hash.slice(1)).get('q');

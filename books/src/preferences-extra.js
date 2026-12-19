@@ -3,7 +3,9 @@ function recommendationHidden(book){return isKnown(book,knownIndex(localStorage)
 function tagRecommendationRow(row,book){row.dataset.recKey=recKey(book.title);row.dataset.recIsbn=book.isbn||'';}
 function withdrawRecommendation(book){
  for(const row of [...document.querySelectorAll('.branch-book,.rec-entry')]){
-  if(row.dataset.recKey===recKey(book.title)||book.isbn&&row.dataset.recIsbn===book.isbn)row.remove();
+  if(row.dataset.recKey!==recKey(book.title)&&!(book.isbn&&row.dataset.recIsbn===book.isbn))continue;
+  if(row.refillRecommendation)row.refillRecommendation();
+  else row.remove();
  }
  if(branchWork)writeBranchStatus(branchWork,$('check-picks').disabled);
 }

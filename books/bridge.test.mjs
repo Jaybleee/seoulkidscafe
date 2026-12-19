@@ -161,3 +161,40 @@ test('Week, Books and the private shelf use the same versioned shell without mix
   assert.match(page,/suite-brand/);
  }
 });
+
+test('hiding a recommendation fills the same slot without rotating other books',()=>{
+ const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ const render=html.slice(html.indexOf('function renderRecommendations(){'),html.indexOf("if($('rec-list'))renderRecommendations();"));
+ const withdraw=html.slice(html.indexOf('function withdrawRecommendation(book){'),html.indexOf('function recommendationFeedback'));
+ class Item {
+  constructor(text,cls){this.textContent=text;this.className=cls;this.children=[];this.dataset={};this.attrs={}}
+  append(...items){for(const item of items){item.parent=this;this.children.push(item)}}
+  after(item){item.parent=this.parent;this.parent.children.splice(this.parent.children.indexOf(this)+1,0,item)}
+  replaceWith(item){item.parent=this.parent;this.parent.children[this.parent.children.indexOf(this)]=item}
+  remove(){this.parent.children.splice(this.parent.children.indexOf(this),1)}
+  replaceChildren(...items){this.children=[];this.append(...items)}
+  setAttribute(k,v){this.attrs[k]=v}
+  getAttribute(k){return this.attrs[k]}
+ }
+ const root=new Item(),hidden=new Set();
+ const lane=[...Array.from('ABCDEFGH',title=>({title}))], other=[{title:'Z'}];
+ const tiles=()=>root.children.flatMap(r=>r.children.filter(x=>x.className?.includes('rec-trigger')));
+ const visible=()=>tiles().map(t=>t.children[0].textContent);
+ const sandbox={
+  $:()=>root,el:(_tag,t,c)=>new Item(t,c),pastReco:[],
+  pickRecommendationBatch:pools=>pools.map(p=>p.slice(0,4)),recoPools:[lane,other],recLaneLabels:['첫 항목','다른 항목'],
+  recKey:t=>t.toLowerCase(),recommendationHidden:b=>hidden.has(b.title),localStorage:{setItem:()=>{}},branchWork:null,
+  tagRecommendationRow:(r,b)=>{r.dataset.recKey=b.title.toLowerCase()},document:{querySelectorAll:tiles}
+ };
+ vm.createContext(sandbox);vm.runInContext(render+withdraw+';renderRecommendations()',sandbox);
+ assert.deepEqual(visible(),['A','B','C','D','Z']);
+ // Skip a saved/hidden candidate that was never shown.
+ hidden.add('E');hidden.add('B');sandbox.withdrawRecommendation({title:'B'});
+ assert.deepEqual(visible(),['A','F','C','D','Z']);
+ hidden.add('F');sandbox.withdrawRecommendation({title:'F'});
+ assert.deepEqual(visible(),['A','G','C','D','Z']);
+ hidden.add('G');sandbox.withdrawRecommendation({title:'G'});
+ assert.deepEqual(visible(),['A','H','C','D','Z']);
+ hidden.add('H');sandbox.withdrawRecommendation({title:'H'});
+ assert.deepEqual(visible(),['A','C','D','Z']);
+});
