@@ -8,8 +8,8 @@ function recordKnown(book,reason){
   if(row.dataset.recKey===recKey(title)||book.isbn&&row.dataset.recIsbn===book.isbn)row.remove();
  }
  $('known-status').textContent='‘'+title+'’을 추천에서 뺐어요.';
- updateKnownAdmin();
- if(branchWork)writeBranchStatus(branchWork,false);
+ updateKnownAdmin();renderFresh(branchSlug);
+ if(branchWork)writeBranchStatus(branchWork,$('check-picks').disabled);
  return true;
 }
 function tagRecommendationRow(row,book){row.dataset.recKey=recKey(book.title);row.dataset.recIsbn=book.isbn||'';}

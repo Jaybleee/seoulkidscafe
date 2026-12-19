@@ -33,7 +33,7 @@ function branchSetup(){
  $('branch-title').textContent=branch?branch.name+'에서 빌릴 책':'';
  $('return-week').hidden=params.get('from')!=='week';
  if(isFromWeek())$('return-week').href=weekLink('',true);
- branchControl?.abort();const button=$('check-picks');button.disabled=false;button.textContent='대출 가능한 추천책 확인';branchStatus.textContent='';branchResults.replaceChildren();
+ branchControl?.abort();const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
  renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,matched:0,seen:new Set(),errors:0}:null;
  if(branch){
@@ -45,6 +45,23 @@ function branchSetup(){
 
 }
 
+function compactBranchRow(book,availability=null){
+ const row=el('li','','rec-entry compact-branch-row');
+ const info=recommendationReason(book);
+ info.classList.add('inline-reason');
+ const label=info.querySelector('summary');
+ label.textContent=book.title;
+ label.setAttribute('aria-label',book.title+' 추천 이유');
+ const search=el('button','책 정보 보기','open-book');search.type='button';
+ search.onclick=()=>openSearch(book.query||book.title,book);
+ info.querySelector('.known-actions')?.prepend(search);
+ tagRecommendationRow(row,book);row.append(info);
+ if(availability)row.append(availability);
+ return row;
+}
+function setBranchButton(short,accessible){
+ const button=$('check-picks');button.textContent=short;button.setAttribute('aria-label',accessible);
+}
 function renderFresh(slug){
  const panel=$('fresh-panel'),list=$('fresh-list'),more=$('fresh-more');
  const fresh=mergeCandidates(normalizeDiscoveries(discoveryFeed,slug),[],knownIndex(localStorage));
@@ -53,8 +70,7 @@ function renderFresh(slug){
  list.replaceChildren();let index=0;
  function append(){
   for(const b of fresh.slice(index,index+6)){
-   const li=el('li','','rec-entry'),t=el('button',b.title);t.type='button';t.onclick=()=>openSearch(b.query||b.title,b);
-   tagRecommendationRow(li,b);li.append(t,recommendationReason(b));list.append(li);
+   list.append(compactBranchRow(b));
   }
   index+=6;more.hidden=index>=fresh.length;
  }
@@ -111,7 +127,7 @@ async function checkBranchPicks(){
 branchControl?.abort();const ctrl=branchControl=new AbortController();
  const signal=ctrl.signal,btn=$('check-picks');
  const end=Math.min(work.next+(work.next===0?8:12),work.picks.length),initial=work.next;
- btn.disabled=true;btn.textContent='대출 확인 중…';
+ btn.disabled=true;setBranchButton('확인 중…','대출 확인 중');
  const status=running=>writeBranchStatus(work,running);
  const clicked=new Set();
  const tasks=Array.from({length:2},async()=>{while(work.next<end&&!signal.aborted){
@@ -123,15 +139,15 @@ branchControl?.abort();const ctrl=branchControl=new AbortController();
    const data=await res.json(),hit=borrowable(data.books,branch,book);
    if(!hit||signal.aborted||work.seen.has(book.title)||recommendationHidden(book))continue;
    work.seen.add(book.title);work.matched++;
-   const li=el('li','','branch-book'),title=el('button',book.title);title.type='button';title.onclick=()=>openSearch(book.query||book.title,{...book,isbn:hit.isbn||book.isbn});
    const a=directLinkFor(hit,slug);
-   tagRecommendationRow(li,{...book,isbn:hit.isbn||book.isbn});li.append(title,a||el('span','대출 가능'),recommendationReason({...book,isbn:hit.isbn||book.isbn}));branchResults.append(li);
+   branchResults.append(compactBranchRow({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet')));
   }catch{if(!signal.aborted)work.errors++}
   finally {if(!signal.aborted){clicked.add(book.title);status(clicked.size<end-initial)}}
  }});
  status(true);await Promise.all(tasks);
  if(signal.aborted)return;
- btn.disabled=false;btn.textContent=work.next<work.picks.length?'대출 가능한 책 더 찾기':'처음부터 다시 확인';
+ btn.disabled=false;
+ if(work.next<work.picks.length)setBranchButton('더 찾기','대출 가능한 책 더 찾기');else setBranchButton('다시 확인','처음부터 다시 확인');
  status(false);
 }
 branchSetup();setUpKnown();
