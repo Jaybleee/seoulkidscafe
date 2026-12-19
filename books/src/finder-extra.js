@@ -52,7 +52,7 @@ function compactBranchRow(book,availability=null){
  const label=info.querySelector('summary');
  label.textContent=book.title;
  label.setAttribute('aria-label',book.title+' 추천 이유');
- const search=el('button','책 정보 보기','open-book');search.type='button';
+ const search=el('button','책 정보','open-book');search.type='button';search.setAttribute('aria-label','책 정보 보기');
  search.onclick=()=>openSearch(book.query||book.title,book);
  info.querySelector('.known-actions')?.prepend(search);
  tagRecommendationRow(row,book);row.append(info);

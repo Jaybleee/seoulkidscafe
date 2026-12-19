@@ -14,6 +14,10 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .branch-picks{padding:1px 0 4px}.branch-picks-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.branch-picks-head h2{font-size:.89rem;margin:0;min-width:0;letter-spacing:-.025em}.branch-picks-head #check-picks{min-height:42px;white-space:nowrap;padding:2px 0 2px 8px}.branch-picks #branch-status{font-size:.75rem;margin:0 0 1px}.branch-picks li.compact-branch-row{min-width:0;min-height:43px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0 7px;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:0;background:none;overflow:visible}.branch-picks li.compact-branch-row:last-child{border-bottom:0}.compact-branch-row .inline-reason{min-width:0}.compact-branch-row .inline-reason summary{display:flex;align-items:center;justify-content:flex-start;gap:5px;width:100%;min-width:0;min-height:43px;line-height:1.24;padding:3px 0;color:var(--ink);font-size:.84rem;font-weight:680;text-align:left;overflow-wrap:anywhere;list-style:none}.compact-branch-row .inline-reason summary::-webkit-details-marker{display:none}.compact-branch-row .inline-reason summary::after{content:"＋";color:var(--green);font-size:.75rem;padding-right:3px;margin-left:1px}.compact-branch-row .inline-reason[open] summary::after{content:"−"}.compact-branch-row .inline-reason p{padding:0 3px 5px 0}.compact-branch-row .inline-reason .known-actions{padding-left:0}.branch-picks .compact-branch-row>a,.branch-picks .compact-branch-row>span{min-height:43px;display:inline-flex;align-items:center;white-space:nowrap}.branch-picks .compact-branch-row .open-book{font-weight:760}.fresh-panel>summary{min-height:38px;line-height:38px}.fresh-panel .compact-branch-row{padding:0}
 /* Overview: two compact titles per row; actions and reasons only on disclosure. */
 .rec-top{min-height:36px;margin:3px 0 0}.rec-top h2{font-size:.93rem}.rec-top button{min-height:40px}.rec-list{gap:4px;align-items:start;margin-top:0}.rec-list .rec-lane{margin:1px 0 0;min-height:31px;letter-spacing:-.02em}.rec-lane .rec-lane-more{min-height:35px}.rec-entry .card-reason>summary{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:42px;line-height:1.25;width:100%;padding:3px 7px;color:var(--ink);font-size:.825rem;list-style:none}.card-reason>summary::-webkit-details-marker{display:none}.card-reason>summary .item-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-reason[open]>summary .item-label{white-space:normal;overflow-wrap:anywhere}.card-reason>summary::after{content:"＋";color:var(--green);font-size:.74rem;flex:none}.card-reason[open]>summary::after{content:"−"}.rec-entry .card-reason p{padding:0 7px 5px}.card-reason .known-actions{gap:4px}.branch{padding-bottom:2px}.branch-row{gap:6px}
+/* Open a shared full-width details row rather than stretching one tile. */
+.rec-list .rec-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start}.rec-list .rec-pair:has(.rec-trigger:only-child){grid-template-columns:minmax(0,1fr)}.rec-trigger.rec-entry{display:flex;justify-content:space-between;gap:4px;text-align:left;min-width:0;width:100%;height:44px;color:var(--ink);font-weight:680;font-size:.825rem;padding:3px 7px;min-height:44px}.rec-trigger .item-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rec-trigger::after{content:"＋";font-size:.74rem;color:var(--green);flex:none}.rec-trigger[aria-expanded=true]::after{content:"−"}.rec-drawer{grid-column:1/-1;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:5px 8px 2px}.rec-drawer-title{font-size:.83rem;line-height:1.2;margin:0 0 3px;overflow-wrap:anywhere}.rec-drawer p{font-size:.82rem;line-height:1.4;padding:0 0 3px}.rec-drawer .why-source{font-size:.73rem;color:var(--dim)}.rec-drawer .known-actions,.inline-reason .known-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;padding:0;margin:1px 0}.rec-drawer .known-actions button,.branch-picks .compact-branch-row .known-actions button{min-height:37px;min-width:0;border:0;background:none;justify-content:center;white-space:nowrap;color:var(--green);font-size:.75rem;padding:0 2px;line-height:1.15}
+
+.rec-list .rec-pair:not(:has(.rec-trigger)){display:none}
 </style><main><header><h1><a href="./" class="home-link" aria-label="동네책찾기 첫 화면">동네책찾기</a></h1><nav class="navlinks" aria-label="다른 서비스"><a class="plain-nav" href="../week/">이번 주 아이랑</a><a class="plain-nav" href="./library/">나의 도서관</a></nav></header>
 <form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><a id="return-week" class="back-week" href="../week/" hidden>보던 프로그램으로 돌아가기</a><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div><ul id="rec-list" class="rec-list" aria-live="polite"></ul></section>
 <details id="known-admin"><summary>추천에서 뺀 책 관리</summary><p class="sub">이 브라우저의 나의 도서관에 완독·소장한 책은 추천에서 빼요.</p><form id="known-form"><label class="sr" for="known-title">추천에서 뺄 책 제목</label><input id="known-title" type="text" required maxlength="200" placeholder="추천에서 뺄 책 제목"><label class="sr" for="known-reason">제외 이유</label><select id="known-reason"><option value="read">이미 읽음</option><option value="owned">집에 있음</option><option value="uninterested">관심 없음</option></select><button type="submit">빼기</button></form><ul id="known-list"></ul><p class="sub" id="known-status" role="status"></p></details><p class="sub" id="status" role="status"></p><div id="results"></div></main>
@@ -53,20 +57,26 @@ const pickRecommendationBatch=function selectRecommendationBatch(pools, history,
   return result;
  });
 };
-function recommendationReason(book,compact=false){
- const box=el('details','',compact?'rec-why card-reason':'rec-why');
- const summary=el('summary','');summary.setAttribute('aria-label',book.title+' 추천 이유');
- summary.append(el('span',compact?book.title:'추천 이유','item-label'));
+function recommendationBody(book,withSearch=false,onDismiss){
+ const block=el('div','','reason-content');
  const copy=el('p',book.reason||'함께 읽으며 그림과 이야기를 나누기 좋은 책이에요.');
- if(book.label||book.author)box.append(summary,copy,el('p',[book.label,book.author].filter(Boolean).join(' · '),'why-source'));else box.append(summary,copy);
+ block.append(copy);
+ if(book.label||book.author)block.append(el('p',[book.label,book.author].filter(Boolean).join(' · '),'why-source'));
  const actions=el('div','','known-actions');
- if(compact){const find=el('button','책 정보 보기');find.type='button';find.onclick=()=>{q.value=book.query||book.title;if(book.isbn)openSearch(book.query||book.title,book);else $('search').requestSubmit()};actions.append(find);}
- for(const [label,reason] of [['이미 읽었어요','read'],['집에 있어요','owned'],['관심 없어요','uninterested']]){
-  const button=el('button',label);button.type='button';
-  button.onclick=()=>recordKnown(book,reason);actions.append(button);
+ for(const [short,accessible,reason] of [['책 정보','책 정보 보기','search'],['읽었어요','이미 읽었어요','read'],['소장','집에 있어요','owned'],['관심 없음','관심 없어요','uninterested']]){
+  if(reason==='search'&&!withSearch)continue;
+  const button=el('button',short);button.type='button';button.setAttribute('aria-label',accessible);
+  button.onclick=()=>{
+   if(reason==='search'){q.value=book.query||book.title;if(book.isbn)openSearch(book.query||book.title,book);else $('search').requestSubmit();}
+   else if(recordKnown(book,reason))onDismiss?.();
+  };actions.append(button);
  }
- box.append(actions);
- return box;
+ block.append(actions);return block;
+}
+function recommendationReason(book){
+ const box=el('details','','rec-why');
+ const summary=el('summary','추천 이유');summary.setAttribute('aria-label',book.title+' 추천 이유');
+ box.append(summary,recommendationBody(book));return box;
 }
 function renderRecommendations(){
  const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');list.replaceChildren();
@@ -75,15 +85,32 @@ function renderRecommendations(){
  pastReco=[byLane.map(items=>items.map(recKey)),...seenHistory].slice(0,3);
  try{localStorage.setItem('nearby-rotation-v4',JSON.stringify(pastReco))}catch{}
  const shown=new Set(byLane.flat().map(recKey));
+ let openDrawer=null,drawerId=0;
  for(const [lane,picks] of byLane.entries()){
   const header=el('li',recLaneLabels[lane],'rec-lane');
   const more=el('button','더 보기','rec-lane-more');more.type='button';more.setAttribute('aria-label',recLaneLabels[lane]+' 더 보기');
   header.append(more);list.append(header);
   let tail=header;
   function insert(items){
-   for(const b of items){const li=el('li','','rec-entry');
-    tagRecommendationRow(li,b);li.append(recommendationReason(b,true));
-    if(tail===header&&header===list.lastChild)list.append(li);else tail.after(li);tail=li;
+   for(let i=0;i<items.length;i+=2){
+    const pair=el('li','','rec-pair'),detail=el('div','','rec-drawer');
+    detail.hidden=true;detail.id='recommendation-detail-'+(++drawerId);
+    for(const b of items.slice(i,i+2)){
+     const tile=el('button','','rec-entry rec-trigger');tile.type='button';
+     tile.setAttribute('aria-label',b.title+' 추천 이유');
+     tile.setAttribute('aria-expanded','false');tile.setAttribute('aria-controls',detail.id);
+     tile.append(el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
+     function close(){tile.setAttribute('aria-expanded','false');detail.hidden=true;detail.replaceChildren();openDrawer=null;}
+     tile.onclick=()=>{
+      const wasOpen=tile.getAttribute('aria-expanded')==='true';openDrawer?.();
+      if(wasOpen)return;
+      tile.setAttribute('aria-expanded','true');
+      detail.replaceChildren(el('h3',b.title,'rec-drawer-title'),recommendationBody(b,true,close));detail.hidden=false;openDrawer=close;
+     };
+     pair.append(tile);
+    }
+    pair.append(detail);
+    if(tail===header&&header===list.lastChild)list.append(pair);else tail.after(pair);tail=pair;
    }
   }
   insert(picks);
@@ -447,7 +474,7 @@ function compactBranchRow(book,availability=null){
  const label=info.querySelector('summary');
  label.textContent=book.title;
  label.setAttribute('aria-label',book.title+' 추천 이유');
- const search=el('button','책 정보 보기','open-book');search.type='button';
+ const search=el('button','책 정보','open-book');search.type='button';search.setAttribute('aria-label','책 정보 보기');
  search.onclick=()=>openSearch(book.query||book.title,book);
  info.querySelector('.known-actions')?.prepend(search);
  tagRecommendationRow(row,book);row.append(info);
