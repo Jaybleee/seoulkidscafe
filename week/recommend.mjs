@@ -13,7 +13,7 @@ function hasVerifiedEnglishContext(e){
 }
 export function tagsFor(e){
  const title=(e.title||"").normalize("NFKC");
- const tags=topicRules.flatMap((re,i)=>re.test(title)?[topics[i+1]]:[]);
+ const tags=[...new Set([...topicRules.flatMap((re,i)=>re.test(title)?[topics[i+1]]:[]),...(Array.isArray(e.detailTags)?e.detailTags.filter(t=>topics.slice(1,-1).includes(t)):[])])];
  if(!tags.includes("영어")&&hasVerifiedEnglishContext(e))tags.unshift("영어");
  if(e.id==="yongsan-libraries-52556"&&!tags.includes("그림책·독서"))tags.push("그림책·독서");
  return tags.length?tags:["기타"];
@@ -93,17 +93,21 @@ export function orderPlaces(places,{sort="랜덤",seed=0,here=null,district="",q
     sort==="가나다순"?koNames.compare(a.p.name,b.p.name):a.random-b.random
   )||koNames.compare(a.p.id,b.p.id)).map(x=>x.p);
 }
-export function rankPrograms(events,places,{birth=[],district="",here=null,topic="전체",query="",sort="추천",eligible=false,seed=0}={},at=Date.now()){
+export function matchesProgramQuery(entry,query,place,tags=tagsFor(entry)){
  const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/\s+/g,"").replace(/여의도동점/g,"여의동점");
  const tokens=query.trim().split(/\s+/).filter(Boolean).map(norm);
+ const keywords=Array.isArray(entry.detailKeywords)?entry.detailKeywords:[];
+ const corpus=norm([entry.title,entry.audience,entry.venue,place?.name,entry.district,place?.district,...tags,...keywords].filter(Boolean).join(" "));
+ return tokens.every(t=>corpus.includes(t));
+}
+export function rankPrograms(events,places,{birth=[],district="",here=null,topic="전체",query="",sort="추천",eligible=false,seed=0}={},at=Date.now()){
  const index=new Map(places.map(p=>[p.id,p]));
  return events.flatMap(e=>{
   const start=Date.parse(e.start),end=Date.parse(e.end);
   if(!(end>at))return [];
   const place=index.get(e.place),tags=tagsFor(e);
   if(topic!=="전체"&&!tags.includes(topic))return [];
-  const corpus=norm([e.title,e.audience,e.venue,place?.name,place?.district,...tags].filter(Boolean).join(" "));
-  if(tokens.some(t=>!corpus.includes(t)))return [];
+  if(!matchesProgramQuery(e,query,place,tags))return [];
   const fit=ageFit(e,birth,at),yes=fit.filter(([,q])=>q==="yes").length;
   const possible=fit.some(([,q])=>q==="maybe");
   if(eligible&&!yes)return [];

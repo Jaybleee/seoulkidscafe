@@ -1,3 +1,10 @@
+export function frameSearchMatches(map,pins,query){
+ const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+ const exact=pins.filter(p=>norm(p.name)===norm(query));
+ if(exact.length===1||pins.length===1)map.focus(exact[0]||pins[0]);
+ else if(pins.length>1)map.fit(pins);
+}
+
 import {NAVER_MAP_CLIENT_ID} from "./config.mjs";
 
 const endpoint="https://oapi.map.naver.com/openapi/v3/maps.js";

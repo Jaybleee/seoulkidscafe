@@ -67,3 +67,11 @@ test("venue and program sorting never returns an event after its scheduled end",
  assert.deepEqual(rankPrograms([later,expired,row],places,{sort:"가까운 날짜"},now).map(x=>x.e.id),["a","later"]);
  assert.ok(!rankPrograms([later,expired,row],places,{sort:"랜덤",seed:99},now).some(x=>x.e.id==="expired"));
 });
+
+test("poster-only categories and keywords participate in program matching",async()=>{
+ const {tagsFor,matchesProgramQuery}=await import("./recommend.mjs");
+ const event={title:"1월 특별 활동 안내",detailTags:["영어","미술·만들기","가짜"],detailKeywords:["크리스마스 카드"]};
+ assert.deepEqual(tagsFor(event),["영어","미술·만들기"]);
+ assert.ok(matchesProgramQuery(event,"크리스마스 카드"));
+ assert.equal(matchesProgramQuery(event,"영화"),false);
+});

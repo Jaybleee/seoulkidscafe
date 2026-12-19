@@ -95,3 +95,14 @@ test("map resize reads independent frame, not the SDK-mutated surface",()=>{
   adapter.destroy();
  } finally {globalThis.ResizeObserver=original}
 });
+
+test("map search centers one or an exact venue, and frames multiple matches",async()=>{
+ const {frameSearchMatches}=await import("./map.mjs");
+ const log=[],map={focus:p=>log.push(p.name),fit:ps=>log.push(ps.length)};
+ const a={name:"동작영어마루도서관"},b={name:"영어마루 작은도서관"};
+ frameSearchMatches(map,[a],"영어마루");
+ frameSearchMatches(map,[b,a],"동작 영어마루도서관");
+ frameSearchMatches(map,[b,a],"영어마루");
+ frameSearchMatches(map,[],"없음");
+ assert.deepEqual(log,[a.name,a.name,2]);
+});

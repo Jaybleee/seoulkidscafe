@@ -18,6 +18,11 @@ export function normalizeFeed(data){
  });
  return {sources,events};
 }
+const posterFields=["detailTags","detailKeywords","detailChecked","detailBasis"];
+function carryPosterTags(row,older){
+ if(!older?.detailTags||row.detailChecked&&(!older.detailChecked||row.detailChecked>=older.detailChecked))return row;
+ return {...row,...Object.fromEntries(posterFields.filter(key=>Object.hasOwn(older,key)).map(key=>[key,older[key]]))};
+}
 export function combineFeeds(seed,remote){
  const base=normalizeFeed(seed), newer=normalizeFeed(remote);
  for(const [provider,source] of Object.entries(newer.sources)){
@@ -29,8 +34,11 @@ export function combineFeeds(seed,remote){
    continue;
   }
   if(source.stale&&base.sources[provider]?.checked===source.checked&&!base.sources[provider].stale&&!source.attemptedAt)continue;
-  base.sources[provider]=source;
-  base.events=base.events.filter(e=>e.provider!==provider).concat(newer.events.filter(e=>e.provider===provider));
+  const oldEvents=base.events.filter(e=>e.provider===provider);
+  const oldRows=new Map(oldEvents.map(row=>[row.source,row]));
+  const oldNotices=new Map((Array.isArray(old?.notices)?old.notices:[]).filter(Boolean).map(row=>[row.source,row]));
+  base.sources[provider]={...source,notices:(Array.isArray(source.notices)?source.notices:[]).filter(Boolean).map(row=>carryPosterTags(row,oldNotices.get(row.source)))};
+  base.events=base.events.filter(e=>e.provider!==provider).concat(newer.events.filter(e=>e.provider===provider).map(row=>carryPosterTags(row,oldRows.get(row.source))));
  }
  return base;
 }

@@ -3,10 +3,10 @@ import {enableSwipeTabs} from "./swipe-tabs.mjs?v=2";
 import {autoHideTabs} from "./scroll-tabs.mjs";
 import {familyEnabled,createFamilyClient,isolateItems,validInvite} from "./family-sync.mjs?v=2";
 import {nearbyDistricts,sourceNames,officialChannels,dongjakChannels} from "./regional-sources.mjs?v=2";
-import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=5";
-import {combineFeeds,trustedNotice} from "./feed.mjs?v=5";
+import {topics,tagsFor,matchesProgramQuery,cleanYears,cleanDistrict,rankPrograms,yearOf,orderPlaces,PROGRAM_ORDERS,PLACE_ORDERS} from "./recommend.mjs?v=6";
+import {combineFeeds,trustedNotice} from "./feed.mjs?v=6";
 import {placesExtra,snapshot} from "./config.mjs";
-import {mountMap} from "./map.mjs?v=mobile-3";
+import {mountMap,frameSearchMatches} from "./map.mjs?v=mobile-4";
 import {FAVORITES_KEY,sources,convert,hasPin,filtered,naverLink,availableEvents} from "./model.mjs";
 const root=document.querySelector("#main"), dlg=document.querySelector("#dialog"),detail=document.querySelector("#detail"),toast=document.querySelector("#toast");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -176,11 +176,11 @@ function eventCard(e,rank=null){
 }
 function verifiedNoticeLinks(){
  const raw=Object.values(programData.sources).flatMap(s=>Array.isArray(s.notices)?s.notices:[]);
- return [...new Map(raw.filter(n=>n&&trustedNotice(n.source)).map(n=>[n.source,n])).values()]
+ return [...new Map(raw.filter(n=>n&&trustedNotice(n.source)&&(!n.candidateOnly||Array.isArray(n.detailTags)&&n.detailTags.length>0)).map(n=>[n.source,n])).values()]
   .sort((a,b)=>String(b.published).localeCompare(String(a.published)));
 }
 function noticeLinks(items){
- return '<div class="notice-items">'+items.map(n=>link(n.source,esc(n.title)+'<small>'+esc([n.venue,n.published].filter(Boolean).join(" · "))+'</small>')).join("")+'</div>';
+ return '<div class="notice-items">'+items.map(n=>link(n.source,esc(n.title)+'<small>'+esc([n.venue,n.published,...(n.detailBasis==="poster"?tagsFor(n).filter(t=>t!=="기타").slice(0,3):[])].filter(Boolean).join(" · "))+'</small>')).join("")+'</div>';
 }
 const VENUE_PREVIEW=3;
 const programRows=events=>'<div class="program-rows">'+events.map(e=>'<button class="program-row" data-event="'+esc(e.id)+'"><strong>'+esc(e.title)+'</strong><small>'+esc(eventWhen(e))+'</small></button>').join("")+'</div>';
@@ -196,10 +196,14 @@ function programSection(p){
  return '<div data-venue-programs="'+esc(p.id)+'">'+title+dates+(notices.length?'<details class="region-notices"><summary>이 장소의 공지 <small>'+notices.length+'건</small></summary>'+noticeLinks(notices)+'</details>':'')+'</div>';
 }
 function regionalNotices(){
- const items=verifiedNoticeLinks().filter(n=>!nearbyOnly||nearbyDistricts.includes(n.district));
+ const filtered=chosenTopic!=="전체"||Boolean(programQuery.trim())||eventMode==="관심 기관"||eligibleOnly;
+ const items=eligibleOnly?[]:verifiedNoticeLinks().filter(n=>
+  (!nearbyOnly||nearbyDistricts.includes(n.district))&&(eventMode!=="관심 기관"||F.has(n.place))&&
+  (chosenTopic==="전체"||tagsFor(n).includes(chosenTopic))&&matchesProgramQuery(n,programQuery,find(n.place)));
+
  const status='<details><summary>기관별 공식 채널과 수집 범위</summary><p class="meta">'+esc(Object.entries(programData.sources).map(([k,v])=>(sourceNames[k]||k)+(v.unavailable?" (확인 실패)":v.stale?" (이전 결과)":"")).join(" · "))+'</p><div class="links">'+officialChannels.map(([name,url])=>link(url,name)).join("")+'</div></details>';
  if(!items.length)return programReady?status:"";
- return '<details class="region-notices"><summary>공식 공지 원문 <small>'+items.length+'건</small></summary><p class="meta">게시일 기준입니다. 행사 날짜를 확인하지 못한 공지도 있어요.</p>'+noticeLinks(items)+status+'</details>';
+ return '<details class="region-notices"'+(filtered?' open':'')+'><summary>공식 공지 원문 <small>'+items.length+'건</small></summary><p class="meta">게시일 기준입니다. 행사 일정과 참여 대상은 원문에서 확인해 주세요.</p>'+noticeLinks(items)+status+'</details>';
 }
 const actionIcons={
  apply:'<path d="M6 18 18 6M8 6h10v10"/>',
@@ -281,6 +285,7 @@ function updateProgramResults(){
  const list=document.querySelector("#week-results");if(!list)return;
  const result=programResults();
  document.querySelector("#week-count").textContent=result.count;list.innerHTML=result.html;
+ const notices=document.querySelector("#regional-notices");if(notices)notices.innerHTML=regionalNotices();
 }
 function week(){
  const ps=recommendedPlaces(places.filter(p=>F.has(p.id))),result=programResults();
@@ -303,16 +308,14 @@ function saved(){
 function getFiltered(){return recommendedPlaces(filtered(places,{kind,query:q,saved:only},F),q)}
 function showMapList(draw=true,{fit=only}={}){
  const ps=getFiltered(),searching=Boolean(q.trim()),list=document.querySelector("#map-list");
- const target=document.querySelector(searching?"#before-map":"#after-map");
- if(list.parentElement!==target)target.append(list);
  list.classList.toggle("search-results",searching);
  document.querySelector("#list-label").textContent=searching?"검색 결과":only?"즐겨찾기 장소":"장소 목록";
  document.querySelector("#results-count").textContent=loaded||ps.length?ps.length+"곳":"불러오는 중…";
- const limit=searching&&listLimit===12?3:listLimit;
+ const limit=listLimit;
  document.querySelector("#results").innerHTML=ps.slice(0,limit).map(p=>'<div class="resultline"><button class="namebtn" data-select="'+esc(p.id)+'">'+esc(p.name)+'<small class="meta">'+esc([p.district,p.kind].filter(Boolean).join(" · "))+'</small></button>'+fav(p.id,p.name)+'</div>').join("")||(loaded?empty(only&&!F.size?"아직 저장한 장소가 없어요. 전체 지도에서 ♡를 눌러 저장해 보세요.":"조건에 맞는 장소가 없어요."):"");
  const more=document.querySelector("#more");more.hidden=ps.length<=limit;
  more.textContent="더 보기 ("+(ps.length-limit)+"곳)";
- if(draw&&map){const pins=ps.filter(hasPin);map.draw(pins);if(fit)map.fit(pins)}
+ if(draw&&map){const pins=ps.filter(hasPin);map.draw(pins);if(searching&&!pick)frameSearchMatches(map,pins,q);else if(fit)map.fit(pins)}
 }
 function selectedPlace(p){
  const e=upcoming().find(e=>e.place===p.id);
@@ -337,7 +340,7 @@ function placeDialog(p){
 }
 function releaseMap(){const previous=map;map=null;try{previous?.destroy()}catch(err){console.warn("네이버지도 닫기:",err?.message)}}
 async function mapPage(){
- root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><div class="map-searchbar"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구">'+chip("only","즐겨찾기만",only)+'</div><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+'</div></div><div id="before-map"></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><div id="after-map"><section id="map-list" aria-labelledby="list-label"><div class="listhead"><h2 id="list-label">장소 목록</h2><div class="list-tools"><span class="meta" id="results-count" role="status"></span>'+placeSortSelect()+'</div></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more hidden>더 보기</button></section></div><section id="selected" class="selection" aria-labelledby="selection-title" hidden></section>';
+ root.innerHTML='<h1 class="visually-hidden">지도에서 찾기</h1><div class="filterbox"><div class="map-searchbar"><input class="searchfield" id="query" type="search" aria-label="장소 이름이나 자치구 검색" placeholder="예: 영어마루, 용산구">'+chip("only","즐겨찾기만",only)+'</div><div class="row">'+["전체","키즈카페","도서관","박물관·체험"].map(x=>chip("kind",x,kind===x)).join("")+'</div></div><div id="map-frame" class="mapbox" hidden role="region" aria-label="기관 위치 지도"><div id="actual-map" class="map-surface"></div></div><p class="mapstate" id="map-status" role="status">네이버지도를 불러오는 중…</p><section id="map-list" aria-labelledby="list-label"><div class="listhead"><h2 id="list-label">장소 목록</h2><div class="list-tools"><span class="meta" id="results-count" role="status"></span>'+placeSortSelect()+'</div></div><div id="results" class="resultlist"></div><button class="quiet" id="more" data-more hidden>더 보기</button></section><section id="selected" class="selection" aria-labelledby="selection-title" hidden></section>';
  const input=document.querySelector("#query"),host=document.querySelector("#actual-map"),frame=document.querySelector("#map-frame"),status=document.querySelector("#map-status"),epoch=++mapEpoch;
  input.value=q;input.addEventListener("input",()=>{q=input.value;listLimit=12;clearPlace();showMapList()});
  map=null;showMapList(false);focusPlace(find(pick),{pan:false});
@@ -369,7 +372,7 @@ document.addEventListener("click",e=>{const d=e.target.closest("button")?.datase
    for(const b of document.querySelectorAll("[data-fav]"))if(b.dataset.fav===key){b.setAttribute("aria-pressed",String(!was));b.textContent=was?"♡":"♥"}
   }else render()}
  else if(d.kind||"only" in d){if(d.kind)kind=d.kind;else only=!only;listLimit=12;document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)));document.querySelector("[data-only]").setAttribute("aria-pressed",String(only));clearPlace();showMapList(true,{fit:only||"only" in d})}
- else if("nearby" in d){nearbyOnly=!nearbyOnly;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(nearbyOnly));updateProgramResults();document.querySelector("#regional-notices").innerHTML=regionalNotices()}
+ else if("nearby" in d){nearbyOnly=!nearbyOnly;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(nearbyOnly));updateProgramResults()}
  else if(d.eventfilter){eventMode=eventMode===d.eventfilter?"":d.eventfilter;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(Boolean(eventMode)));updateProgramResults()}
  else if(d.topic){chosenTopic=d.topic;eventLimit=8;document.querySelectorAll("[data-topic]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.topic===chosenTopic)));updateProgramResults()}
  else if("eligible" in d){eligibleOnly=!eligibleOnly;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(eligibleOnly));updateProgramResults()}
@@ -452,11 +455,11 @@ const fetchJson=async (url,timeout=6000)=>{
  const r=await fetch(url,{signal:AbortSignal.timeout(timeout)});if(!r.ok)throw new Error("unavailable");return r.json();
 };
 const promises=Promise.allSettled(sources.map(async src=>{const json=await fetchJson("../data/"+src[2]);if(!Array.isArray(json))throw new Error(src[2]);return json.map((x,i)=>convert(x,i,src)).filter(x=>x.name)}));
-const seed=fetchJson("./programs.json?v=4").catch(()=>null);
+const seed=fetchJson("./programs.json?v=5").catch(()=>null);
 const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){
  programReady=true;programData=data;
- if(tab==="map"){if(!dlg.open)focusPlace(find(pick),{pan:false})}else if(tab==="week"&&!dlg.open){updateProgramResults();document.querySelector("#regional-notices").innerHTML=regionalNotices()}else if(!dlg.open)render();
+ if(tab==="map"){if(!dlg.open)focusPlace(find(pick),{pan:false})}else if(tab==="week"&&!dlg.open){updateProgramResults()}else if(!dlg.open)render();
 }
 seed.then(data=>refreshPrograms(combineFeeds(data,null)));
 Promise.all([seed,published]).then(([local,remote])=>{if(remote)refreshPrograms(combineFeeds(local,remote))});

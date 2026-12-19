@@ -991,7 +991,15 @@
           "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216110548640",
           "posted": "2026-12-16",
           "place": "kids-kc_065",
-          "published": "2026-12-16"
+          "published": "2026-12-16",
+          "detailChecked": "2026-12-19T13:52:15+09:00",
+          "detailBasis": "poster",
+          "detailTags": [
+            "신체놀이"
+          ],
+          "detailKeywords": [
+            "음악놀이"
+          ]
         },
         {
           "sid": "20261202153603090",
@@ -1001,7 +1009,15 @@
           "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261202153603090",
           "posted": "2026-12-02",
           "place": "kids-kc_055",
-          "published": "2026-12-02"
+          "published": "2026-12-02",
+          "detailChecked": "2026-12-19T13:52:15+09:00",
+          "detailBasis": "poster",
+          "detailTags": [
+            "미술·만들기"
+          ],
+          "detailKeywords": [
+            "크리스마스"
+          ]
         },
         {
           "sid": "20261202103142950",
@@ -2798,7 +2814,16 @@
       "allDay": false,
       "venue": "서울형 키즈카페 양천구 신트리공원점",
       "district": "양천구",
-      "status": "접수중"
+      "status": "접수중",
+      "detailChecked": "2026-12-19T13:52:15+09:00",
+      "detailBasis": "poster",
+      "detailTags": [
+        "미술·만들기",
+        "과학·체험"
+      ],
+      "detailKeywords": [
+        "크리스마스"
+      ]
     },
     {
       "id": "kids-program-12088",

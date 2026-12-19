@@ -12,6 +12,7 @@ BASE = "https://umppa.seoul.go.kr/icare/user/bbs/"
 DISTRICTS = {"동작구":"11590","영등포구":"11560","관악구":"11620","서초구":"11650","용산구":"11170"}
 LOOKBACK_DAYS = 45
 MAX_BOARD_PAGES = 35
+CITY_BOARD_PAGES = 24
 ROW = re.compile(r'<strong\s+class="cate">([^<]*)</strong>\s*<a\s+href="javascript:opView\(\x27(\d+)\x27\);"\s+class="ellipsis">([^<]+)</a>', re.I)
 ANNOUNCEMENT = re.compile(r"프로그램|가치놀이|행사|인형극|공연|오감|음악놀이|영어독서|가족체험|트니트니")
 EXCLUDE = re.compile(r"후기|활동사진|현장 스케치|이용수칙|신규회원|강사모집|취소|결강(?!.*보강)|휴관|소독|주차장|마감|분실물|만족도")
@@ -95,13 +96,33 @@ def url_for(id_):
 def list_url(district, page=1):
     return BASE+"BD_selectBbsList.do?"+urlencode({"q_bbsCode":1028,"q_gubun":"all","q_atdrcCode":DISTRICTS[district],"q_currPage":page})
 
-def parse_board(html, district):
+def parse_board(html, district=None):
     for venue,sid,title in ROW.findall(html):
         venue,title=clean(venue),clean(title)
+        actual=district or (re.search(r"(?:^|\s)([가-힣]{1,7}구)(?=\s|\()",venue) or ["",""])[1]
         # District selection can be ignored by the server, so filter the actual source text too.
-        if district not in venue or not ANNOUNCEMENT.search(title) or EXCLUDE.search(title):
+        if (district and district not in venue) or EXCLUDE.search(title):
             continue
-        yield {"sid":sid,"venue":venue,"title":title,"district":district,"source":url_for(sid),"posted":sid[0:4]+"-"+sid[4:6]+"-"+sid[6:8]}
+        yield {"candidateOnly":not bool(ANNOUNCEMENT.search(title)),"sid":sid,"venue":venue,"title":title,"district":actual,"source":url_for(sid),"posted":sid[0:4]+"-"+sid[4:6]+"-"+sid[6:8]}
+
+def scan_recent_city_board(read,now):
+    cutoff=(now.date()-timedelta(days=LOOKBACK_DAYS)).strftime("%Y%m%d")
+    latest=now.date().strftime("%Y%m%d")
+    selected,seen={},set()
+    for page in range(1,CITY_BOARD_PAGES+1):
+        if page>1:time.sleep(.15)
+        url=BASE+"BD_selectBbsList.do?"+urlencode({"q_bbsCode":1028,"q_gubun":"all","q_currPage":page})
+        body=read(url)
+        raw=ROW.findall(body)
+        ids={sid for _,sid,_ in raw}
+        if not ids or ids<=seen:break
+        seen.update(ids)
+        for n in parse_board(body):
+            if cutoff<=n["sid"][:8]<=latest:
+                selected[n["sid"]]=n
+        if len(raw)<10 or max(ids)[:8]<cutoff:break
+    return selected
+
 
 def normalize_title(text):
     return re.sub(r"[^0-9a-z가-힣]","",text.lower())
@@ -110,7 +131,7 @@ def matched_place(venue, district, data, hint=None):
     key=normalize_title(venue.split("(")[0])
     matches=[]
     for i,p in enumerate(data,1):
-        if p.get("district")!=district:
+        if district and p.get("district")!=district:
             continue
         n=normalize_title(p["name"].split("(")[0])
         if n==key or (hint and n.endswith(normalize_title(hint))):
@@ -201,8 +222,14 @@ def collect_kids_notices(now):
     places=json.loads((WEEK.parent/"data/kids_cafes.json").read_text())
     LAST_NOTICES.clear()
     visible,programs,covered,unknown={},[],set(),Counter()
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        for results in pool.map(lambda d:scan_district(read,d,now),DISTRICTS):
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        city=pool.submit(scan_recent_city_board,read,now)
+        region=pool.map(lambda d:scan_district(read,d,now),DISTRICTS)
+        try:
+            visible.update(city.result())
+        except (OSError,ValueError) as err:
+            print("Kids city board unavailable; keeping district coverage:",type(err).__name__)
+        for results in region:
             visible.update(results)
     for sid,(hint,title,audience,slots) in VERIFIED.items():
         n=visible.get(sid)
@@ -233,5 +260,9 @@ def collect_kids_notices(now):
         else:unknown[n["venue"]]+=1
         programs.extend(event_rows(n["sid"],pid,n["venue"],title,audience,slots,now,n["district"]))
         parsed.add(n["sid"])
-    LAST_NOTICES[:] = [dict(n,place=matched_place(n["venue"],n["district"],places) or "") for n in visible.values() if n["sid"] not in parsed]
+    place_district={"kids-"+str(p.get("id") or i):p.get("district","") for i,p in enumerate(places,1)}
+    for n in visible.values():
+        if n["sid"] in parsed:continue
+        pid=matched_place(n["venue"],n["district"],places) or ""
+        LAST_NOTICES.append(dict(n,place=pid,district=n["district"] or place_district.get(pid,"")))
     return programs,sorted(covered),unknown,sum(1 for _ in visible)

@@ -284,7 +284,8 @@ def last_known(primary, bundled):
 
 def main():
     dest=Path(sys.argv[1]) if len(sys.argv)>1 else WEEK/"programs.json"
-    previous=last_known(read_snapshot(dest),read_snapshot(WEEK/"programs.json"))
+    remote,bundled=read_snapshot(dest),read_snapshot(WEEK/"programs.json")
+    previous=last_known(remote,bundled)
     now=datetime.now(SEOUL)
     new={"version":1,"sources":{},"events":[]}
     successes=0
@@ -295,7 +296,9 @@ def main():
         result=collect_kids_notices(at)
         return (*result,[dict(n,published=n["posted"]) for n in get_notices(at)])
     available.append(("kids-notices",board))
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    from posters import enrich,carry_cached,prepare_engine
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        engine=pool.submit(prepare_engine)
         jobs=[(key,pool.submit(fn,now)) for key,fn in available]
     for key,job in jobs:
         try:
@@ -317,6 +320,8 @@ def main():
     for e in reversed(new["events"]):
         distinct[(e["source"],e["start"])]=e
     new["events"]=sorted({e["id"]:e for e in distinct.values()}.values(),key=lambda e:(e["start"],e["id"]))
+    carry_cached(previous,remote,bundled)
+    enrich(new,previous,now,engine=engine.result() or "")
     temporary=dest.with_name(dest.name+".tmp")
     temporary.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temporary.replace(dest)

@@ -4,7 +4,7 @@
 
 /* Put live results above the map without moving the search field or losing focus. */
 #map-list .resultlist{margin:3px 0 8px}
-.search-results{margin:0 0 10px}
+.search-results{margin:8px 0 10px}
 .search-results .resultlist{max-height:min(280px,35dvh)}
 .search-results .listhead h2{margin:0 0 3px;font-size:15px}
 .resultline{min-width:0}
