@@ -170,6 +170,7 @@ test('hiding a recommendation fills the same slot without rotating other books',
   constructor(text,cls){this.textContent=text;this.className=cls;this.children=[];this.dataset={};this.attrs={}}
   append(...items){for(const item of items){item.parent=this;this.children.push(item)}}
   addEventListener(){}
+  querySelectorAll(){return []}
   classList={toggle(){}};
   replaceWith(item){item.parent=this.parent;this.parent.children[this.parent.children.indexOf(this)]=item}
   remove(){this.parent.children.splice(this.parent.children.indexOf(this),1)}
@@ -182,7 +183,7 @@ test('hiding a recommendation fills the same slot without rotating other books',
  const tiles=()=>root.children.flatMap(s=>s.children.find(r=>r.className==='rec-cover-row').children);
  const visible=()=>tiles().map(t=>t.children[1].textContent);
  const sandbox={
-  $:()=>root,el:(_tag,t,c)=>new Item(t,c),pastReco:[],recommendationCoverObserver:{observe(){},unobserve(){},disconnect(){}},recommendationCoverQueue:[],
+  $:()=>root,el:(_tag,t,c)=>new Item(t,c),pastReco:[],recommendationCover:()=>new Item('','rec-cover'),recommendationCoverObserver:{observe(){},unobserve(){},disconnect(){}},recommendationCoverQueue:[],
   pickRecommendationBatch:pools=>pools.map(p=>p.slice(0,4)),recoPools:[lane,other],recLaneLabels:['첫 항목','다른 항목'],
   recKey:t=>t.toLowerCase(),recommendationHidden:b=>hidden.has(b.title),localStorage:{setItem:()=>{}},branchWork:null,
   tagRecommendationRow:(r,b)=>{r.dataset.recKey=b.title.toLowerCase()},document:{querySelectorAll:tiles}

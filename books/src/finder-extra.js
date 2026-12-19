@@ -2,7 +2,8 @@ const apiRoot='https://nearby-books.jeongbeomlee.chatgpt.site';
 const params=new URLSearchParams(location.search);
 let branchSlug=params.get('library')||'';
 const branchSelect=$('branch-choice'), branchPane=$('branch-picks'), branchPrograms=$('branch-programs');
-const branchStatus=$('branch-status'), branchResults=$('branch-list');
+const branchStatus=$('branch-status'), branchResults=$('branch-list'), branchDetail=$('branch-book-detail');
+let closeBranchDetail=null;
 let branchControl=null,branchWork=null;
 const collectionUrl='https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json';
 let discoveryFeed=null;
@@ -40,7 +41,9 @@ function branchSetup(){
  $('branch-title').textContent=branch?branch.name+'에서 빌릴 책':'';
  const weekNav=document.querySelector('.suite-link--week');
  if(weekNav&&params.get('from')==='week')weekNav.href=weekLink('',true);
- branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
+ branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';closeBranchDetail?.();
+ for(const frame of branchResults.querySelectorAll('.rec-cover'))recommendationCoverObserver?.unobserve(frame);
+ branchResults.replaceChildren();branchResults.hidden=true;branchResults.scrollLeft=0;
  renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,target:0,seen:new Set(),errors:0}:null;
  if(branch){
@@ -64,6 +67,39 @@ function compactBranchRow(book,availability=null){
  info.querySelector('.known-actions')?.prepend(search);
  tagRecommendationRow(row,book);row.append(info);
  if(availability)row.append(availability);
+ return row;
+}
+function branchCoverCard(book,availability,work){
+ const row=el('li','','branch-cover-card');
+ tagRecommendationRow(row,book);
+ const tile=el('button','','rec-entry rec-trigger');tile.type='button';
+ tile.setAttribute('aria-label',book.title+' 추천 이유');
+ tile.setAttribute('aria-controls',branchDetail.id);
+ tile.setAttribute('aria-expanded','false');
+ const frame=recommendationCover(book);
+ tile.append(frame,el('span',book.title,'item-label'));
+ function close(){
+  tile.setAttribute('aria-expanded','false');branchDetail.hidden=true;branchDetail.replaceChildren();closeBranchDetail=null;
+ }
+ tile.onclick=()=>{
+  const wasOpen=tile.getAttribute('aria-expanded')==='true';closeBranchDetail?.();
+  if(wasOpen)return;
+  tile.setAttribute('aria-expanded','true');
+  branchDetail.replaceChildren(el('h3',book.title,'rec-drawer-title'),recommendationBody(book,true));
+  branchDetail.hidden=false;closeBranchDetail=close;
+ };
+ row.refillRecommendation=()=>{
+  const focused=row.contains(document.activeElement)||tile.getAttribute('aria-expanded')==='true'&&branchDetail.contains(document.activeElement);
+  const next=row.nextElementSibling||row.previousElementSibling;
+  if(tile.getAttribute('aria-expanded')==='true')close();
+  recommendationCoverObserver?.unobserve(frame);
+  refillBranchRow(row,work);
+  if(focused)(next?.querySelector('button')||$('check-picks')).focus({preventScroll:true});
+ };
+ availability.classList.add('branch-cover-availability');
+ // The tile carries the recommendation identity so the existing hide/save flow can find it.
+ tagRecommendationRow(tile,book);tile.refillRecommendation=row.refillRecommendation;
+ row.append(tile,availability);
  return row;
 }
 function setBranchButton(short,accessible){
@@ -130,7 +166,7 @@ function refillBranchRow(row,work){
  if(!$('check-picks').disabled&&work.next<work.picks.length)checkBranchPicks(null,true);
 }
 function writeBranchStatus(work,running){
- const count=branchResults.children.length;
+ const count=branchResults.children.length;branchResults.hidden=!count;
  const lead=count?'대출 가능 '+count+'권':running?'대출 가능 여부 확인 중':'이번까지 확인한 후보에서 대출 가능한 책을 찾지 못했어요.';
  const fresh=normalizeDiscoveries(discoveryFeed,branchSlug).length;
  branchStatus.textContent=lead+' · 후보 '+work.next+'/'+work.picks.length+'권'+(fresh?' · 신착 누적 '+fresh+'권':'')+(work.errors?' · 일부 조회 실패':'')+(running?' · 더 확인 중':'');
@@ -157,8 +193,8 @@ async function checkBranchPicks(_event,refill=false){
    if(!hit||signal.aborted||work.seen.has(book.title)||recommendationHidden(book))continue;
    work.seen.add(book.title);
    const a=directLinkFor(hit,slug);
-   const row=compactBranchRow({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet'));
-   row.refillRecommendation=()=>refillBranchRow(row,work);branchResults.append(row);
+   const row=branchCoverCard({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet'),work);
+   branchResults.append(row);
   }catch{if(!signal.aborted)work.errors++}
   finally {if(!signal.aborted)status(true)}
  }});

@@ -134,9 +134,18 @@ const recommendationCoverObserver=typeof IntersectionObserver==='function'?new I
  drainRecommendationCovers();
 },{threshold:.15}):null;
 
+function recommendationCover(book){
+ const frame=el('span','','rec-cover');frame.setAttribute('aria-hidden','true');frame.recommendationBook=book;
+ frame.append(el('span','표지 없음','rec-cover-placeholder'));
+ if(recommendationCoverObserver)recommendationCoverObserver.observe(frame);
+ else queueMicrotask(()=>{recommendationCoverQueue.push([book,frame]);drainRecommendationCovers()});
+ return frame;
+}
+
 function renderRecommendations(){
  const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');
- recommendationCoverObserver?.disconnect();recommendationCoverQueue.length=0;list.replaceChildren();
+ for(const frame of list.querySelectorAll('.rec-cover'))recommendationCoverObserver?.unobserve(frame);
+ list.replaceChildren();
  const byLane=pickRecommendationBatch(recoPools.map(pool=>pool.filter(b=>!recommendationHidden(b))),seenHistory,9);
  const recKey=b=>b.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  pastReco=[byLane.map(items=>items.slice(0,3).map(recKey)),...seenHistory].slice(0,3);
@@ -160,11 +169,8 @@ function renderRecommendations(){
    const tile=el('button','','rec-entry rec-trigger');tile.type='button';
    tile.setAttribute('aria-label',b.title+' 추천 이유');
    tile.setAttribute('aria-expanded','false');tile.setAttribute('aria-controls',detail.id);
-   const frame=el('span','','rec-cover');frame.setAttribute('aria-hidden','true');frame.recommendationBook=b;
-   frame.append(el('span','표지 없음','rec-cover-placeholder'));
+   const frame=recommendationCover(b);
    tile.append(frame,el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
-   if(recommendationCoverObserver)recommendationCoverObserver.observe(frame);
-   else queueMicrotask(()=>{recommendationCoverQueue.push([b,frame]);drainRecommendationCovers()});
    function close(){tile.setAttribute('aria-expanded','false');detail.hidden=true;detail.replaceChildren();openDrawer=null;}
    tile.onclick=()=>{
     const wasOpen=tile.getAttribute('aria-expanded')==='true';openDrawer?.();

@@ -49,9 +49,9 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .rec-shelf .rec-lane-more[hidden]{display:none}
 .rec-cover-row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(104px,30vw,130px);gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;padding:3px 0 4px}
 .rec-cover-row::-webkit-scrollbar{display:none}
-#rec-list .rec-cover-row .rec-trigger.rec-entry{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;color:var(--ink);font:inherit;background:transparent;border:0;border-radius:6px;min-width:0;margin:0;padding:0 3px 2px;text-align:center;cursor:pointer;min-height:125px;height:auto}
-#rec-list .rec-cover-row .rec-trigger.rec-entry:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
-#rec-list .rec-cover-row .rec-trigger.rec-entry[aria-expanded="true"] .item-label{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+:is(#rec-list .rec-cover-row,#branch-list) .rec-trigger.rec-entry{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;color:var(--ink);font:inherit;background:transparent;border:0;border-radius:6px;min-width:0;margin:0;padding:0 3px 2px;text-align:center;cursor:pointer;min-height:125px;height:auto}
+:is(#rec-list .rec-cover-row,#branch-list) .rec-trigger.rec-entry:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+:is(#rec-list .rec-cover-row,#branch-list) .rec-trigger.rec-entry[aria-expanded="true"] .item-label{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .rec-list .rec-cover-row .rec-trigger .item-label{white-space:normal;width:100%;height:2.56em;font-size:.76rem;font-weight:650;line-height:1.28;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .rec-cover{display:flex;justify-content:center;align-items:flex-end;width:100%;height:clamp(108px,31vw,126px);flex:none;background:transparent}
 .rec-cover img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
@@ -59,8 +59,16 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 .rec-cover-placeholder::before{content:"";display:block;width:24px;height:24px;opacity:.36;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2363596e' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14'/%3E%3C/svg%3E")}
 
 .rec-cover-row .rec-trigger::after{content:none}
+
+#branch-picks{isolation:isolate;background:var(--suite-page,#f5f5f7)}
+#branch-picks #branch-list{padding:3px 0 6px;margin:2px 0 4px;list-style:none}
+#branch-picks #branch-list[hidden],#branch-book-detail[hidden]{display:none}
+#branch-list .branch-cover-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;scroll-snap-align:start}
+#branch-list .rec-trigger{width:100%;scroll-snap-align:none}
+#branch-list .branch-cover-availability{display:flex;justify-content:center;align-items:center;min-height:34px;align-self:center;white-space:nowrap;font-size:.75rem}
+#branch-book-detail{margin-bottom:5px}
 </style><link rel="stylesheet" href="../ui/design.css?v=1"><main><header class="suite-header"><h1><a href="./" class="home-link suite-brand" aria-label="동네책찾기 첫 화면"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="../week/">이번 주 아이랑</a><a class="plain-nav suite-link" href="./library/">가족 책장</a></nav></header>
-<form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><details id="branch-visit" class="branch-visit" hidden><summary>주소·방문 정보</summary><p id="branch-address" class="sub"></p><div class="loantools"><a id="branch-map" class="plain-nav" target="_blank" rel="noopener noreferrer">네이버지도로 길찾기</a><a id="branch-official" class="plain-nav" target="_blank" rel="noopener noreferrer">공식 도서관 안내</a></div></details><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list"></ul><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><div class="reco-top-controls"><select id="rec-lane-choice" aria-label="추천 분야"></select><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div></div><ul id="rec-list" class="rec-list" data-active-lane="all" aria-live="polite"></ul></section>
+<form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><details id="branch-visit" class="branch-visit" hidden><summary>주소·방문 정보</summary><p id="branch-address" class="sub"></p><div class="loantools"><a id="branch-map" class="plain-nav" target="_blank" rel="noopener noreferrer">네이버지도로 길찾기</a><a id="branch-official" class="plain-nav" target="_blank" rel="noopener noreferrer">공식 도서관 안내</a></div></details><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list" class="rec-cover-row" aria-labelledby="branch-title" hidden></ul><div id="branch-book-detail" class="rec-drawer" hidden></div><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><div class="reco-top-controls"><select id="rec-lane-choice" aria-label="추천 분야"></select><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div></div><ul id="rec-list" class="rec-list" data-active-lane="all" aria-live="polite"></ul></section>
 <details id="known-admin"><summary>숨긴 추천</summary><ul id="known-list"></ul></details><div id="rec-feedback" class="rec-feedback" hidden><p id="known-status" role="status"></p><div id="feedback-action"></div></div><button id="book-back" type="button" class="quiet-action" hidden>‹ 이전 화면</button><p class="sub" id="status" role="status"></p><div id="results"></div></main>
 <script type="module">
 import {familyEnabled,createFamilyClient} from "../week/family-sync.mjs?v=books-1";
@@ -195,9 +203,18 @@ const recommendationCoverObserver=typeof IntersectionObserver==='function'?new I
  drainRecommendationCovers();
 },{threshold:.15}):null;
 
+function recommendationCover(book){
+ const frame=el('span','','rec-cover');frame.setAttribute('aria-hidden','true');frame.recommendationBook=book;
+ frame.append(el('span','표지 없음','rec-cover-placeholder'));
+ if(recommendationCoverObserver)recommendationCoverObserver.observe(frame);
+ else queueMicrotask(()=>{recommendationCoverQueue.push([book,frame]);drainRecommendationCovers()});
+ return frame;
+}
+
 function renderRecommendations(){
  const seenHistory=Array.isArray(pastReco)?pastReco:[],list=$('rec-list');
- recommendationCoverObserver?.disconnect();recommendationCoverQueue.length=0;list.replaceChildren();
+ for(const frame of list.querySelectorAll('.rec-cover'))recommendationCoverObserver?.unobserve(frame);
+ list.replaceChildren();
  const byLane=pickRecommendationBatch(recoPools.map(pool=>pool.filter(b=>!recommendationHidden(b))),seenHistory,9);
  const recKey=b=>b.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
  pastReco=[byLane.map(items=>items.slice(0,3).map(recKey)),...seenHistory].slice(0,3);
@@ -221,11 +238,8 @@ function renderRecommendations(){
    const tile=el('button','','rec-entry rec-trigger');tile.type='button';
    tile.setAttribute('aria-label',b.title+' 추천 이유');
    tile.setAttribute('aria-expanded','false');tile.setAttribute('aria-controls',detail.id);
-   const frame=el('span','','rec-cover');frame.setAttribute('aria-hidden','true');frame.recommendationBook=b;
-   frame.append(el('span','표지 없음','rec-cover-placeholder'));
+   const frame=recommendationCover(b);
    tile.append(frame,el('span',b.title,'item-label'));tagRecommendationRow(tile,b);
-   if(recommendationCoverObserver)recommendationCoverObserver.observe(frame);
-   else queueMicrotask(()=>{recommendationCoverQueue.push([b,frame]);drainRecommendationCovers()});
    function close(){tile.setAttribute('aria-expanded','false');detail.hidden=true;detail.replaceChildren();openDrawer=null;}
    tile.onclick=()=>{
     const wasOpen=tile.getAttribute('aria-expanded')==='true';openDrawer?.();
@@ -653,7 +667,8 @@ const apiRoot='https://nearby-books.jeongbeomlee.chatgpt.site';
 const params=new URLSearchParams(location.search);
 let branchSlug=params.get('library')||'';
 const branchSelect=$('branch-choice'), branchPane=$('branch-picks'), branchPrograms=$('branch-programs');
-const branchStatus=$('branch-status'), branchResults=$('branch-list');
+const branchStatus=$('branch-status'), branchResults=$('branch-list'), branchDetail=$('branch-book-detail');
+let closeBranchDetail=null;
 let branchControl=null,branchWork=null;
 const collectionUrl='https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json';
 let discoveryFeed=null;
@@ -691,7 +706,9 @@ function branchSetup(){
  $('branch-title').textContent=branch?branch.name+'에서 빌릴 책':'';
  const weekNav=document.querySelector('.suite-link--week');
  if(weekNav&&params.get('from')==='week')weekNav.href=weekLink('',true);
- branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';branchResults.replaceChildren();
+ branchControl?.abort();branchControl=null;const button=$('check-picks');button.disabled=false;setBranchButton('추천 확인','대출 가능한 추천책 확인');branchStatus.textContent='';closeBranchDetail?.();
+ for(const frame of branchResults.querySelectorAll('.rec-cover'))recommendationCoverObserver?.unobserve(frame);
+ branchResults.replaceChildren();branchResults.hidden=true;branchResults.scrollLeft=0;
  renderFresh(branchSlug);
  branchWork=branch?{picks:branchCandidates(branchSlug),next:0,target:0,seen:new Set(),errors:0}:null;
  if(branch){
@@ -715,6 +732,39 @@ function compactBranchRow(book,availability=null){
  info.querySelector('.known-actions')?.prepend(search);
  tagRecommendationRow(row,book);row.append(info);
  if(availability)row.append(availability);
+ return row;
+}
+function branchCoverCard(book,availability,work){
+ const row=el('li','','branch-cover-card');
+ tagRecommendationRow(row,book);
+ const tile=el('button','','rec-entry rec-trigger');tile.type='button';
+ tile.setAttribute('aria-label',book.title+' 추천 이유');
+ tile.setAttribute('aria-controls',branchDetail.id);
+ tile.setAttribute('aria-expanded','false');
+ const frame=recommendationCover(book);
+ tile.append(frame,el('span',book.title,'item-label'));
+ function close(){
+  tile.setAttribute('aria-expanded','false');branchDetail.hidden=true;branchDetail.replaceChildren();closeBranchDetail=null;
+ }
+ tile.onclick=()=>{
+  const wasOpen=tile.getAttribute('aria-expanded')==='true';closeBranchDetail?.();
+  if(wasOpen)return;
+  tile.setAttribute('aria-expanded','true');
+  branchDetail.replaceChildren(el('h3',book.title,'rec-drawer-title'),recommendationBody(book,true));
+  branchDetail.hidden=false;closeBranchDetail=close;
+ };
+ row.refillRecommendation=()=>{
+  const focused=row.contains(document.activeElement)||tile.getAttribute('aria-expanded')==='true'&&branchDetail.contains(document.activeElement);
+  const next=row.nextElementSibling||row.previousElementSibling;
+  if(tile.getAttribute('aria-expanded')==='true')close();
+  recommendationCoverObserver?.unobserve(frame);
+  refillBranchRow(row,work);
+  if(focused)(next?.querySelector('button')||$('check-picks')).focus({preventScroll:true});
+ };
+ availability.classList.add('branch-cover-availability');
+ // The tile carries the recommendation identity so the existing hide/save flow can find it.
+ tagRecommendationRow(tile,book);tile.refillRecommendation=row.refillRecommendation;
+ row.append(tile,availability);
  return row;
 }
 function setBranchButton(short,accessible){
@@ -781,7 +831,7 @@ function refillBranchRow(row,work){
  if(!$('check-picks').disabled&&work.next<work.picks.length)checkBranchPicks(null,true);
 }
 function writeBranchStatus(work,running){
- const count=branchResults.children.length;
+ const count=branchResults.children.length;branchResults.hidden=!count;
  const lead=count?'대출 가능 '+count+'권':running?'대출 가능 여부 확인 중':'이번까지 확인한 후보에서 대출 가능한 책을 찾지 못했어요.';
  const fresh=normalizeDiscoveries(discoveryFeed,branchSlug).length;
  branchStatus.textContent=lead+' · 후보 '+work.next+'/'+work.picks.length+'권'+(fresh?' · 신착 누적 '+fresh+'권':'')+(work.errors?' · 일부 조회 실패':'')+(running?' · 더 확인 중':'');
@@ -808,8 +858,8 @@ async function checkBranchPicks(_event,refill=false){
    if(!hit||signal.aborted||work.seen.has(book.title)||recommendationHidden(book))continue;
    work.seen.add(book.title);
    const a=directLinkFor(hit,slug);
-   const row=compactBranchRow({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet'));
-   row.refillRecommendation=()=>refillBranchRow(row,work);branchResults.append(row);
+   const row=branchCoverCard({...book,isbn:hit.isbn||book.isbn},a||el('span','대출 가능','quiet'),work);
+   branchResults.append(row);
   }catch{if(!signal.aborted)work.errors++}
   finally {if(!signal.aborted)status(true)}
  }});
