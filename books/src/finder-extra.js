@@ -237,3 +237,5 @@ recoLaneChoice.onchange=()=>$('rec-list').dataset.activeLane=recoLaneChoice.valu
 branchSetup();setUpKnown();showBookView(bookView);
 
 discoveryReady.then(()=>{if(branchSlug)renderFresh(branchSlug)});
+
+if(finderFamilyClient)finderFamilyClient.readBooks().then(snapshot=>{if(!snapshot.connected)return;rememberShared(snapshot);if(!$('chips').hidden)renderRecommendations()}).catch(()=>{});
