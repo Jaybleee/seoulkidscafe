@@ -1,3 +1,4 @@
+import {topics,cleanYears,cleanDistrict,rankPrograms,yearOf} from "./recommend.mjs";
 import {combineFeeds} from "./feed.mjs?v=2";
 import {placesExtra,snapshot} from "./config.mjs";
 import {mountMap} from "./map.mjs?v=mobile-3";
@@ -9,6 +10,20 @@ const F=read(FAVORITES_KEY), E=read("kidsWeekEventFavorites");
 const save=(k,set)=>{try{localStorage.setItem(k,JSON.stringify([...set]));return true}catch{return false}};
 let places=[...placesExtra], loaded=false,failed=0,kind="전체",q="",only=false,tab="",pick="",map=null,mapEpoch=0,timer,listLimit=12,savedMode="장소",eventMode="",eventLimit=8;
 let programData={sources:{},events:[]},programReady=false;
+const prefKey="kidsWeekRecommendation";
+function readPref(){
+ try {const p=JSON.parse(localStorage.getItem(prefKey)||"{}");return {birth:cleanYears(p.birth),district:cleanDistrict(p.district)}}catch{return {birth:[],district:""}}
+}
+let pref=readPref(), here=null, chosenTopic="전체", programQuery="", programSort="추천", eligibleOnly=false;
+function persistPref(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}catch{/* Use in-memory preference when unavailable. */}}
+function applyPreset(){
+ const parts=location.hash.slice(1).split("?");if(parts[0]!=="week"||!parts[1])return;
+ const qp=new URLSearchParams(parts[1]);
+ if(qp.has("birth"))pref.birth=cleanYears(qp.get("birth").split(","));
+ if(qp.has("district"))pref.district=cleanDistrict(qp.get("district"));
+ if(qp.has("birth")||qp.has("district")){persistPref();history.replaceState(history.state,"","#week")}
+}
+
 const find=id=>places.find(x=>x.id===id);
 const allEvents=()=>programData.sources.dongjak?programData.events:[...snapshot.events,...programData.events];
 const upcoming=()=>availableEvents(allEvents());
@@ -20,13 +35,24 @@ const msg=s=>{toast.textContent=s;clearTimeout(timer);timer=setTimeout(()=>toast
 const time=new Intl.DateTimeFormat("ko-KR",{month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Seoul"});
 function goto(hash){if(location.hash!=="#"+hash)location.hash=hash;else render();scrollTo(0,0)}
 const dayFmt=new Intl.DateTimeFormat("ko-KR",{month:"long",day:"numeric",weekday:"short",timeZone:"Asia/Seoul"});
+const yearDayFmt=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"short",day:"numeric",timeZone:"Asia/Seoul"});
 const endTime=new Intl.DateTimeFormat("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Seoul"});
 function eventWhen(e){
  const a=new Date(e.start),b=new Date(e.end),da=dayFmt.format(a),db=dayFmt.format(b);
- return da!==db?da+" ~ "+db+" · 회차는 원문 확인":e.allDay?da:time.format(a)+(e.start===e.end?"":"–"+endTime.format(b));
+ const crossYear=yearOf(a)!==yearOf(b);
+ return crossYear||da!==db?(crossYear?yearDayFmt.format(a)+" ~ "+yearDayFmt.format(b):da+" ~ "+db)+" · 회차는 원문 확인":e.allDay?da:time.format(a)+(e.start===e.end?"":"–"+endTime.format(b));
 }
 const asOf=e=>programData.sources[e.provider]?.checked||snapshot.checked;
-function eventCard(e){const p=find(e.place);return '<article class="card"><div><span class="badge">공식 공지 · '+asOf(e)+' 확인</span><h3><button class="title" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3><p class="meta">'+esc([p?.name||e.venue,e.audience].filter(Boolean).join(" · "))+'</p><p class="when">'+esc(eventWhen(e))+'</p></div>'+fav(e.id,e.title,E,"esave")+'</article>'}
+function eventCard(e,rank=null){
+ const p=find(e.place);
+ let hints="";
+ if(rank){
+  const age=!rank.fit.length?"":rank.yes===rank.fit.length?(rank.fit.length>1?"두 아이 대상":"대상 연령 맞음"):rank.yes?"한 아이 대상":rank.possible?"연령 확인 필요":"대상 연령 다름";
+  const distance=rank.km!==null?(rank.km<1?Math.round(rank.km*1000)+"m":rank.km.toFixed(1)+"km")+" · 직선거리":rank.local?p?.district:"";
+  hints='<p class="event-tags">'+[...rank.tags,age,distance].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join("")+'</p>';
+ }
+ return '<article class="card"><div><h3><button class="title" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3><p class="meta">'+esc([p?.name||e.venue,e.audience].filter(Boolean).join(" · "))+'</p><p class="when">'+esc(eventWhen(e))+'</p>'+hints+'</div>'+fav(e.id,e.title,E,"esave")+'</article>';
+}
 function programSection(p){
  const events=upcoming().filter(e=>e.place===p.id),src=coverage(p);
  const title='<h3 class="program-heading">이 장소의 프로그램</h3>';
@@ -37,13 +63,34 @@ function placeLinks(p){return '<div class="links">'+link(p.register,p.kind==="�
 function destination(p){return '<div class="links">'+link(naverLink(p),"네이버지도")+'</div>'}
 function placeBox(p){return '<article class="place"><div class="between"><div><span class="badge">'+esc([p.kind,p.district].filter(Boolean).join(" · "))+'</span><h2>'+esc(p.name)+'</h2></div>'+fav(p.id,p.name)+'</div><p class="meta">'+esc(p.address||"공식 안내에서 위치 확인")+'</p>'+(p.info?'<p class="meta">'+esc(p.info)+'</p>':'')+(p.hours?'<p class="meta">운영 · '+esc(p.hours)+'</p>':'')+destination(p)+placeLinks(p)+(tab!=="map"?'<div class="links"><button class="quiet" data-jump="'+esc(p.id)+'">지도에서 보기</button></div>':'')+programSection(p)+'</article>'}
 function empty(t){return '<div class="empty">'+t+'</div>'}
+const seoulDistricts=["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"];
+const option=(value,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(value)+'</option>';
+function rankingSettings(){
+ const label=[pref.birth.map(x=>String(x).slice(0,4)).join("·")+(pref.birth.length?"년생":""),here?"현재 위치":pref.district].filter(Boolean).join(" · ");
+ return '<details id="rank-settings"><summary>추천 기준'+(label?' <small>'+esc(label)+'</small>':' 설정')+'</summary><form id="prefs-form"><label>아이 출생연도(월 선택 입력)<input name="birth" inputmode="text" placeholder="예: 2022-05, 2025" value="'+esc(pref.birth.join(", "))+'"></label><label>가까운 자치구<select name="district">'+['',...seoulDistricts].map(x=>x?option(x,pref.district):'<option value="">선택 안 함</option>').join("")+'</select></label><div class="rank-actions"><button type="button" class="quiet" data-getlocation>'+(here?'현재 위치 해제':'현재 위치 사용')+'</button><button class="quiet" type="submit">적용</button></div><p class="note">출생연도·월과 자치구는 이 브라우저에만 저장해요. 현재 위치는 저장하지 않아요. 나이 기준이 모호한 공지는 원문 확인이 필요해요.</p></form></details>';
+}
+function programResults(){
+ if(!programReady)return {count:"불러오는 중…",html:empty("공식 프로그램을 불러오는 중이에요.")};
+ const ev=allEvents().filter(e=>eventMode!=="관심 기관"||F.has(e.place));
+ const ranked=rankPrograms(ev,places,{...pref,here,topic:chosenTopic,query:programQuery,sort:programSort,eligible:eligibleOnly});
+ const html=ranked.length?'<div class="cards">'+ranked.slice(0,eventLimit).map(r=>eventCard(r.e,r)).join("")+'</div>'+
+ (ranked.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty("조건에 맞는 프로그램이 없어요.");
+ return {count:ranked.length+"개",html};
+}
+function updateProgramResults(){
+ const list=document.querySelector("#week-results");if(!list)return;
+ const result=programResults();
+ document.querySelector("#week-count").textContent=result.count;list.innerHTML=result.html;
+}
 function week(){
- const ps=places.filter(p=>F.has(p.id)),mode=eventMode||(ps.length?"관심 기관":"전체"),ev=upcoming().filter(e=>mode==="전체"||F.has(e.place));
- return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span>'+(programReady?ev.length+'개':'불러오는 중…')+'</span></div><div class="row program-filters" role="group" aria-label="프로그램 범위">'+["전체","관심 기관"].map(x=>chip("eventfilter",x,mode===x)).join("")+'</div>'+
- (!programReady?empty("공식 프로그램을 불러오는 중이에요.") : ev.length?'<div class="cards">'+ev.slice(0,eventLimit).map(eventCard).join("")+'</div>'+(ev.length>eventLimit?'<button class="quiet event-more" data-eventmore>프로그램 더 보기</button>':''):empty(ps.length?"저장한 기관에서 확인된 새 일정이 없어요.":"관심 기관을 저장하면 여기에 일정이 모여요."))+
- '</section><section class="section"><div class="secthead"><h2>관심 기관</h2><span>'+ps.length+'곳</span></div>'+
+ const ps=places.filter(p=>F.has(p.id)),result=programResults();
+ return '<h1 class="visually-hidden">이번 주</h1><section class="section"><div class="secthead"><h2>다가오는 프로그램</h2><span id="week-count" role="status">'+result.count+'</span></div>'+
+ '<div class="program-toolbar"><input type="search" class="searchfield" id="program-query" aria-label="프로그램 키워드 검색" placeholder="예: 그림책, 만들기" value="'+esc(programQuery)+'"><select id="program-sort" aria-label="프로그램 정렬">'+["추천","가까운 날짜","가까운 장소"].map(x=>option(x,programSort)).join("")+'</select></div>'+
+ '<div class="program-topics" role="group" aria-label="프로그램 키워드">'+topics.map(x=>chip("topic",x,chosenTopic===x)).join("")+'</div>'+
+ '<div class="program-ranking">'+rankingSettings()+'<div class="program-picks" role="group" aria-label="추천 필터">'+chip("eventfilter","관심 기관",eventMode==="관심 기관")+(pref.birth.length?chip("eligible","연령 맞는 것만",eligibleOnly):"")+'</div></div>'+
+ '<div id="week-results">'+result.html+'</div></section><section class="section"><div class="secthead"><h2>관심 기관</h2><span>'+ps.length+'곳</span></div>'+
  (ps.length?ps.map(placeBox).join(""):'<div class="links"><button class="quiet" data-openmap>지도에서 찾기</button><button class="quiet" data-jump="library-dongjak-english-maru">동작영어마루도서관</button></div>')+
- '<p class="note">연결된 공식 목록 기준입니다. 최신 접수는 공식 사이트에서 확인해 주세요.</p></section>';
+ '<p class="note">연결된 공식 목록 기준입니다. 연령과 접수 상태는 신청 전에 원문에서 확인해 주세요.</p></section>';
 }
 function saved(){
  const ps=places.filter(p=>F.has(p.id)),ev=allEvents().filter(e=>E.has(e.id)),isPlace=savedMode==="장소";
@@ -109,7 +156,7 @@ async function mapPage(){
   map=m;host.hidden=false;status.textContent="";map.refresh();showMapList();focusPlace(find(pick));
  }catch(err){fallback(err)}
 }
-function render(){root.classList.remove("has-selection");const wanted=location.hash.slice(1);tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;map?.destroy();map=null;document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
+function render(){applyPreset();root.classList.remove("has-selection");const wanted=location.hash.slice(1);tab=["week","map","saved"].includes(wanted)?wanted:"week";root.dataset.view=tab;mapEpoch++;map?.destroy();map=null;document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(tab==="map") mapPage();else root.innerHTML=tab==="saved"?saved():week();if(loaded&&failed)root.insertAdjacentHTML("beforeend",'<p class="note">일부 기관 목록을 불러오지 못했습니다. 나머지는 계속 이용할 수 있어요.</p>')}
 function reselect(id){pick=id;q="";kind="전체";only=false;if(dlg.open)dlg.close();goto("map")}
 function eventDialog(ev){const p=find(ev.place);showDialog('<div class="between"><div><h2 id="dialogtitle">'+esc(ev.title)+'</h2><p class="meta">'+esc(p?.name||ev.venue)+'</p></div><button class="close" data-close aria-label="닫기">×</button></div><p class="when">'+esc(eventWhen(ev))+'</p><p>'+esc(ev.audience)+'</p><p class="note">공지 확인: '+asOf(ev)+' · 최신 접수 상태는 원문에서 확인해 주세요.</p><a class="cta" href="'+esc(ev.source)+'" target="_blank" rel="noopener">공식 접수 확인</a>'+ (p?'<div class="links"><button class="quiet" data-jump="'+esc(ev.place)+'">지도에서 기관 보기</button></div>':''))}
 document.addEventListener("click",e=>{const d=e.target.closest("button")?.dataset;if(!d)return;
@@ -118,8 +165,15 @@ document.addEventListener("click",e=>{const d=e.target.closest("button")?.datase
    for(const b of document.querySelectorAll("[data-fav]"))if(b.dataset.fav===key){b.setAttribute("aria-pressed",String(!was));b.textContent=was?"♡":"♥"}
   }else render()}
  else if(d.kind||"only" in d){if(d.kind)kind=d.kind;else only=!only;listLimit=12;document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)));document.querySelector("[data-only]").setAttribute("aria-pressed",String(only));clearPlace();showMapList(true,{fit:only||"only" in d})}
- else if(d.eventfilter){eventMode=d.eventfilter;eventLimit=8;render()}
- else if("eventmore" in d){eventLimit+=12;render()}
+ else if(d.eventfilter){eventMode=eventMode===d.eventfilter?"":d.eventfilter;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(Boolean(eventMode)));updateProgramResults()}
+ else if(d.topic){chosenTopic=d.topic;eventLimit=8;document.querySelectorAll("[data-topic]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.topic===chosenTopic)));updateProgramResults()}
+ else if("eligible" in d){eligibleOnly=!eligibleOnly;eventLimit=8;e.target.closest("button").setAttribute("aria-pressed",String(eligibleOnly));updateProgramResults()}
+ else if("getlocation" in d){
+  if(here){here=null;render();return}
+  if(!navigator.geolocation){msg("이 브라우저에서는 현재 위치를 쓸 수 없어요. 자치구를 선택해 주세요.");return}
+  navigator.geolocation.getCurrentPosition(pos=>{here={lat:pos.coords.latitude,lng:pos.coords.longitude};eventLimit=8;if(tab==="week")render()},()=>msg("현재 위치를 확인할 수 없어요. 자치구를 선택해 주세요."),{maximumAge:300000,timeout:10000});
+ }
+ else if("eventmore" in d){eventLimit+=12;updateProgramResults()}
  else if(d.savedtab){savedMode=d.savedtab;render()}
  else if(d.select){document.querySelector("#query").blur();focusPlace(find(d.select),{fromSearch:true})}
  else if(d.placeDetail){const p=find(d.placeDetail);if(p)placeDialog(p)}
@@ -130,6 +184,16 @@ document.addEventListener("click",e=>{const d=e.target.closest("button")?.datase
  else if("openmap" in d)goto("map");
  else if(d.event){const item=allEvents().find(x=>x.id===d.event);if(item)eventDialog(item)}
  else if("close" in d)dlg.close()});
+document.addEventListener("input",e=>{if(e.target.id==="program-query"){programQuery=e.target.value;eventLimit=8;updateProgramResults()}});
+document.addEventListener("change",e=>{if(e.target.id==="program-sort"){programSort=e.target.value;eventLimit=8;updateProgramResults()}});
+document.addEventListener("submit",e=>{
+ if(e.target.id!=="prefs-form")return;
+ e.preventDefault();
+ const f=new FormData(e.target);
+ pref={birth:cleanYears(String(f.get("birth")).split(/[ ,·]+/)),district:cleanDistrict(f.get("district"))};
+ persistPref();if(!pref.birth.length)eligibleOnly=false;
+ eventLimit=8;render();
+});
 window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 window.addEventListener("storage",ev=>{if(ev.key===FAVORITES_KEY){F.clear();for(const id of read(FAVORITES_KEY))F.add(id);if(tab==="map"){if(only&&pick&&!F.has(pick))clearPlace();showMapList(only);focusPlace(find(pick),{pan:false})}else render()}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
@@ -142,10 +206,10 @@ const seed=fetchJson("./programs.json?v=2").catch(()=>null);
 const published=location.hostname==="jaybleee.github.io"?fetchJson("https://raw.githubusercontent.com/Jaybleee/seoulkidscafe/program-feed/week/programs.json",3500).catch(()=>null):Promise.resolve(null);
 function refreshPrograms(data){
  programReady=true;programData=data;
- if(tab==="map"){if(!dlg.open)focusPlace(find(pick),{pan:false})}else if(!dlg.open)render();
+ if(tab==="map"){if(!dlg.open)focusPlace(find(pick),{pan:false})}else if(tab==="week"&&!dlg.open)updateProgramResults();else if(!dlg.open)render();
 }
 seed.then(data=>refreshPrograms(combineFeeds(data,null)));
 Promise.all([seed,published]).then(([local,remote])=>{if(remote)refreshPrograms(combineFeeds(local,remote))});
 const all=await promises;
 for(const res of all){if(res.status==="fulfilled")places.push(...res.value);else failed++}loaded=true;
-if(tab==="map"){showMapList();focusPlace(find(pick))}else if(!dlg.open)render();
+if(tab==="map"){showMapList();focusPlace(find(pick))}else if(tab==="week"&&!dlg.open){if(F.size)render();else updateProgramResults()}else if(!dlg.open)render();
