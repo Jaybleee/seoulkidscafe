@@ -32,3 +32,22 @@ body:has(main.has-selection) #toast{bottom:calc(271px + env(safe-area-inset-bott
 .map-searchbar .chip::before{content:"♡";margin-right:3px}
 .map-searchbar .chip[aria-pressed=true]::before{content:"♥"}
 .saved-map{margin-bottom:2px;color:var(--green)}
+
+/* Start on the content instead of repeating the active tab name. */
+.shell:has(main[data-view="week"],main[data-view="saved"]) header{height:49px}
+.shell:has(main[data-view="week"],main[data-view="saved"]) .brand{font-size:17px}
+.shell:has(main[data-view="week"],main[data-view="saved"]) .logo{width:28px;height:28px;font-size:20px}
+main:is([data-view="week"],[data-view="saved"]){padding-top:12px}
+main:is([data-view="week"],[data-view="saved"]) .section{margin-top:14px}
+main[data-view="week"] .section:first-of-type{margin-top:0}
+main[data-view="week"] .secthead{margin-bottom:6px;align-items:center}
+main[data-view="week"] .secthead h2{font-size:17px}
+main:is([data-view="week"],[data-view="saved"]) .empty{padding:10px 12px;font-size:14px}
+main:is([data-view="week"],[data-view="saved"]) .place{margin-top:8px;padding:11px 12px}
+main:is([data-view="week"],[data-view="saved"]) .place h2{font-size:17px}
+.saved-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
+.saved-toolbar .row{margin:0;gap:5px}
+.saved-toolbar .chip,.saved-toolbar .quiet{min-height:44px;font-size:13px}
+.saved-toolbar .saved-map{margin:0}
+main[data-view="saved"] .saved-content{margin-top:8px}
+main[data-view="saved"] .saved-content>.place:first-child{margin-top:0}
