@@ -116,19 +116,47 @@ box-shadow:inset 6px 0 0 #442719,inset -6px 0 0 #442719,inset 0 6px 0 #4e3021,in
 .family-shelf .book-bottom-nav{background:var(--suite-sheet);box-shadow:0 -4px 15px #532a120a}
 .family-shelf .book-bottom-nav a[aria-current=page]{background:var(--suite-accent-soft);color:var(--green)}
 .family-shelf .owned-shelves .display-book:focus-visible{outline-color:#fff3dd}
-</style><body><main>
-<header class="suite-header"><h1><span class="suite-brand"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>가족 책장</span></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="../../week/">이번 주 아이랑</a></nav></header>
-<nav class="tabs" role="tablist" aria-label="가족 책장 메뉴"><button id="t-family" role="tab" aria-controls="panel">가족 연결</button><button id="t-log" role="tab" aria-controls="panel">독서록</button><button id="t-shelf" role="tab" aria-controls="panel">소장 도서</button></nav>
+
+.family-shelf .owned-shelves{--bay:191px;--shelf-ledge:43px;background:
+ repeating-linear-gradient(to bottom,transparent 0 calc(var(--bay) - var(--shelf-ledge)),#b58a5752 calc(var(--bay) - var(--shelf-ledge)) calc(var(--bay) - var(--shelf-ledge) + 1px),transparent calc(var(--bay) - var(--shelf-ledge) + 1px) calc(var(--bay) - 6px),#24140f5e calc(var(--bay) - 6px) var(--bay)) 0 6px,
+ repeating-linear-gradient(to bottom,#8c6d59 0,#ab8466 18px,#c6a78b calc(var(--bay) - var(--shelf-ledge)),#ad7f52 calc(var(--bay) - var(--shelf-ledge) + 1px),#66412d calc(var(--bay) - var(--shelf-ledge) + 4px),#492b1e calc(var(--bay) - 8px),#684431 calc(var(--bay) - 6px),#42291e var(--bay)) 0 6px;background-color:var(--wood)}
+@media(min-width:660px){.family-shelf .owned-shelves{--bay:208px}}
+.family-shelf .owned-shelves .display-book{grid-template-rows:minmax(0,1fr) 37px;row-gap:0;padding-bottom:5px}
+.display-meta{display:grid;grid-template-rows:17px 17px;width:100%;min-width:0;text-align:center}
+.display-meta .shelf-caption{line-height:17px}
+.display-status{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-size:.65rem;line-height:15px;color:#ffe8d1}
+.display-status .status-label{display:inline-flex;align-items:center;gap:3px}
+.status-label::before{content:'';width:5px;height:5px;border-radius:50%;background:#e4cbad}
+.status-label[data-stage="reading"]::before{background:#a9d9ef}
+.status-label[data-stage="done"]::before{background:#b8d9a8}
+.display-status .owned-plaque{background:#f1d09c;color:#3d2717;font-weight:750;border-radius:3px;padding:0 3px;line-height:13px}
+
+ .family-shelf .reading-tabs[hidden]{display:none}
+ .family-shelf .reading-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .family-shelf .reading-tabs button{padding-inline:2px;white-space:nowrap;font-size:clamp(.67rem,3vw,.82rem)}
+ .family-shelf .ownership-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+ .family-shelf .ownership-tools .count{color:var(--dim);font-size:.77rem;font-variant-numeric:tabular-nums}
+ .family-shelf .ownership-tools button[aria-pressed=true]{background:#f2ddbf;color:#573514;border-color:#b18252}
+ .family-shelf #family-settings{min-height:34px;white-space:nowrap}
+ .family-shelf .family-help{margin:2px 0 6px}
+ </style><body><main>
+<header class="suite-header"><h1><span class="suite-brand"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>가족 책장</span></h1><nav class="navlinks suite-tools" aria-label="가족 및 다른 서비스"><button id="family-settings" type="button">가족 설정</button><a class="plain-nav suite-link suite-link--week" href="../../week/">이번 주 아이랑</a></nav></header>
+<nav class="tabs reading-tabs" role="tablist" aria-label="독서 상태">
+ <button id="t-all" role="tab" aria-controls="panel" type="button">전체</button>
+ <button id="t-want" role="tab" aria-controls="panel" type="button">읽고 싶어요</button>
+ <button id="t-reading" role="tab" aria-controls="panel" type="button">읽는 중</button>
+ <button id="t-done" role="tab" aria-controls="panel" type="button">완독</button>
+ </nav>
 <section id="panel" class="panel" role="tabpanel"></section><p id="msg" class="notice" role="status"></p><footer class="sub">가족 연결 중에는 독서록·소장 도서·메모가 공유됩니다.<div class="backup"><button id="export-records" type="button">기록 내보내기</button><button id="import-records" type="button">기록 가져오기</button><input id="record-file" type="file" accept=".json,application/json" tabindex="-1" aria-label="독서기록 파일"></div>
 </footer>
 <dialog id="owned-view" class="owned-detail" aria-labelledby="owned-title"></dialog><dialog id="edit" aria-labelledby="editorTitle"><div class="toolbar"><h2 id="editorTitle">책 기록</h2><button id="cancel" type="button">닫기</button></div><form id="bookform"><p id="editor-sharing" class="sub" hidden>이 기록은 연결된 가족 기기에 보여요.</p><label>제목 <input id="title" maxlength="180" required></label><label>저자 <input id="author" maxlength="100"></label><label>ISBN <input id="isbn" maxlength="13" inputmode="numeric" pattern="[0-9]{10}|[0-9]{13}"></label><label>독서 상태 <select id="stage"><option value="want">읽고 싶어요</option><option value="reading">읽는 중</option><option value="done">완독</option></select></label><label>완독일 <input type="date" id="finish"></label><label>메모 <textarea id="note" rows="3" maxlength="3000"></textarea></label><label><input style="width:auto" id="owned" type="checkbox"> 소장 도서에 표시</label><button class="primary" type="submit">저장</button></form></dialog></main><nav class="book-bottom-nav" aria-label="주 메뉴"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><span>동네책찾기</span></a><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20h17M5.5 4.5h4v15.5h-4zm4 2h4v13.5h-4zm4 2 4-1 3 12.5h-4z"/></svg><span>가족 책장</span></a></nav>
 <script type="module">
 import {familyEnabled,createFamilyClient} from "../../week/family-sync.mjs?v=books-1";
 const shelfFamilyClient=familyEnabled?createFamilyClient():null;
-const $=id=>document.getElementById(id), keys=['family','log','shelf'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
+const $=id=>document.getElementById(id), keys=['all','want','reading','done'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
 let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
-const pane=$('panel'), dlg=$('edit');let current='family',filter='all',editing=null,shelfQuery='',shelfSort='recent',editFamily=null;
-const shelfParams=new URLSearchParams(location.search||'');if(shelfParams.get('tab')==='shelf')current='shelf';
+const pane=$('panel'), dlg=$('edit');let current='log',filter='all',ownedOnly=false,editing=null,shelfQuery='',shelfSort='recent',editFamily=null;
+const shelfParams=new URLSearchParams(location.search||'');if(shelfParams.get('tab')==='shelf')ownedOnly=true;
 const stageFromLink=shelfParams.get('stage');if(Object.hasOwn(stages,stageFromLink)){current='log';filter=stageFromLink}
 const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
 function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
@@ -136,8 +164,9 @@ function button(s,f,c){const b=el('button',s,c);b.type='button';b.onclick=f;retu
 function anchor(s,h){const a=el('a',s,'button');a.href=h;return a}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(db));return true}catch{$('msg').textContent='이 브라우저에서 저장이 막혀 있어요.';return false}}
 function day(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function change(k){current=k;filter='all';render()}
-keys.forEach((k,i)=>{const t=$('t-'+k);t.onclick=()=>change(k);t.onkeydown=e=>{let n=e.key==='ArrowRight'?(i+1)%keys.length:e.key==='ArrowLeft'?(i+keys.length-1)%keys.length:e.key==='Home'?0:e.key==='End'?keys.length-1:-1;if(n>=0){e.preventDefault();change(keys[n]);$('t-'+keys[n]).focus()}}});
+function change(k){current=k;render()}
+$('family-settings').onclick=()=>change(current==='family'?'log':'family');
+keys.forEach((k,i)=>{const t=$('t-'+k);t.onclick=()=>{filter=k;change('log');t.focus()};t.onkeydown=e=>{let n=e.key==='ArrowRight'?(i+1)%keys.length:e.key==='ArrowLeft'?(i+keys.length-1)%keys.length:e.key==='Home'?0:e.key==='End'?keys.length-1:-1;if(n>=0){e.preventDefault();filter=keys[n];change('log');$('t-'+keys[n]).focus()}}});
 function openBook(book={},owned=false,familyMode=null){editFamily=familyMode;$('editor-sharing').hidden=!familyMode;$('note').maxLength=familyMode?1000:3000;for(const k of ['title','author','isbn'])$(k).readOnly=familyMode==='edit';editing=book.id||null;$('editorTitle').textContent=familyMode==='edit'?'가족 책 기록 수정':familyMode==='add'?'가족 책장에 담기':editing?'책 기록 수정':'책 담기';for(const k of ['title','author','isbn','note'])$(k).value=book[k]||'';$('stage').value=book.stage||'want';$('finish').value=book.finish||'';$('owned').checked=book.owned??owned;$('finish').disabled=$('stage').value!=='done';dlg.showModal();$('title').focus()}
 $('stage').onchange=()=>{$('finish').disabled=$('stage').value!=='done';if(!$('finish').disabled&&!$('finish').value)$('finish').value=day()};
 $('cancel').onclick=()=>dlg.close();
@@ -155,7 +184,7 @@ $('bookform').onsubmit=e=>{e.preventDefault();const title=tidy($('title').value)
  const idx=books.findIndex(b=>b.id===editing), stage=$('stage').value;
  const item={...(idx>=0?books[idx]:{}),id:editing||crypto.randomUUID(),title,author:tidy($('author').value),isbn,stage,finish:stage==='done'?$('finish').value||day():'',note:$('note').value.trim(),owned:$('owned').checked};
  if(idx<0)books.unshift(item);else books[idx]=item;
- if(!save()){if(idx<0)books.shift();return}dlg.close();$('msg').textContent='저장했어요.';if(current==='shelf'&&!item.owned)change('log');else{filter='all';render()}
+ if(!save()){if(idx<0)books.shift();return}dlg.close();$('msg').textContent='저장했어요.';render()
 };
 function shelfTools(list){
  const tools=el('div','','shelf-tools'),search=el('input'),sort=el('select');
@@ -196,25 +225,18 @@ function familyWritesBlocked(){return familyConnection&&(familyPhase==='loading'
 function renderShelfList(list){
  list.replaceChildren();
  const query=tidy(shelfQuery).toLocaleLowerCase('ko');
- const books=activeBooks().filter(b=>(current==='shelf'?b.owned:filter==='all'||b.stage===filter)&&
+ const books=activeBooks().filter(b=>(!ownedOnly||b.owned)&&(filter==='all'||b.stage===filter)&&
    (!query||[b.title,b.author,b.isbn].some(value=>tidy(value).toLocaleLowerCase('ko').includes(query))));
+ const count=$('visible-count');if(count)count.textContent=books.length+'권';
  if(shelfSort==='title')books.sort((a,b)=>a.title.localeCompare(b.title,'ko'));
  if(shelfSort==='done')books.sort((a,b)=>String(b.finish||'').localeCompare(String(a.finish||'')));
  if(!books.length){
   if(query){list.append(el('p','검색에 맞는 책이 없어요.','placeholder'),button('검색 지우기',()=>{shelfQuery='';render();pane.querySelector('input[type="search"]')?.focus()}));return}
-  list.append(el('p',current==='shelf'?'소장한 책을 아직 담지 않았어요.':'표시할 독서 기록이 없어요.','placeholder'),anchor('동네책찾기에서 책 찾기','../'));return;
+  list.append(el('p',ownedOnly?'이 상태에 해당하는 소장 도서가 없어요.':'이 상태에 해당하는 책이 없어요.','placeholder'),anchor('동네책찾기에서 책 찾기','../'));return;
  }
- if(current==='shelf'){
-  const rack=el('div','','owned-shelves');rack.setAttribute('role','group');rack.setAttribute('aria-label','소장 도서 책장, '+books.length+'권');
-  for(const b of books)rack.append(makeDisplayBook(b,list));
-  list.append(rack);return;
- }
- for(const b of books){
-  const box=el('article','','entry');
-  box.append(el('h3',b.title),el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장':''].filter(Boolean).join(' · '),'sub'));
-  if(b.note)box.append(el('p',b.note,'notice'));
-  box.append(bookActions(b,list));list.append(box);
- }
+ const rack=el('div','','owned-shelves');rack.setAttribute('role','group');
+ rack.setAttribute('aria-label',(ownedOnly?'소장 도서':filter==='all'?'전체 도서':stages[filter])+' 책장, '+books.length+'권');
+ for(const b of books)rack.append(makeDisplayBook(b,list));list.append(rack);
 }
 function bookActions(b,list,beforeAction=()=>{}){
  const ct=el('div','','controls'),loan=anchor('빌릴 곳 찾기','../#'+new URLSearchParams({q:/^97[89][0-9]{10}$/.test(b.isbn||'')?b.isbn:b.title}));
@@ -250,30 +272,45 @@ function showFrontCover(slot,b){
  slot.append(img);next();
 }
 function makeDisplayBook(b,list){
- const tile=button('',()=>openOwnedBook(b,list),'display-book'),art=el('span','','display-art'),title=el('span',b.title,'shelf-caption');
- tile.setAttribute('aria-label',b.title+(b.author?', '+b.author:'')+' 상세 보기');tile.setAttribute('aria-haspopup','dialog');tile.title=b.title;
- tile.append(art,title);showFrontCover(art,b);return tile;
+ const tile=button('',()=>openOwnedBook(b,list),'display-book'),art=el('span','','display-art');
+ const meta=el('span','','display-meta'),title=el('span',b.title,'shelf-caption'),badges=el('span','','display-status');
+ const status=el('span',({want:'관심',reading:'읽는 중',done:'완독'})[b.stage]||'관심','status-label');status.dataset.stage=b.stage||'want';
+ badges.append(status);if(b.owned)badges.append(el('span','소장','owned-plaque'));
+ tile.setAttribute('aria-label',[b.title,b.author,stages[b.stage],b.owned?'소장':'미소장','상세 보기'].filter(Boolean).join(', '));
+ tile.setAttribute('aria-haspopup','dialog');tile.title=b.title;
+ meta.append(title,badges);tile.append(art,meta);showFrontCover(art,b);return tile;
 }
 function openOwnedBook(b,list){
  const d=$('owned-view'),head=el('div','','toolbar'),title=el('h2',b.title);
  title.id='owned-title';head.append(title,button('닫기',()=>d.close()));
- d.replaceChildren(head,el('p',[b.author,stages[b.stage],b.finish].filter(Boolean).join(' · '),'sub'));
+ d.replaceChildren(head,el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장 도서':'미소장'].filter(Boolean).join(' · '),'sub'));
  if(b.note)d.append(el('p',b.note,'book-note'));
- d.append(bookActions(b,list,()=>d.close()));d.showModal();
+ const actions=bookActions(b,list,()=>d.close());
+ if(familyState.connected){
+  const remove=button('가족 책장에서 빼기',()=>{if(confirm('가족 모두의 책장에서 「'+b.title+'」을(를) 뺄까요? 개인 기록은 그대로 남아요.')){d.close();void shareChange(b,false)}});
+  remove.disabled=familyWritesBlocked()||familyPhase!=='connected';actions.append(remove);
+ }
+ d.append(actions);d.showModal();
 }
 function render(){
- for(const k of keys){const t=$('t-'+k);t.setAttribute('aria-selected',String(k===current));t.tabIndex=k===current?0:-1}pane.setAttribute('aria-labelledby','t-'+current);pane.replaceChildren();
+ const settings=current==='family',settingsButton=$('family-settings');
+ settingsButton.textContent=settings?'책장으로':familyPhase==='connected'?'가족 연결됨':'가족 설정';
+ settingsButton.setAttribute('aria-label',settings?'책장으로 돌아가기':'가족 연결 설정');
+ for(const k of keys){const t=$('t-'+k);t.setAttribute('aria-selected',String(k===filter));t.tabIndex=k===filter?0:-1}
+ document.querySelector('.reading-tabs').hidden=settings;
+ pane.setAttribute('role',settings?'region':'tabpanel');pane.setAttribute('aria-labelledby',settings?'family-heading':'t-'+filter);pane.replaceChildren();
  const head=el('div','','toolbar');pane.append(head);
  if(current==='family'){renderFamilyBooks(head);return}
- head.append(el('h2',current==='log'?'독서 기록':'소장한 책'));
- const add=button(current==='shelf'?'+ 소장 도서':'+ 책 담기',()=>openBook({},current==='shelf',familyState.connected?'add':null),'primary');
+ head.append(el('h2',filter==='all'?'우리 책장':stages[filter]));
+ const add=button('+ 책 담기',()=>openBook({stage:filter==='all'?'want':filter},ownedOnly,familyState.connected?'add':null),'primary');
  add.disabled=familyWritesBlocked();head.append(add);
  if(familyPhase==='loading'||familyPhase==='pending'||familyPhase==='offline'){
   const info=el('p','공유 책장 연결을 확인해야 변경할 수 있어요.','sub family-help');pane.append(info);
   if(familyPhase==='offline'||familyPhase==='pending')pane.append(button('다시 확인',()=>void refreshFamilyBooks()));
   if(familyPhase==='loading'||!familyState.connected)return;
  }else pane.append(el('p',familyState.connected?'연결된 가족과 같은 기록을 보고 있어요.':'가족 연결 전에는 이 기기에만 저장돼요.','sub family-help'));
- if(current==='log'){const fs=el('div','','filters');for(const [key,label] of Object.entries({all:'전체',...stages})){const b=button(label,()=>{filter=key;render();pane.querySelector('[data-filter="'+key+'"]').focus()});b.dataset.filter=key;b.setAttribute('aria-pressed',String(key===filter));fs.append(b)}pane.append(fs)}
+ const tools=el('div','','ownership-tools'),count=el('span','','count');count.id='visible-count';count.setAttribute('role','status');
+ const own=button('소장만',()=>{ownedOnly=!ownedOnly;render();$('owned-filter')?.focus()});own.id='owned-filter';own.setAttribute('aria-pressed',String(ownedOnly));tools.append(own,count);pane.append(tools);
  const list=el('div','','list');
  if(activeBooks().length)pane.append(shelfTools(list));
  pane.append(list);renderShelfList(list);
@@ -332,10 +369,7 @@ async function importFamilyBooks(){
  finally{familyBusy=false;rerenderFamily()}
 }
 function renderFamilyBooks(head){
- head.append(el('h2','가족 책장'));
- if(familyPhase==='connected'){
-  const add=button('+ 가족 책 담기',()=>openBook({},false,'add'),'primary');add.disabled=familyBusy;head.append(add);
- }
+ const heading=el('h2','가족 연결');heading.id='family-heading';head.append(heading);
  const tools=el('div','','family-tools');pane.append(tools);
  if(familyConnection){
   const refresh=button(familyBusy?'확인 중…':'다시 확인',()=>void refreshFamilyBooks());refresh.disabled=familyBusy;tools.append(refresh);
@@ -353,18 +387,8 @@ function renderFamilyBooks(head){
  }else{
   status.textContent='가족 '+familyState.devices+'대 연결 · 공유한 책 '+(familyState.items?.length||0)+'권';
  }
- pane.append(el('p','가족 책장, 독서록, 소장 도서는 같은 기록을 사용해요. 한 사람이 추가하거나 바꾼 독서 상태·완독일·메모를 연결된 가족이 함께 봅니다.','sub family-help'));
- const list=el('div','','list');pane.append(list);
- const items=Array.isArray(familyState.items)?familyState.items:[];
- if(!items.length){list.append(el('p',familyPhase==='offline'?'이 화면에서 확인된 목록이 아직 없어요.':'공유한 책이 아직 없어요.','placeholder'));if(familyPhase==='connected')tools.append(anchor('동네책찾기에서 책 찾기','../'));return}
- for(const b of items){
-  const box=el('article','','entry'),controls=el('div','','controls'),loan=anchor('빌릴 곳 찾기','../#'+new URLSearchParams({q:/^97[89]\d{10}$/.test(b.isbn||'')?b.isbn:b.title}));
-  box.append(el('h3',b.title),el('p',[b.author,stages[b.stage],b.finish,b.owned?'소장':''].filter(Boolean).join(' · '),'sub'));
-  if(b.note)box.append(el('p',b.note,'notice'));
-  const remove=button('가족 책장에서 빼기',()=>{if(confirm('가족 모두의 책장에서 「'+b.title+'」을(를) 뺄까요? 개인 기록은 그대로 남아요.'))void shareChange(b,false)});
-  remove.disabled=familyBusy||familyPhase!=='connected';remove.setAttribute('aria-label',b.title+' 가족 책장에서 빼기');
-  const sharedEdit=button('공유 기록 수정',()=>openBook(b,false,'edit'));sharedEdit.disabled=familyBusy||familyPhase!=='connected';controls.append(ownershipToggle(b),loan,sharedEdit,remove);box.append(controls);list.append(box)
- }
+ pane.append(el('p','연결된 가족은 같은 책 표지와 독서 상태·메모·소장 여부를 봐요.','sub family-help'));
+
 }
 render();
 if(familyConnection)void refreshFamilyBooks();
