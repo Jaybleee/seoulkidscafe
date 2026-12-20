@@ -145,6 +145,15 @@ box-shadow:inset 6px 0 0 #442719,inset -6px 0 0 #442719,inset 0 6px 0 #4e3021,in
  #isbn-info:not(:empty){margin-top:4px}
  #isbn-existing[hidden],#isbn-find[hidden]{display:none}
  #isbn-existing{margin-top:4px}
+ 
+ .family-shelf .pickup-control{min-width:0;width:auto;min-height:36px;max-width:100%;font-size:.77rem}
+ .family-shelf .owned-shelves.with-loans{--bay:209px;--shelf-ledge:61px}
+ @media(min-width:660px){.family-shelf .owned-shelves.with-loans{--bay:226px}}
+ .family-shelf .with-loans .display-book{grid-template-rows:minmax(0,1fr) 55px}
+ .with-loans .display-meta{grid-template-rows:17px 17px 17px}
+ .loan-signal{display:block;justify-self:center;font-size:.64rem;line-height:15px;border-radius:4px;padding:0 4px;white-space:nowrap;color:#f4e3d4}
+ .loan-signal[data-kind=direct]{background:#cee8cb;color:#243e26}
+ .loan-signal[data-kind=transfer]{background:#d6e6f3;color:#20374c}
  </style><body><main>
 <header class="suite-header"><h1><span class="suite-brand"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>가족 책장</span></h1><nav class="navlinks suite-tools" aria-label="가족 및 다른 서비스"><button id="family-settings" type="button">가족 설정</button><a class="plain-nav suite-link suite-link--week" href="../../week/">이번 주 아이랑</a></nav></header>
 <nav class="tabs reading-tabs" role="tablist" aria-label="독서 상태">
@@ -162,7 +171,11 @@ const shelfFamilyClient=familyEnabled?createFamilyClient():null;
 const $=id=>document.getElementById(id), keys=['all','want','reading','done'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
 let db;try{db=JSON.parse(localStorage.getItem(storeKey))||{}}catch{db={}}if(!Array.isArray(db.books))db.books=[];if(!db.goals||typeof db.goals!=='object')db.goals={};
 const pane=$('panel'), dlg=$('edit');let current='log',filter='all',ownedOnly=false,editing=null,shelfQuery='',shelfSort='recent',editFamily=null;
+const pickupKey='dongne-books-pickup-v1';
+function preferredPickup(){try{return localStorage.getItem(pickupKey)==='kys'?'kys':''}catch{return ''}}
+function savePickup(value){try{if(value==='kys')localStorage.setItem(pickupKey,'kys');else localStorage.removeItem(pickupKey);return true}catch{return false}}
 const shelfParams=new URLSearchParams(location.search||'');if(shelfParams.get('tab')==='shelf')ownedOnly=true;
+let pickup=preferredPickup();if(shelfParams.get('pickup')==='kys'){pickup='kys';if(savePickup('kys')){const u=new URL(location.href);u.searchParams.delete('pickup');history.replaceState(history.state,'',u)}}
 const stageFromLink=shelfParams.get('stage');if(Object.hasOwn(stages,stageFromLink)){current='log';filter=stageFromLink}
 const tidy=s=>String(s||'').normalize('NFKC').trim().replace(/\s+/g,' ');
 function el(t,s,c){const e=document.createElement(t);e.textContent=s||'';if(c)e.className=c;return e}
@@ -243,10 +256,11 @@ function renderShelfList(list){
  }
  const rack=el('div','','owned-shelves');rack.setAttribute('role','group');
  rack.setAttribute('aria-label',(ownedOnly?'소장 도서':filter==='all'?'전체 도서':stages[filter])+' 책장, '+books.length+'권');
+ rack.classList.toggle('with-loans',pickup==='kys'&&books.some(b=>b.stage==='want'));
  for(const b of books)rack.append(makeDisplayBook(b,list));list.append(rack);
 }
 function bookActions(b,list,beforeAction=()=>{}){
- const ct=el('div','','controls'),loan=anchor('빌릴 곳 찾기','../#'+new URLSearchParams({q:/^97[89][0-9]{10}$/.test(b.isbn||'')?b.isbn:b.title}));
+ const ct=el('div','','controls'),loan=anchor('빌릴 곳 찾기',(pickup?'../?library=kys#':'../#')+new URLSearchParams({q:/^97[89][0-9]{10}$/.test(b.isbn||'')?b.isbn:b.title}));
  const move=stage=>{beforeAction();return familyState.connected?void shareChange({...b,stage,finish:stage==='done'?day():''},true,true):moveShelfBook(b,stage,list)};
  if(b.stage!=='done'){const action=button('오늘 완독',()=>move('done'));action.disabled=familyWritesBlocked();action.setAttribute('aria-label',b.title+' 오늘 완독으로 표시');ct.append(action)}
  if(b.stage==='want'){const action=button('읽기 시작',()=>move('reading'));action.disabled=familyWritesBlocked();action.setAttribute('aria-label',b.title+' 읽기 시작');ct.append(action)}
@@ -329,6 +343,61 @@ function showFrontCover(slot,b){
  img.onerror=next;
  slot.append(img);next();
 }
+
+function pickupControl(){
+ const p=el('select','','pickup-control');p.setAttribute('aria-label','기본 상호대차 수령처');
+ for(const [key,label] of [['','기본 수령처 선택'],['kys','수령 · 김영삼도서관']]){const option=el('option',label);option.value=key;p.append(option)}
+ p.value=pickup;p.onchange=()=>{pickup=p.value;const saved=savePickup(pickup);render();pane.querySelector('.pickup-control')?.focus();setFamilyMessage(saved?(pickup?'이 브라우저에서 김영삼도서관을 기본 수령처로 기억해요.':'기본 수령처 설정을 해제했어요.'):'이 브라우저에서 수령처 설정을 저장하지 못했어요.')};return p;
+}
+let signalId=0,loanWorkers=0;
+const loanCache=new Map(),loanQueue=[],pendingSignals=new WeakMap();
+const loanObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){loanObserver.unobserve(entry.target);pendingSignals.get(entry.target)?.();pendingSignals.delete(entry.target)}
+},{rootMargin:'90px'}):null;
+function pickupKind(rows,isbn){
+ const exact=rows.filter(row=>editionIsbn(row.isbn)===isbn);
+ const target=row=>String(row.name||'').normalize('NFKC').replace(/\s/g,'').replace(/^(?:동작구립|구립|동작구)/,'')==='김영삼도서관';
+ if(exact.some(row=>target(row)&&row.direct==='yes'))return 'direct';
+ if(exact.some(row=>!target(row)&&row.direct==='yes'&&row.transfer==='yes'&&row.transferAction))return 'transfer';
+ return '';
+}
+async function loadPickup(b,isbn){
+ const rows=[];const q=b.title.split(/[:：=＝]/)[0].trim().slice(0,120);
+ if(!q)return '';
+ for(let page=1;page<=3;page++){
+  const u=new URL('https://nearby-books.jeongbeomlee.chatgpt.site/api/dongjak');u.search=new URLSearchParams({q,page});
+  const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
+  if(!r.ok)throw Error('status');const result=await r.json();
+  if(!Array.isArray(result.books))throw Error('status');
+  rows.push(...result.books);
+  if(pickupKind(rows,isbn)==='direct'||!result.hasNext)break;
+ }
+ return pickupKind(rows,isbn);
+}
+function flushLoanQueue(){
+ while(loanWorkers<2&&loanQueue.length){
+  const work=loanQueue.shift();if(!work.tile.isConnected)continue;
+  loanWorkers++;work.run().finally(()=>{loanWorkers--;flushLoanQueue()});
+ }
+}
+function watchPickup(tile,badge,b){
+ const isbn=editionIsbn(b.isbn);if(!isbn)return;
+ const enqueue=()=>{loanQueue.push({tile,run:async()=>{
+  if(!tile.isConnected)return;
+  badge.textContent='대출 확인 중';
+  const key=isbn+'|'+b.title;let check=loanCache.get(key);
+  if(!check||Date.now()-check.at>300000){
+   check={at:Date.now(),result:loadPickup(b,isbn).catch(()=>null)};loanCache.set(key,check);
+  }
+  const kind=await check.result;if(!tile.isConnected)return;
+  if(kind===null&&loanCache.get(key)===check)loanCache.delete(key);
+  badge.dataset.kind=kind||'';
+  badge.textContent=kind==='direct'?'바로 대출':kind==='transfer'?'상호대차':kind===null?'조회 미확인':'';
+  badge.title=kind==='direct'?'김영삼도서관에서 방문 대출 가능':kind==='transfer'?'김영삼도서관으로 상호대차 신청 가능':'';
+ }});flushLoanQueue()};
+ if(loanObserver){pendingSignals.set(tile,enqueue);loanObserver.observe(tile)}else queueMicrotask(enqueue);
+}
+
 function makeDisplayBook(b,list){
  const tile=button('',()=>openOwnedBook(b,list),'display-book'),art=el('span','','display-art');
  const meta=el('span','','display-meta'),title=el('span',b.title,'shelf-caption'),badges=el('span','','display-status');
@@ -336,7 +405,9 @@ function makeDisplayBook(b,list){
  badges.append(status);if(b.owned)badges.append(el('span','소장','owned-plaque'));
  tile.setAttribute('aria-label',[b.title,b.author,stages[b.stage],b.owned?'소장':'미소장','상세 보기'].filter(Boolean).join(', '));
  tile.setAttribute('aria-haspopup','dialog');tile.title=b.title;
- meta.append(title,badges);tile.append(art,meta);showFrontCover(art,b);return tile;
+ meta.append(title,badges);
+ if(pickup==='kys'&&b.stage==='want'){const signal=el('span','','loan-signal');tile.setAttribute('aria-describedby','loan-'+ ++signalId);signal.id='loan-'+signalId;meta.append(signal);watchPickup(tile,signal,b)}
+ tile.append(art,meta);showFrontCover(art,b);return tile;
 }
 function openOwnedBook(b,list){
  const d=$('owned-view'),head=el('div','','toolbar'),title=el('h2',b.title);
@@ -368,7 +439,7 @@ function render(){
   if(familyPhase==='loading'||!familyState.connected)return;
  }else pane.append(el('p',familyState.connected?'연결된 가족과 같은 기록을 보고 있어요.':'가족 연결 전에는 이 기기에만 저장돼요.','sub family-help'));
  const tools=el('div','','ownership-tools'),count=el('span','','count');count.id='visible-count';count.setAttribute('role','status');
- const own=button('소장만',()=>{ownedOnly=!ownedOnly;render();$('owned-filter')?.focus()});own.id='owned-filter';own.setAttribute('aria-pressed',String(ownedOnly));tools.append(own,count);pane.append(tools);
+ const own=button('소장만',()=>{ownedOnly=!ownedOnly;render();$('owned-filter')?.focus()});own.id='owned-filter';own.setAttribute('aria-pressed',String(ownedOnly));tools.append(own,pickupControl(),count);pane.append(tools);
  const list=el('div','','list');
  if(activeBooks().length)pane.append(shelfTools(list));
  pane.append(list);renderShelfList(list);
@@ -428,7 +499,7 @@ async function importFamilyBooks(){
 }
 function renderFamilyBooks(head){
  const heading=el('h2','가족 연결');heading.id='family-heading';head.append(heading);
- const tools=el('div','','family-tools');pane.append(tools);
+ const tools=el('div','','family-tools');pane.append(tools,pickupControl());
  if(familyConnection){
   const refresh=button(familyBusy?'확인 중…':'다시 확인',()=>void refreshFamilyBooks());refresh.disabled=familyBusy;tools.append(refresh);
  }

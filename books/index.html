@@ -78,7 +78,7 @@ body{background:#f2eef6;word-break:keep-all}main{max-width:850px;min-height:100d
 #branch-list .branch-cover-availability{display:flex;justify-content:center;align-items:center;min-height:34px;align-self:center;white-space:nowrap;font-size:.75rem}
 #branch-book-detail{margin-bottom:5px}
 </style><link rel="stylesheet" href="../ui/design.css?v=1"><main><header class="suite-header"><h1><a href="./" class="home-link suite-brand" aria-label="동네책찾기 첫 화면"><span class="suite-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.5c-2.2-1.5-5.3-2-9-1v14c3.7-1 6.8-.5 9 1 2.2-1.5 5.3-2 9-1v-14c-3.7-1-6.8-.5-9 1Zm0 0v14"/></svg></span>동네책찾기</a></h1><nav class="navlinks suite-tools" aria-label="다른 서비스"><a class="plain-nav suite-link suite-link--week" href="../week/">이번 주 아이랑</a></nav></header>
-<form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><details id="branch-visit" class="branch-visit" hidden><summary>주소·방문 정보</summary><p id="branch-address" class="sub"></p><div class="loantools"><a id="branch-map" class="plain-nav" target="_blank" rel="noopener noreferrer">네이버지도로 길찾기</a><a id="branch-official" class="plain-nav" target="_blank" rel="noopener noreferrer">공식 도서관 안내</a></div></details><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list" class="rec-cover-row" aria-labelledby="branch-title" hidden></ul><div id="branch-book-detail" class="rec-drawer" hidden></div><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><div class="reco-top-controls"><select id="rec-lane-choice" aria-label="추천 분야"></select><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div></div><ul id="rec-list" class="rec-list" data-active-lane="all" aria-live="polite"></ul></section>
+<form id="search"><div class="searchbar"><label class="sr" for="q">책 제목 또는 ISBN</label><input id="q" required maxlength="120" type="search" placeholder="책 제목 또는 ISBN"><button class="search-submit" type="submit">검색</button></div></form><section class="branch" aria-label="도서관 선택"><div class="branch-row"><label class="sr" for="branch-choice">도서관 선택</label><select id="branch-choice"><option value="">동작구 전체 도서관</option></select><a id="branch-programs" href="../week/">이번 주 프로그램</a></div><p id="default-pickup" class="sub" hidden>기본 수령처: 김영삼도서관 · <a href="./library/?stage=want">관심도서</a></p><details id="branch-visit" class="branch-visit" hidden><summary>주소·방문 정보</summary><p id="branch-address" class="sub"></p><div class="loantools"><a id="branch-map" class="plain-nav" target="_blank" rel="noopener noreferrer">네이버지도로 길찾기</a><a id="branch-official" class="plain-nav" target="_blank" rel="noopener noreferrer">공식 도서관 안내</a></div></details><section id="branch-picks" class="branch-picks" aria-labelledby="branch-title" hidden><div class="branch-picks-head"><h2 id="branch-title"></h2><button id="check-picks" class="quiet-action" type="button" aria-label="대출 가능한 추천책 확인">추천 확인</button></div><p id="branch-status" class="muted" role="status"></p><ul id="branch-list" class="rec-cover-row" aria-labelledby="branch-title" hidden></ul><div id="branch-book-detail" class="rec-drawer" hidden></div><details id="fresh-panel" class="fresh-panel" hidden><summary id="fresh-title">최근 신착 후보</summary><p class="sub">공식 신착 목록에 새로 들어온 책이에요. 아직 대출 상태는 확인하지 않았어요.</p><ul id="fresh-list"></ul><button id="fresh-more" class="quiet-action" type="button">신착 후보 더 보기</button></details></section></section><section id="chips" aria-labelledby="recs-title"><div class="rec-top"><h2 id="recs-title">우리 집 추천책</h2><div class="reco-top-controls"><select id="rec-lane-choice" aria-label="추천 분야"></select><button id="rec-more" class="quiet-action" type="button">다른 추천</button></div></div><ul id="rec-list" class="rec-list" data-active-lane="all" aria-live="polite"></ul></section>
 <details id="known-admin"><summary>숨긴 추천</summary><ul id="known-list"></ul></details><div id="rec-feedback" class="rec-feedback" hidden><p id="known-status" role="status"></p><div id="feedback-action"></div></div><button id="book-back" type="button" class="quiet-action" hidden>‹ 이전 화면</button><p class="sub" id="status" role="status"></p><div id="results"></div></main><nav class="book-bottom-nav" aria-label="주 메뉴"><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><span>동네책찾기</span></a><a href="./library/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20h17M5.5 4.5h4v15.5h-4zm4 2h4v13.5h-4zm4 2 4-1 3 12.5h-4z"/></svg><span>가족 책장</span></a></nav>
 <script type="module">
 import {familyEnabled,createFamilyClient} from "../week/family-sync.mjs?v=books-1";
@@ -312,9 +312,9 @@ function loanDecision(groups,requested){
  for(const group of groups){
   if(requested&&!catalogMatch(group.title,requested))continue;
   for(const branch of group.branches.values()){
-   const chosen=typeof selectedLibrary==='function'&&selectedLibrary(branchSlug);
+   const chosen=selectedLibrary(preferredPickup()||branchSlug);
    const near=chosen?branchMatch(branch.name,chosen):nearbyLoanNames.has(branch.name);
-   const candidates=[['direct',branch.direct==='yes'&&branch.detail,near?0:2],['transfer',branch.transfer==='yes'&&branch.transferAction,1],['unmanned',branch.unmannedAction,3],['reservation',branch.reservation==='yes'&&(branch.reservationDetail||branch.detail),4]];
+   const candidates=[['direct',branch.direct==='yes'&&branch.detail,near?0:2],['transfer',branch.transfer==='yes'&&branch.transferAction&&(!preferredPickup()||!branchMatch(branch.name,libraries.kys)),1],['unmanned',branch.unmannedAction,3],['reservation',branch.reservation==='yes'&&(branch.reservationDetail||branch.detail),4]];
    for(const [type,params,rank] of candidates)if(params)choices.push({group,branch,type,rank});
   }
  }
@@ -355,14 +355,15 @@ function renderLoans(root,rows,requested){
   const {group,branch,type}=decision;
   const labels={direct:'방문 대출 가능',transfer:'상호대차 가능',unmanned:'무인예약 접수 가능',reservation:'도서 예약 가능'};
   const actions={direct:'공식 소장정보 열기',transfer:'공식 상호대차 화면 열기',unmanned:'공식 무인예약 화면 열기',reservation:'공식 예약 화면 열기'};
-  panel.append(el('h3',labels[type]+' · '+branch.name),el('p',group.title+(group.isbn?' · ISBN '+group.isbn:''),'sub'));
+  const pickup=preferredPickup()==='kys'?'김영삼도서관':'';
+  panel.append(el('h3',type==='transfer'&&pickup?'상호대차 · '+pickup+'에서 받기':labels[type]+' · '+branch.name),el('p',group.title+(group.isbn?' · ISBN '+group.isbn:''),'sub'));
   const link=statusCell(branch,type).firstElementChild;
   if(link){
    const control=link.matches('form')?link.querySelector('button'):link;
    control.textContent=actions[type];control.setAttribute('aria-label',actions[type]+' ('+branch.name+')');
    const tools=el('div','','loantools');tools.append(link,saveBook(group),saveBook(group,'owned'));panel.append(tools);
   }
-  panel.append(el('p',type==='transfer'?'받을 도서관을 공식 화면에서 선택하세요. 여기서는 신청되지 않아요.':
+  panel.append(el('p',type==='transfer'?(pickup?'보내는 곳: '+branch.name+' · 공식 신청 화면에서 수령처를 '+pickup+'으로 선택하세요.':'받을 도서관을 공식 화면에서 선택하세요. 여기서는 신청되지 않아요.'):
    type==='direct'?'확인한 소장 상태입니다. 방문 전 공식 화면에서 다시 확인하세요.':'신청은 공식 화면에서 마무리하세요. 여기서는 예약되지 않아요.','sub'));
  }else{panel.append(el('p','현재 확인한 판본에서 바로 진행할 수 있는 대출·예약 방법을 아직 확인하지 못했어요.','sub'))}
  root.append(panel);
@@ -673,9 +674,12 @@ function setUpKnown(){
  });
 }
 
+const pickupKey='dongne-books-pickup-v1';
+function preferredPickup(){try{return localStorage.getItem(pickupKey)==='kys'?'kys':''}catch{return ''}}
+function savePickup(value){try{if(value==='kys')localStorage.setItem(pickupKey,'kys');else localStorage.removeItem(pickupKey);return true}catch{return false}}
 const apiRoot='https://nearby-books.jeongbeomlee.chatgpt.site';
 const params=new URLSearchParams(location.search);
-let branchSlug=params.get('library')||'';
+let branchSlug=params.has('library')?params.get('library'):preferredPickup();
 const branchSelect=$('branch-choice'), branchPane=$('branch-picks'), branchPrograms=$('branch-programs');
 const branchStatus=$('branch-status'), branchResults=$('branch-list'), branchDetail=$('branch-book-detail');
 let closeBranchDetail=null;
@@ -885,7 +889,7 @@ const viewScroll=new Map();
 const backButton=$('book-back');
 function readBookView(){
  const url=new URL(location.href),linkSearch=new URLSearchParams(url.hash.slice(1));
- const term=(linkSearch.get('q')||'').trim().slice(0,120),branch=selectedLibrary(url.searchParams.get('library'))?url.searchParams.get('library'):'';
+ const term=(linkSearch.get('q')||'').trim().slice(0,120),andBranch=url.searchParams.has('library')?url.searchParams.get('library'):preferredPickup(),branch=selectedLibrary(andBranch)?andBranch:'';
  const saved=history.state?.bookView;
  if(saved?.id&&saved.term===term&&saved.branch===branch)return saved;
  return {id:crypto.randomUUID(),term,branch,book:null,previous:false};
@@ -898,7 +902,7 @@ function visitBookView({term,branch,book}){
  }
  viewScroll.set(bookView.id,window.scrollY);
  const url=new URL(location.href);
- if(branch)url.searchParams.set('library',branch);else url.searchParams.delete('library');
+ if(branch)url.searchParams.set('library',branch);else if(preferredPickup())url.searchParams.set('library','all');else url.searchParams.delete('library');
  url.hash=term?new URLSearchParams({q:term}).toString():'';
  bookView={id:crypto.randomUUID(),term,branch,book:book||null,previous:true};
  history.pushState({bookView},'',url);
@@ -945,7 +949,7 @@ for(const lane of [0,6,7,1,2,3,4,5]){
  const option=el('option',recLaneLabels[lane]);option.value=lane;recoLaneChoice.append(option);
 }
 recoLaneChoice.onchange=()=>$('rec-list').dataset.activeLane=recoLaneChoice.value;
-branchSetup();setUpKnown();showBookView(bookView);
+$('default-pickup').hidden=!preferredPickup();branchSetup();setUpKnown();showBookView(bookView);
 
 discoveryReady.then(()=>{if(branchSlug)renderFresh(branchSlug)});
 
