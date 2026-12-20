@@ -166,6 +166,7 @@ box-shadow:inset 6px 0 0 #442719,inset -6px 0 0 #442719,inset 0 6px 0 #4e3021,in
 </footer>
 <dialog id="owned-view" class="owned-detail" aria-labelledby="owned-title"></dialog><dialog id="edit" aria-labelledby="editorTitle"><div class="toolbar"><h2 id="editorTitle">책 기록</h2><button id="cancel" type="button">닫기</button></div><form id="bookform"><p id="editor-sharing" class="sub" hidden>이 기록은 연결된 가족 기기에 보여요.</p><div id="isbn-tools"><label for="isbn">ISBN</label><div class="isbn-entry"><input id="isbn" maxlength="25" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="책 뒤 바코드의 13자리" aria-describedby="isbn-info"><button id="isbn-find" type="button">책 정보 찾기</button></div><p class="sub" id="isbn-info" role="status"></p><button type="button" id="isbn-existing" hidden>기존 기록 열기</button></div><label>제목 <input id="title" maxlength="180" required></label><label>저자 <input id="author" maxlength="100"></label><label>독서 상태 <select id="stage"><option value="want">읽고 싶어요</option><option value="reading">읽는 중</option><option value="done">완독</option></select></label><label>완독일 <input type="date" id="finish"></label><label>메모 <textarea id="note" rows="3" maxlength="3000"></textarea></label><label><input style="width:auto" id="owned" type="checkbox"> 소장 도서에 표시</label><button class="primary" type="submit">저장</button></form></dialog></main><nav class="book-bottom-nav" aria-label="주 메뉴"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><span>동네책찾기</span></a><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20h17M5.5 4.5h4v15.5h-4zm4 2h4v13.5h-4zm4 2 4-1 3 12.5h-4z"/></svg><span>가족 책장</span></a></nav>
 <script type="module">
+import {rememberedCover,rememberCover,resolveShelfCover} from "../cover-links.mjs?v=1";
 import {familyEnabled,createFamilyClient} from "../../week/family-sync.mjs?v=books-1";
 const shelfFamilyClient=familyEnabled?createFamilyClient():null;
 const $=id=>document.getElementById(id), keys=['all','want','reading','done'], stages={want:'읽고 싶어요',reading:'읽는 중',done:'완독'}, storeKey='my-library-v1';
@@ -329,21 +330,46 @@ $('isbn').addEventListener('input',()=>{resetIsbnLookup();if(!editing&&editionIs
 $('isbn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!editing){e.preventDefault();void lookupEditorIsbn()}});
 dlg.addEventListener('close',()=>{if(!dlg.open)resetIsbnLookup()});
 
-function showFrontCover(slot,b){
- const isbn=editionIsbn(b.isbn);
- if(!isbn){slot.append(el('span','표지 없음','cover-fallback'));return}
- const urls=[knownFrontCovers[isbn], 'https://contents.kyobobook.co.kr/sih/fit-in/200x0/pdt/'+isbn+'.jpg',
-   'https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false'].filter(Boolean);
- const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
- function next(){
-  const url=urls.shift();if(url){img.src=url;return}
-  slot.replaceChildren(el('span','표지 없음','cover-fallback'));
+const shelfCoverJobs=new WeakMap(),shelfCoverQueue=[];
+let shelfCoverActive=0;
+const shelfCoverObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){shelfCoverObserver.unobserve(e.target);const job=shelfCoverJobs.get(e.target);if(job)shelfCoverQueue.push([e.target,job]);shelfCoverJobs.delete(e.target)}
+ runShelfCoverQueue();
+},{rootMargin:'140px'}):null;
+function runShelfCoverQueue(){
+ while(shelfCoverActive<3&&shelfCoverQueue.length){
+  const [slot,job]=shelfCoverQueue.shift();if(!slot.isConnected)continue;
+  shelfCoverActive++;job().catch(()=>{}).finally(()=>{shelfCoverActive--;runShelfCoverQueue()});
  }
- img.onload=()=>{if(img.naturalWidth>20&&img.naturalHeight>20)slot.replaceChildren(img);else next()};
- img.onerror=next;
- slot.append(img);next();
 }
-
+function showFrontCover(slot,b){
+ const fallback=el('span','표지 확인 중','cover-fallback');slot.append(fallback);
+ const cached=rememberedCover(localStorage,b),isbn=editionIsbn(b.isbn)||cached?.isbn;
+ const seen=new Set();
+ const tryImages=async(urls,edition)=>{
+  for(const url of urls.filter(Boolean)){
+   if(seen.has(url)||!slot.isConnected)continue;seen.add(url);
+   const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+   const okay=await new Promise(resolve=>{
+    const timer=setTimeout(()=>resolve(false),3500);
+    const done=success=>{clearTimeout(timer);resolve(success)};
+    img.onload=()=>done(img.naturalWidth>20&&img.naturalHeight>20);img.onerror=()=>done(false);img.src=url;
+   });
+   if(okay&&slot.isConnected){rememberCover(localStorage,b,edition,img.src);slot.replaceChildren(img);return true}
+  }
+  return false;
+ };
+ const standard=code=>code?[knownFrontCovers[code],'https://contents.kyobobook.co.kr/sih/fit-in/200x0/pdt/'+code+'.jpg','https://covers.openlibrary.org/b/isbn/'+code+'-M.jpg?default=false']:[];
+ const run=async()=>{
+  try{
+   if(await tryImages([cached?.url,...standard(isbn)],isbn))return;
+   const match=await resolveShelfCover(isbn?{...b,isbn}:b);
+   if(match&&await tryImages([match.url,...standard(match.isbn)],match.isbn))return;
+  }finally{if(fallback.isConnected)fallback.textContent='표지 없음'}
+ };
+ if(shelfCoverObserver){shelfCoverJobs.set(slot,run);shelfCoverObserver.observe(slot)}
+ else queueMicrotask(()=>{shelfCoverQueue.push([slot,run]);runShelfCoverQueue()});
+}
 function pickupControl(){
  const p=el('select','','pickup-control');p.setAttribute('aria-label','기본 상호대차 수령처');
  for(const [key,label] of [['','기본 수령처 선택'],['kys','수령 · 김영삼도서관']]){const option=el('option',label);option.value=key;p.append(option)}
