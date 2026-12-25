@@ -3,7 +3,7 @@
   "sources": {
     "seoul-kids": {
       "checked": "2026-12-25",
-      "checkedAt": "2026-12-25T01:30:21+09:00",
+      "checkedAt": "2026-12-25T14:59:46+09:00",
       "places": [
         "kids-kc_001",
         "kids-kc_003",
@@ -180,11 +180,13 @@
       ],
       "scanned": 25,
       "unmatched": 0,
-      "notices": []
+      "notices": [],
+      "stale": true,
+      "attemptedAt": "2026-12-25T14:59:46+09:00"
     },
     "seoul-culture": {
       "checked": "2026-12-25",
-      "checkedAt": "2026-12-25T01:30:21+09:00",
+      "checkedAt": "2026-12-25T14:59:46+09:00",
       "places": [
         "library-seongdong-main-lib",
         "library-yangcheon-central-lib",
@@ -220,7 +222,7 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-25T01:30:21+09:00"
+      "attemptedAt": "2026-12-25T14:59:46+09:00"
     },
     "ydp-libraries": {
       "checked": "2026-12-19",
@@ -230,11 +232,11 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-25T01:30:21+09:00"
+      "attemptedAt": "2026-12-25T14:59:46+09:00"
     },
     "yongsan-libraries": {
       "checked": "2026-12-25",
-      "checkedAt": "2026-12-25T01:30:21+09:00",
+      "checkedAt": "2026-12-25T14:59:46+09:00",
       "places": [
         "library-yongsan-dreamtree-lib"
       ],
@@ -244,7 +246,7 @@
     },
     "regional-verified": {
       "checked": "2026-12-25",
-      "checkedAt": "2026-12-25T01:30:21+09:00",
+      "checkedAt": "2026-12-25T14:59:46+09:00",
       "places": [],
       "scanned": 6,
       "unmatched": 0,
@@ -505,11 +507,13 @@
           "published": "2026-11-24",
           "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472651&manage_idx=312"
         }
-      ]
+      ],
+      "stale": true,
+      "attemptedAt": "2026-12-25T14:59:46+09:00"
     },
     "seocho-libraries": {
       "checked": "2026-12-25",
-      "checkedAt": "2026-12-25T01:30:21+09:00",
+      "checkedAt": "2026-12-25T14:59:46+09:00",
       "places": [],
       "scanned": 150,
       "unmatched": 0,
@@ -917,7 +921,7 @@
     },
     "kids-notices": {
       "checked": "2026-12-25",
-      "checkedAt": "2026-12-25T01:30:21+09:00",
+      "checkedAt": "2026-12-25T14:59:46+09:00",
       "places": [
         "kids-kc_055",
         "kids-kc_058",
@@ -941,8 +945,8 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -961,8 +965,8 @@
           "detailKeywords": [
             "로봇"
           ],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": false,
@@ -978,8 +982,8 @@
             "공연·영화"
           ],
           "detailKeywords": [],
-          "detailBasis": "body",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": false,
@@ -995,8 +999,8 @@
             "미술·만들기"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": true,
@@ -1010,8 +1014,8 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1025,8 +1029,8 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1040,8 +1044,8 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1055,8 +1059,8 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -1217,7 +1221,7 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailAttempted": "2026-12-24T15:04:52+09:00",
+          "detailAttempted": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -1247,7 +1251,7 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailAttempted": "2026-12-24T15:04:52+09:00",
+          "detailAttempted": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -1281,8 +1285,8 @@
             "과학·체험"
           ],
           "detailKeywords": [],
-          "detailBasis": "body",
-          "detailAttempted": "2026-12-25T01:30:21+09:00"
+          "detailAttempted": "2026-12-25T01:30:21+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": false,
@@ -1298,8 +1302,8 @@
             "미술·만들기"
           ],
           "detailKeywords": [],
-          "detailBasis": "body",
-          "detailChecked": "2026-12-25T01:30:21+09:00"
+          "detailChecked": "2026-12-25T01:30:21+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": false,
@@ -2539,7 +2543,7 @@
           "detailKeywords": [
             "음악놀이"
           ],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": "body"
         },
         {
@@ -2554,7 +2558,7 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -2569,7 +2573,7 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -2584,10 +2588,11 @@
           "published": "2026-12-18",
           "detailTags": [
             "미술·만들기",
-            "신체놀이"
+            "신체놀이",
+            "과학·체험"
           ],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": "poster"
         },
         {
@@ -2605,7 +2610,7 @@
             "신체놀이"
           ],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": "poster"
         },
         {
@@ -2620,7 +2625,7 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -2635,7 +2640,7 @@
           "published": "2026-12-18",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -2652,7 +2657,7 @@
           "detailKeywords": [
             "산타"
           ],
-          "detailChecked": "2026-12-19T13:54:06+09:00",
+          "detailChecked": "2026-12-25T14:59:46+09:00",
           "detailBasis": ""
         },
         {
@@ -6763,7 +6768,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성북구 벌집어린이공원점",
       "district": "성북구",
-      "status": "접수중",
+      "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
       "detailChecked": "2026-12-19T14:00:10+09:00",
@@ -6842,7 +6847,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 여의동점(영등포구 영어키즈카페)",
       "district": "영등포구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [],
       "detailKeywords": [],
       "detailChecked": "2026-12-19T13:58:09+09:00",
@@ -6913,7 +6918,7 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailAttempted": "2026-12-24T01:38:01+09:00",
+      "detailAttempted": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -6981,7 +6986,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성북구 벌집어린이공원점",
       "district": "성북구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [],
       "detailKeywords": [],
       "detailChecked": "2026-12-19T14:00:10+09:00",
@@ -7067,7 +7072,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 중랑구 묵동점 (중랑실내놀이터 묵동 장미마을점)",
       "district": "중랑구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [],
       "detailKeywords": [
         "크리스마스"
@@ -7704,7 +7709,7 @@
       "allDay": false,
       "venue": "서울형 키즈카페 서대문구 홍제3동점(키즈땅놀이터)",
       "district": "서대문구",
-      "status": "접수마감",
+      "status": "접수중",
       "detailTags": [
         "신체놀이"
       ],
@@ -9200,7 +9205,7 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -9251,7 +9256,7 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -9269,7 +9274,7 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -9287,7 +9292,7 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -9305,7 +9310,7 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -9384,7 +9389,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 시립 목동점",
       "district": "",
-      "status": "접수중"
+      "status": "접수중",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2026-12-25T14:59:46+09:00"
     },
     {
       "id": "kids-program-12478",
@@ -9463,8 +9472,8 @@
       "status": "접수중",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12480",
@@ -9580,8 +9589,8 @@
       "status": "접수마감",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12315",
@@ -9752,8 +9761,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "yongsan-libraries-52811",
@@ -10085,8 +10094,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12244",
@@ -10818,7 +10827,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -10843,7 +10852,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -11051,8 +11060,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "seoul-culture-160520",
@@ -11295,8 +11304,8 @@
       "detailKeywords": [
         "원어민"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12243",
@@ -11588,7 +11597,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -11652,7 +11661,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -11698,8 +11707,8 @@
       "detailKeywords": [
         "원어민"
       ],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-notice-20261218161400061-5",
@@ -11723,7 +11732,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -11748,7 +11757,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -11839,7 +11848,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -11881,7 +11890,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -12087,8 +12096,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-notice-20261218161400061-3",
@@ -12112,7 +12121,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -12155,7 +12164,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -12324,8 +12333,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12304",
@@ -12436,8 +12445,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "dongjak-program-6389",
@@ -12465,8 +12474,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-notice-20261217104751414-2",
@@ -12567,8 +12576,8 @@
         "신체놀이"
       ],
       "detailKeywords": [],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12558",
@@ -12587,8 +12596,8 @@
         "신체놀이"
       ],
       "detailKeywords": [],
-      "detailBasis": "poster",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": "poster"
     },
     {
       "id": "kids-program-12310",
@@ -12740,7 +12749,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -12820,7 +12829,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -12838,7 +12847,7 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailAttempted": "2026-12-24T15:04:52+09:00",
+      "detailAttempted": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -12900,7 +12909,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -12918,7 +12927,7 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailAttempted": "2026-12-24T15:04:52+09:00",
+      "detailAttempted": "2026-12-25T14:59:46+09:00",
       "detailBasis": ""
     },
     {
@@ -12943,7 +12952,7 @@
         "로봇",
         "음악놀이"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "body"
     },
     {
@@ -13041,7 +13050,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -13083,7 +13092,7 @@
       "detailKeywords": [
         "공룡"
       ],
-      "detailChecked": "2026-12-19T13:54:06+09:00",
+      "detailChecked": "2026-12-25T14:59:46+09:00",
       "detailBasis": "poster"
     },
     {
@@ -13347,8 +13356,8 @@
       "status": "접수 전",
       "detailTags": [],
       "detailKeywords": [],
-      "detailBasis": "",
-      "detailChecked": "2026-12-25T01:30:21+09:00"
+      "detailChecked": "2026-12-25T01:30:21+09:00",
+      "detailBasis": ""
     },
     {
       "id": "kids-program-12305",
@@ -14532,20 +14541,20 @@
     },
     "sourceStatus": {
       "english-maru": {
-        "state": "ok",
-        "checkedAt": "2026-12-25T01:30:21+09:00",
-        "new": 14,
+        "state": "unavailable",
+        "checkedAt": "2026-12-25T14:59:46+09:00",
+        "new": 0,
         "total": 46
       },
       "kys": {
-        "state": "ok",
-        "checkedAt": "2026-12-25T01:30:21+09:00",
+        "state": "unavailable",
+        "checkedAt": "2026-12-25T14:59:46+09:00",
         "new": 0,
         "total": 19
       },
       "kkamangdol": {
-        "state": "ok",
-        "checkedAt": "2026-12-25T01:30:21+09:00",
+        "state": "unavailable",
+        "checkedAt": "2026-12-25T14:59:46+09:00",
         "new": 0,
         "total": 3
       }
