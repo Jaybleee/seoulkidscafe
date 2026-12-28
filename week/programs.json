@@ -165,11 +165,11 @@
       "unmatched": 5,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-28T15:33:14+09:00"
+      "attemptedAt": "2026-12-29T05:01:35+09:00"
     },
     "dongjak": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T01:11:15+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [
         "library-dongjak-english-maru",
         "library-dongjak-haetsal",
@@ -182,13 +182,11 @@
       ],
       "scanned": 27,
       "unmatched": 0,
-      "notices": [],
-      "stale": true,
-      "attemptedAt": "2026-12-28T15:33:14+09:00"
+      "notices": []
     },
     "seoul-culture": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T15:33:14+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [
         "library-seongdong-main-lib",
         "library-yangcheon-central-lib",
@@ -222,7 +220,7 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-28T15:33:14+09:00"
+      "attemptedAt": "2026-12-29T05:01:35+09:00"
     },
     "ydp-libraries": {
       "checked": "2026-12-19",
@@ -232,11 +230,11 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2026-12-28T15:33:14+09:00"
+      "attemptedAt": "2026-12-29T05:01:35+09:00"
     },
     "yongsan-libraries": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T15:33:14+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [
         "library-yongsan-dreamtree-lib"
       ],
@@ -245,8 +243,8 @@
       "notices": []
     },
     "regional-verified": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T15:33:14+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [],
       "scanned": 6,
       "unmatched": 0,
@@ -334,8 +332,8 @@
       ]
     },
     "dongjak-notices": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T01:11:15+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [
         "library-dongjak-english-maru",
         "library-dongjak-kkamangdol-lib",
@@ -458,22 +456,12 @@
           "place": "library-dongjak-ys",
           "published": "2026-11-28",
           "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472756&manage_idx=312"
-        },
-        {
-          "title": "2026 까망돌도서관 개관기념행사《도서관 문이 닫히면》",
-          "venue": "까망돌도서관",
-          "district": "동작구",
-          "place": "library-dongjak-kkamangdol-lib",
-          "published": "2026-11-27",
-          "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472750&manage_idx=312"
         }
-      ],
-      "stale": true,
-      "attemptedAt": "2026-12-28T15:33:14+09:00"
+      ]
     },
     "seocho-libraries": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T15:33:14+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [],
       "scanned": 150,
       "unmatched": 0,
@@ -526,6 +514,13 @@
           "district": "서초구",
           "published": "2026-12-02",
           "source": "https://www.seocholib.or.kr/NoticeInfoDetail/26829"
+        },
+        {
+          "title": "[방배숲 재능나눔터] 그림책 읽어주세요! 2027년 1월 일정 안내",
+          "venue": "방배숲환경도서관",
+          "district": "서초구",
+          "published": "2026-12-28",
+          "source": "https://forest.seocholib.or.kr/NoticeInfoDetail/27007"
         },
         {
           "title": "[공지] 2027년 1월 방배숲환경도서관 프로그램 안내",
@@ -673,13 +668,6 @@
           "district": "서초구",
           "published": "2026-12-03",
           "source": "https://jamwon.seocholib.or.kr/NoticeInfoDetail/26854"
-        },
-        {
-          "title": "[모집] 잠원도서관 학부모를 위한 작가힙톡 : 우리 아이를 위한 독서 로드맵",
-          "venue": "잠원도서관",
-          "district": "서초구",
-          "published": "2026-11-27",
-          "source": "https://jamwon.seocholib.or.kr/NoticeInfoDetail/26800"
         },
         {
           "title": "2026년 서초그림책도서관 송년행사 「겨울엔 그림책」 만족도조사 안내",
@@ -852,8 +840,8 @@
       ]
     },
     "kids-notices": {
-      "checked": "2026-12-28",
-      "checkedAt": "2026-12-28T15:33:14+09:00",
+      "checked": "2026-12-29",
+      "checkedAt": "2026-12-29T05:01:35+09:00",
       "places": [
         "kids-kc_055",
         "kids-kc_058",
@@ -861,14 +849,102 @@
         "kids-kc_064",
         "kids-kc_066"
       ],
-      "scanned": 294,
+      "scanned": 280,
       "unmatched": 0,
       "notices": [
         {
           "candidateOnly": false,
+          "sid": "20261228230619815",
+          "venue": "서울형 키즈카페 서대문구 홍제3동점(키즈땅놀이터)",
+          "title": "2027년 프로그램 이용안내",
+          "district": "서대문구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228230619815",
+          "posted": "2026-12-28",
+          "place": "kids-kc_073",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": true,
+          "sid": "20261228181636896",
+          "venue": "서울형 키즈카페 도봉구 둘리쌍문근린공원점(호이호이 비밀의 숲)",
+          "title": "2027년 새해 복 많이 받으세요!",
+          "district": "도봉구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228181636896",
+          "posted": "2026-12-28",
+          "place": "",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": false,
+          "sid": "20261228173612739",
+          "venue": "서울형 키즈카페 서대문구 천연동점",
+          "title": "1월 프로그램 안내",
+          "district": "서대문구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228173612739",
+          "posted": "2026-12-28",
+          "place": "kids-kc_074",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": true,
+          "sid": "20261228173229670",
+          "venue": "서울형 키즈카페 구로구 신도림동점",
+          "title": "[공지사항] 서울형키즈카페(신도림동점) 위탁운영체 변경 안내",
+          "district": "구로구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228173229670",
+          "posted": "2026-12-28",
+          "place": "kids-kc_037",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": false,
+          "sid": "20261228173000224",
+          "venue": "서울형 키즈카페 강북구 번3동점(강북구 'PLAY ON')",
+          "title": "1월 트니트니 유아체육 프로그램 안내",
+          "district": "강북구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228173000224",
+          "posted": "2026-12-28",
+          "place": "kids-kc_020",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": true,
+          "sid": "20261228172925258",
+          "venue": "서울형 키즈카페 구로구 구로4동점",
+          "title": "[공지사항] 서울형키즈카페(구로4동점) 위탁운영체 변경 안내",
+          "district": "구로구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228172925258",
+          "posted": "2026-12-28",
+          "place": "kids-kc_036",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": true,
+          "sid": "20261228170749516",
+          "venue": "서울형 키즈카페 관악구 행운동점",
+          "title": "1월 일정 안내",
+          "district": "관악구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228170749516",
+          "posted": "2026-12-28",
+          "place": "kids-kc_028",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": false,
+          "sid": "20261228163626542",
+          "venue": "서울형 키즈카페 강북구 번3동점(강북구 'PLAY ON')",
+          "title": "1월 ALL바른 영어 체육 프로그램 안내",
+          "district": "강북구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228163626542",
+          "posted": "2026-12-28",
+          "place": "kids-kc_020",
+          "published": "2026-12-28"
+        },
+        {
+          "candidateOnly": false,
           "sid": "20261228151616737",
           "venue": "서울형 키즈카페 서대문구 홍제3동점(키즈땅놀이터)",
-          "title": "1월 \"오감올리\" 대교 오감놀이 프로그램",
+          "title": "<신규> 1월 \"오감올리\" 대교 오감놀이 프로그램",
           "district": "서대문구",
           "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261228151616737",
           "posted": "2026-12-28",
@@ -878,8 +954,8 @@
             "과학·체험"
           ],
           "detailKeywords": [],
-          "detailBasis": "body",
-          "detailChecked": "2026-12-28T15:33:14+09:00"
+          "detailChecked": "2026-12-28T15:33:14+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": false,
@@ -895,8 +971,8 @@
             "그림책·독서"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-28T15:33:14+09:00"
+          "detailChecked": "2026-12-28T15:33:14+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": true,
@@ -912,8 +988,8 @@
             "신체놀이"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-28T15:33:14+09:00"
+          "detailChecked": "2026-12-28T15:33:14+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": false,
@@ -929,8 +1005,8 @@
             "미술·만들기"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-28T15:33:14+09:00"
+          "detailChecked": "2026-12-28T15:33:14+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": false,
@@ -946,8 +1022,8 @@
             "미술·만들기"
           ],
           "detailKeywords": [],
-          "detailBasis": "body",
-          "detailChecked": "2026-12-28T15:33:14+09:00"
+          "detailChecked": "2026-12-28T15:33:14+09:00",
+          "detailBasis": "body"
         },
         {
           "candidateOnly": false,
@@ -966,8 +1042,8 @@
             "카드 만들기",
             "산타"
           ],
-          "detailBasis": "poster",
-          "detailChecked": "2026-12-28T15:33:14+09:00"
+          "detailChecked": "2026-12-28T15:33:14+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": false,
@@ -1263,7 +1339,7 @@
           "candidateOnly": false,
           "sid": "20261226184156046",
           "venue": "서울형 키즈카페 도봉구 둘리쌍문근린공원점(호이호이 비밀의 숲)",
-          "title": "[1월 특별 프로그램] '호이호이! 새해 복 한 꼬치'",
+          "title": "[1월 특별 프로그램] 호이호이! 새해 복 한 꼬치",
           "district": "도봉구",
           "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261226184156046",
           "posted": "2026-12-26",
@@ -1500,6 +1576,17 @@
           "detailKeywords": [],
           "detailChecked": "2026-12-26T14:53:49+09:00",
           "detailBasis": ""
+        },
+        {
+          "candidateOnly": false,
+          "sid": "20261226102712089",
+          "venue": "서울형 키즈카페 영등포구 신길4동점",
+          "title": "27년 1월 서울형키즈카페 신길 4동점 오감놀이 프로그램 안내",
+          "district": "영등포구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261226102712089",
+          "posted": "2026-12-26",
+          "place": "kids-kc_106",
+          "published": "2026-12-26"
         },
         {
           "candidateOnly": false,
@@ -2251,6 +2338,17 @@
           "detailBasis": ""
         },
         {
+          "candidateOnly": false,
+          "sid": "20261223095724877",
+          "venue": "서울형 키즈카페 관악구 은천동점",
+          "title": "[서울형키즈카페 은천동점] 1월 프로그램 안내",
+          "district": "관악구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261223095724877",
+          "posted": "2026-12-23",
+          "place": "kids-kc_029",
+          "published": "2026-12-23"
+        },
+        {
           "candidateOnly": true,
           "sid": "20261222172917391",
           "venue": "서울형 키즈카페 구로구 천왕근린공원점",
@@ -2727,21 +2825,6 @@
           "detailKeywords": [
             "크리스마스"
           ],
-          "detailChecked": "2026-12-21T14:40:56+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": true,
-          "sid": "20261221134921719",
-          "venue": "서울형 키즈카페 강북구 번3동점(강북구 'PLAY ON')",
-          "title": "[가변적 놀이] 반짝반짝 플레이온 보물 찾기 대탐험 안내",
-          "district": "강북구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261221134921719",
-          "posted": "2026-12-21",
-          "place": "kids-kc_020",
-          "published": "2026-12-21",
-          "detailTags": [],
-          "detailKeywords": [],
           "detailChecked": "2026-12-21T14:40:56+09:00",
           "detailBasis": ""
         },
@@ -3883,83 +3966,6 @@
           "detailBasis": ""
         },
         {
-          "candidateOnly": true,
-          "sid": "20261216142506643",
-          "venue": "서울형 키즈카페 서초구 방배2동점(서리풀노리학교 방배2동점)",
-          "title": "놀이돌봄서비스 안내",
-          "district": "서초구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216142506643",
-          "posted": "2026-12-16",
-          "place": "kids-kc_079",
-          "published": "2026-12-16",
-          "detailTags": [],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": true,
-          "sid": "20261216141653255",
-          "venue": "서울형 키즈카페 서초구 방배2동점(서리풀노리학교 방배2동점)",
-          "title": "다자녀 동반 이용 안내",
-          "district": "서초구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216141653255",
-          "posted": "2026-12-16",
-          "place": "kids-kc_079",
-          "published": "2026-12-16",
-          "detailTags": [],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261216141522134",
-          "venue": "서울형 키즈카페 중랑구 망우본동 2호점(중랑실내놀이터 망우역점)",
-          "title": "2027년 1월 프로그램(숲속 오감 미술관, 말랑촉감 놀이터)안내",
-          "district": "중랑구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216141522134",
-          "posted": "2026-12-16",
-          "place": "kids-kc_122",
-          "published": "2026-12-16",
-          "detailTags": [],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": true,
-          "sid": "20261216134803360",
-          "venue": "서울형 키즈카페 서초구 양재1동점(서리풀노리학교 양재1동점)",
-          "title": "[체험실] 다자녀 동반 이용 안내",
-          "district": "서초구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216134803360",
-          "posted": "2026-12-16",
-          "place": "kids-kc_078",
-          "published": "2026-12-16",
-          "detailTags": [],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261216111714454",
-          "venue": "서울형 키즈카페 양천구 신정4동점",
-          "title": "27년도 1월 체육프로그램 안내 - 1/5, 12, 19, 26(화 ) 영아 & 1/7, 14, 21, 28(목) 유아",
-          "district": "양천구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216111714454",
-          "posted": "2026-12-16",
-          "place": "kids-kc_099",
-          "published": "2026-12-16",
-          "detailTags": [
-            "신체놀이"
-          ],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
-          "detailBasis": "poster"
-        },
-        {
           "candidateOnly": false,
           "sid": "20261216110548640",
           "venue": "서울형 키즈카페 동작구 상도4동 2호점(동작키즈카페)",
@@ -3976,40 +3982,6 @@
             "음악놀이"
           ],
           "detailChecked": "2026-12-25T01:30:21+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": true,
-          "sid": "20261216103623145",
-          "venue": "서울형 키즈카페 노원구 상계2동점",
-          "title": "단체 예약신청서",
-          "district": "노원구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216103623145",
-          "posted": "2026-12-16",
-          "place": "kids-kc_041",
-          "published": "2026-12-16",
-          "detailTags": [],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261215183422081",
-          "venue": "서울형 키즈카페 중랑구 망우본동 3호점(중랑실내놀이터 망우본동 주민센터점)",
-          "title": "크리스마스 프로그램 일부 변경 안내",
-          "district": "중랑구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261215183422081",
-          "posted": "2026-12-15",
-          "place": "kids-kc_123",
-          "published": "2026-12-15",
-          "detailTags": [
-            "과학·체험"
-          ],
-          "detailKeywords": [
-            "크리스마스"
-          ],
-          "detailChecked": "2026-12-19T13:58:09+09:00",
           "detailBasis": "poster"
         },
         {
@@ -4478,268 +4450,6 @@
           ],
           "detailKeywords": [
             "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113145724039",
-          "venue": "서울형 키즈카페 동작구 상도2동점(동작키즈카페)",
-          "title": "[동작키즈카페 상도2동점(서울형)] 12월 프로그램 안내",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113145724039",
-          "posted": "2026-11-13",
-          "place": "kids-kc_058",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어"
-          ],
-          "detailKeywords": [
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113142823653",
-          "venue": "서울형 키즈카페 동작구 신대방1동점(동작키즈카페)",
-          "title": "[동작키즈카페 신대방1동점(서울형)] 12월 프로그램 안내_20~26년생",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113142823653",
-          "posted": "2026-11-13",
-          "place": "kids-kc_060",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어",
-            "미술·만들기"
-          ],
-          "detailKeywords": [
-            "크리스마스",
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113140812538",
-          "venue": "서울형 키즈카페 동작구 상도3동점(동작키즈카페)",
-          "title": "12월 부모-자녀체험 프로그램 '오감놀이 [동작키즈카페 상도3동점(서울형)]",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113140812538",
-          "posted": "2026-11-13",
-          "place": "kids-kc_059",
-          "published": "2026-11-13",
-          "detailTags": [
-            "미술·만들기",
-            "과학·체험"
-          ],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113135948468",
-          "venue": "서울형 키즈카페 동작구 상도3동점(동작키즈카페)",
-          "title": "12월 가족놀이지원프로그램 '원어민 영어' [동작키즈카페 상도3동점(서울형)]",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113135948468",
-          "posted": "2026-11-13",
-          "place": "kids-kc_059",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어"
-          ],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113132825255",
-          "venue": "서울형 키즈카페 동작구 대방동점(동작키즈카페)",
-          "title": "[동작키즈카페 대방동점(서울형)] 12월 프로그램 안내 (오감, 원어민영어)",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113132825255",
-          "posted": "2026-11-13",
-          "place": "kids-kc_063",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어",
-            "과학·체험"
-          ],
-          "detailKeywords": [
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113132016648",
-          "venue": "서울형 키즈카페 동작구 상도1동 1호점(동작키즈카페)",
-          "title": "[서울형키즈카페 동작구 상도1동 1호점] 12월 요리놀이 프로그램 안내 (12/9, 12/16)",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113132016648",
-          "posted": "2026-11-13",
-          "place": "kids-kc_057",
-          "published": "2026-11-13",
-          "detailTags": [],
-          "detailKeywords": [
-            "케이크"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113131907182",
-          "venue": "서울형 키즈카페 동작구 상도1동 1호점(동작키즈카페)",
-          "title": "[서울형키즈카페 동작구 상도1동 1호점] 12월 영어신체 프로그램 안내 (12/8, 12/15)",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113131907182",
-          "posted": "2026-11-13",
-          "place": "kids-kc_057",
-          "published": "2026-11-13",
-          "detailTags": [],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": ""
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113131754709",
-          "venue": "서울형 키즈카페 동작구 신대방2동점(동작키즈카페)",
-          "title": "[동작키즈카페 신대방2동점] 12월 코딩 프로그램 안내",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113131754709",
-          "posted": "2026-11-13",
-          "place": "kids-kc_061",
-          "published": "2026-11-13",
-          "detailTags": [
-            "미술·만들기",
-            "과학·체험"
-          ],
-          "detailKeywords": [
-            "케이크",
-            "로봇"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113131722122",
-          "venue": "서울형 키즈카페 동작구 신대방2동점(동작키즈카페)",
-          "title": "[동작키즈카페 신대방2동점] 12월 원어민영어 프로그램 안내",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113131722122",
-          "posted": "2026-11-13",
-          "place": "kids-kc_061",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어"
-          ],
-          "detailKeywords": [
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113131415081",
-          "venue": "서울형 키즈카페 동작구 사당1동점(동작키즈카페)",
-          "title": "[동작키즈카페 사당1동점] 12월 프로그램 안내",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113131415081",
-          "posted": "2026-11-13",
-          "place": "kids-kc_054",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어",
-            "미술·만들기"
-          ],
-          "detailKeywords": [
-            "크리스마스",
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113130453102",
-          "venue": "서울형 키즈카페 동작구 사당2동점(동작키즈카페)",
-          "title": "[동작키즈카페 사당2동점] 12월 프로그램 안내",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113130453102",
-          "posted": "2026-11-13",
-          "place": "kids-kc_055",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어"
-          ],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113121538152",
-          "venue": "서울형 키즈카페 동작구 상도4동 1호점(동작키즈카페)",
-          "title": "[서울형키즈카페 상도4동 1호점] 12월 영어독후 & 원어민영어 프로그램 안내",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113121538152",
-          "posted": "2026-11-13",
-          "place": "kids-kc_066",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어"
-          ],
-          "detailKeywords": [
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "body"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113115857850",
-          "venue": "서울형 키즈카페 동작구 상도4동 2호점(동작키즈카페)",
-          "title": "12월 영어프로그램 안내 [동작키즈카페 상도4동 2호점(서울형)]",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113115857850",
-          "posted": "2026-11-13",
-          "place": "kids-kc_065",
-          "published": "2026-11-13",
-          "detailTags": [
-            "영어"
-          ],
-          "detailKeywords": [
-            "원어민"
-          ],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113115832583",
-          "venue": "서울형 키즈카페 동작구 상도4동 2호점(동작키즈카페)",
-          "title": "12월 미술프로그램 안내 [동작키즈카페 상도4동 2호점(서울형)]",
-          "district": "동작구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113115832583",
-          "posted": "2026-11-13",
-          "place": "kids-kc_065",
-          "published": "2026-11-13",
-          "detailTags": [
-            "미술·만들기"
-          ],
-          "detailKeywords": [
-            "크리스마스"
           ],
           "detailChecked": "2026-12-19T14:00:10+09:00",
           "detailBasis": "poster"
@@ -5288,34 +4998,47 @@
         },
         {
           "candidateOnly": true,
-          "sid": "20261113164731776",
-          "venue": "서울형 키즈카페 관악구 난곡동점",
-          "title": "새로운 미술도구 입고 안내",
-          "district": "관악구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113164731776",
-          "posted": "2026-11-13",
-          "place": "kids-kc_025",
-          "published": "2026-11-13",
-          "detailTags": [
-            "미술·만들기"
-          ],
+          "sid": "20261216142506643",
+          "venue": "서울형 키즈카페 서초구 방배2동점(서리풀노리학교 방배2동점)",
+          "title": "놀이돌봄서비스 안내",
+          "district": "서초구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216142506643",
+          "posted": "2026-12-16",
+          "place": "kids-kc_079",
+          "published": "2026-12-16",
+          "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "poster"
+          "detailChecked": "2026-12-19T13:58:09+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
-          "sid": "20261113125811246",
-          "venue": "서울형 키즈카페 관악구 난향동점",
-          "title": "관악구 강감찬버스 운행 안내",
-          "district": "관악구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113125811246",
-          "posted": "2026-11-13",
-          "place": "kids-kc_026",
-          "published": "2026-11-13",
+          "sid": "20261216141653255",
+          "venue": "서울형 키즈카페 서초구 방배2동점(서리풀노리학교 방배2동점)",
+          "title": "다자녀 동반 이용 안내",
+          "district": "서초구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216141653255",
+          "posted": "2026-12-16",
+          "place": "kids-kc_079",
+          "published": "2026-12-16",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
+          "detailChecked": "2026-12-19T13:58:09+09:00",
+          "detailBasis": ""
+        },
+        {
+          "candidateOnly": true,
+          "sid": "20261216134803360",
+          "venue": "서울형 키즈카페 서초구 양재1동점(서리풀노리학교 양재1동점)",
+          "title": "[체험실] 다자녀 동반 이용 안내",
+          "district": "서초구",
+          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261216134803360",
+          "posted": "2026-12-16",
+          "place": "kids-kc_078",
+          "published": "2026-12-16",
+          "detailTags": [],
+          "detailKeywords": [],
+          "detailChecked": "2026-12-19T13:58:09+09:00",
           "detailBasis": ""
         },
         {
@@ -5571,23 +5294,6 @@
           "detailKeywords": [],
           "detailChecked": "2026-12-19T14:00:10+09:00",
           "detailBasis": ""
-        },
-        {
-          "candidateOnly": false,
-          "sid": "20261113123022741",
-          "venue": "서울형 키즈카페 용산구 청파동점",
-          "title": "11월 13일 금요일 프로그램 변경 안내",
-          "district": "용산구",
-          "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261113123022741",
-          "posted": "2026-11-13",
-          "place": "kids-kc_161",
-          "published": "2026-11-13",
-          "detailTags": [
-            "신체놀이"
-          ],
-          "detailKeywords": [],
-          "detailChecked": "2026-12-19T14:00:10+09:00",
-          "detailBasis": "body"
         }
       ]
     }
@@ -6276,20 +5982,6 @@
       "status": ""
     },
     {
-      "id": "gwanak-libraries-63804",
-      "place": "unlinked-library-6bef1d5bc0ae",
-      "title": "[상시운영] [난곡동 책사랑] 12월 원화전시 <네 기분은 어떤 색깔이니?>",
-      "audience": "누구나 / 도서관 방문객",
-      "start": "2026-12-01T10:00:00+09:00",
-      "end": "2026-12-28T18:00:00+09:00",
-      "source": "https://lib.gwanak.go.kr/galib/program/lectureDetail.do?lectureIdx=63804",
-      "provider": "gwanak-libraries",
-      "allDay": false,
-      "venue": "동주민센터도서관",
-      "district": "관악구",
-      "status": ""
-    },
-    {
       "id": "dongjak-program-6315",
       "place": "library-dongjak-solbat",
       "title": "[사당살롱] 그리스, 아고라의 밤 야간독서모임...",
@@ -6466,80 +6158,6 @@
       "venue": "그림숲그림책작은도서관",
       "district": "관악구",
       "status": ""
-    },
-    {
-      "id": "kids-program-11818",
-      "place": "kids-kc_084",
-      "title": "2027 달력 꾸미기",
-      "audience": "3세 ~ 6세",
-      "start": "2026-12-28T16:00:00+09:00",
-      "end": "2026-12-28T18:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=11818",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 성북구 보문동점",
-      "district": "성북구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12262",
-      "place": "kids-kc_088",
-      "title": "건축놀이",
-      "audience": "4세 ~ 8세",
-      "start": "2026-12-28T16:00:00+09:00",
-      "end": "2026-12-28T18:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12262",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 성북구 성북동점",
-      "district": "성북구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T13:59:11+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-12621",
-      "place": "unlinked-kids-4ce7c181365b4f45",
-      "title": "상상놀이 프로그램 ‘어울마당 상상놀이 탐험대’",
-      "audience": "1세 ~ 6세",
-      "start": "2026-12-28T16:00:00+09:00",
-      "end": "2026-12-28T18:00:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=12621",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형키즈카페 마포구 서교동1호점",
-      "district": "마포구",
-      "status": "접수마감",
-      "detailTags": [],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-27T00:42:06+09:00",
-      "detailBasis": ""
-    },
-    {
-      "id": "kids-program-11850",
-      "place": "kids-kc_073",
-      "title": "트니트니 키즈챔프 3-5세반",
-      "audience": "3세 ~ 5세",
-      "start": "2026-12-28T16:30:00+09:00",
-      "end": "2026-12-28T17:10:00+09:00",
-      "source": "https://umppa.seoul.go.kr/icare/user/kidsCafeProgrm/BD_selectKidsCafeProgrm.do?q_progrmSn=11850",
-      "provider": "seoul-kids",
-      "allDay": false,
-      "venue": "서울형 키즈카페 서대문구 홍제3동점(키즈땅놀이터)",
-      "district": "서대문구",
-      "status": "접수중",
-      "detailTags": [
-        "신체놀이"
-      ],
-      "detailKeywords": [],
-      "detailChecked": "2026-12-19T14:00:10+09:00",
-      "detailBasis": "body"
     },
     {
       "id": "kids-program-12471",
@@ -11840,7 +11458,7 @@
       "allDay": false,
       "venue": "용암어린이영어도서관",
       "district": "용산구",
-      "status": "마감"
+      "status": ""
     },
     {
       "id": "kids-program-12488",
@@ -14557,20 +14175,20 @@
     },
     "sourceStatus": {
       "english-maru": {
-        "state": "unavailable",
-        "checkedAt": "2026-12-28T15:33:14+09:00",
+        "state": "ok",
+        "checkedAt": "2026-12-29T05:01:35+09:00",
         "new": 0,
         "total": 46
       },
       "kys": {
-        "state": "unavailable",
-        "checkedAt": "2026-12-28T15:33:14+09:00",
+        "state": "ok",
+        "checkedAt": "2026-12-29T05:01:35+09:00",
         "new": 0,
         "total": 19
       },
       "kkamangdol": {
-        "state": "unavailable",
-        "checkedAt": "2026-12-28T15:33:14+09:00",
+        "state": "ok",
+        "checkedAt": "2026-12-29T05:01:35+09:00",
         "new": 0,
         "total": 3
       }
