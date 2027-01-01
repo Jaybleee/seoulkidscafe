@@ -163,11 +163,13 @@
       ],
       "scanned": 2724,
       "unmatched": 22,
-      "notices": []
+      "notices": [],
+      "stale": true,
+      "attemptedAt": "2027-01-01T15:55:05+09:00"
     },
     "dongjak": {
-      "checked": "2026-12-30",
-      "checkedAt": "2026-12-30T02:16:33+09:00",
+      "checked": "2027-01-01",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [
         "library-dongjak-english-maru",
         "library-dongjak-haetsal",
@@ -178,15 +180,13 @@
         "library-dongjak-yaksu",
         "library-dongjak-ys"
       ],
-      "scanned": 29,
+      "scanned": 23,
       "unmatched": 0,
-      "notices": [],
-      "stale": true,
-      "attemptedAt": "2027-01-01T02:12:35+09:00"
+      "notices": []
     },
     "seoul-culture": {
       "checked": "2027-01-01",
-      "checkedAt": "2027-01-01T02:12:35+09:00",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [
         "library-seongdong-main-lib",
         "library-yangcheon-central-lib",
@@ -220,7 +220,7 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2027-01-01T02:12:35+09:00"
+      "attemptedAt": "2027-01-01T15:55:05+09:00"
     },
     "ydp-libraries": {
       "checked": "2026-12-19",
@@ -230,11 +230,11 @@
       "unmatched": 0,
       "notices": [],
       "stale": true,
-      "attemptedAt": "2027-01-01T02:12:35+09:00"
+      "attemptedAt": "2027-01-01T15:55:05+09:00"
     },
     "yongsan-libraries": {
       "checked": "2027-01-01",
-      "checkedAt": "2027-01-01T02:12:35+09:00",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [
         "library-yongsan-dreamtree-lib"
       ],
@@ -244,7 +244,7 @@
     },
     "regional-verified": {
       "checked": "2027-01-01",
-      "checkedAt": "2027-01-01T02:12:35+09:00",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [],
       "scanned": 6,
       "unmatched": 0,
@@ -320,20 +320,12 @@
           "place": "",
           "published": "2026-12-11",
           "source": "https://blog.naver.com/gwanakcf/224512581447"
-        },
-        {
-          "title": "[월간 누리] 12월 독서문화프로그램 안내",
-          "venue": "신대방누리도서관",
-          "district": "동작구",
-          "place": "library-dongjak-nuri",
-          "published": "2026-12-09",
-          "source": "https://blog.naver.com/sdbnuri/224509672830"
         }
       ]
     },
     "dongjak-notices": {
-      "checked": "2026-12-30",
-      "checkedAt": "2026-12-30T02:16:33+09:00",
+      "checked": "2027-01-01",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [
         "library-dongjak-english-maru",
         "library-dongjak-kkamangdol-lib",
@@ -346,7 +338,31 @@
       "unmatched": 0,
       "notices": [
         {
-          "title": "2027년 신대방누리도서관 유아 프로그램 안내 새글",
+          "title": "2027년 1월 동작샘터도서관 프로그램",
+          "venue": "동작샘터도서관",
+          "district": "동작구",
+          "place": "library-dongjak-saemteo",
+          "published": "2026-12-31",
+          "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1474149&manage_idx=312"
+        },
+        {
+          "title": "까망돌도서관 성인 그림책 동아리 추가 회원 모집 안내",
+          "venue": "까망돌도서관",
+          "district": "동작구",
+          "place": "library-dongjak-kkamangdol-lib",
+          "published": "2026-12-30",
+          "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1474057&manage_idx=312"
+        },
+        {
+          "title": "2027년 까망돌도서관 독서동아리 모집 안내",
+          "venue": "까망돌도서관",
+          "district": "동작구",
+          "place": "library-dongjak-kkamangdol-lib",
+          "published": "2026-12-30",
+          "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1474056&manage_idx=312"
+        },
+        {
+          "title": "2027년 신대방누리도서관 유아 프로그램 안내",
           "venue": "신대방누리도서관",
           "district": "동작구",
           "place": "library-dongjak-nuri",
@@ -354,7 +370,7 @@
           "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1474051&manage_idx=312"
         },
         {
-          "title": "2027년 신대방누리도서관 겨울 독서교실 안내 새글",
+          "title": "2027년 신대방누리도서관 겨울 독서교실 안내",
           "venue": "신대방누리도서관",
           "district": "동작구",
           "place": "library-dongjak-nuri",
@@ -440,30 +456,12 @@
           "place": "library-dongjak-ys",
           "published": "2026-12-01",
           "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472769&manage_idx=312"
-        },
-        {
-          "title": "까망돌도서관 12월 독서문화프로그램 안내",
-          "venue": "까망돌도서관",
-          "district": "동작구",
-          "place": "library-dongjak-kkamangdol-lib",
-          "published": "2026-11-29",
-          "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472761&manage_idx=312"
-        },
-        {
-          "title": "2026 까망돌도서관 개관 5주년 기념행사 : 도서관을 발견하는 하루",
-          "venue": "까망돌도서관",
-          "district": "동작구",
-          "place": "library-dongjak-kkamangdol-lib",
-          "published": "2026-11-29",
-          "source": "https://lib.dongjak.go.kr/dj/board/view.do?menu_idx=169&board_idx=1472760&manage_idx=312"
         }
-      ],
-      "stale": true,
-      "attemptedAt": "2027-01-01T02:12:35+09:00"
+      ]
     },
     "seocho-libraries": {
       "checked": "2027-01-01",
-      "checkedAt": "2027-01-01T02:12:35+09:00",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [],
       "scanned": 150,
       "unmatched": 0,
@@ -843,7 +841,7 @@
     },
     "kids-notices": {
       "checked": "2027-01-01",
-      "checkedAt": "2027-01-01T02:12:35+09:00",
+      "checkedAt": "2027-01-01T15:55:05+09:00",
       "places": [
         "kids-kc_055",
         "kids-kc_058",
@@ -866,8 +864,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": false,
@@ -883,8 +881,8 @@
             "영어"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": false,
@@ -900,8 +898,8 @@
           "detailKeywords": [
             "로봇"
           ],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -915,8 +913,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -932,8 +930,8 @@
             "그림책·독서"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": true,
@@ -947,8 +945,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -962,8 +960,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -979,8 +977,8 @@
             "신체놀이"
           ],
           "detailKeywords": [],
-          "detailBasis": "poster",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": "poster"
         },
         {
           "candidateOnly": true,
@@ -994,8 +992,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1009,8 +1007,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1024,8 +1022,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1039,8 +1037,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1054,8 +1052,8 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailBasis": "",
-          "detailChecked": "2027-01-01T02:12:35+09:00"
+          "detailChecked": "2027-01-01T02:12:35+09:00",
+          "detailBasis": ""
         },
         {
           "candidateOnly": true,
@@ -1393,7 +1391,7 @@
           "published": "2026-12-31",
           "detailTags": [],
           "detailKeywords": [],
-          "detailAttempted": "2026-12-31T15:21:44+09:00",
+          "detailAttempted": "2027-01-01T15:55:05+09:00",
           "detailBasis": ""
         },
         {
@@ -1435,7 +1433,11 @@
           "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261231093841172",
           "posted": "2026-12-31",
           "place": "",
-          "published": "2026-12-31"
+          "published": "2026-12-31",
+          "detailTags": [],
+          "detailKeywords": [],
+          "detailBasis": "",
+          "detailChecked": "2027-01-01T15:55:05+09:00"
         },
         {
           "candidateOnly": true,
@@ -3149,7 +3151,7 @@
           "published": "2026-12-24",
           "detailTags": [],
           "detailKeywords": [],
-          "detailAttempted": "2026-12-31T02:00:13+09:00",
+          "detailAttempted": "2027-01-01T15:55:05+09:00",
           "detailBasis": ""
         },
         {
@@ -3183,7 +3185,7 @@
             "과학·체험"
           ],
           "detailKeywords": [],
-          "detailAttempted": "2026-12-31T02:00:13+09:00",
+          "detailAttempted": "2027-01-01T15:55:05+09:00",
           "detailBasis": "body"
         },
         {
@@ -3313,7 +3315,7 @@
             "산타",
             "원어민"
           ],
-          "detailAttempted": "2026-12-30T02:16:33+09:00",
+          "detailAttempted": "2027-01-01T15:55:05+09:00",
           "detailBasis": "body"
         },
         {
@@ -3390,7 +3392,11 @@
           "source": "https://umppa.seoul.go.kr/icare/user/bbs/BD_selectBbs.do?q_bbsCode=1028&q_gubun=all&q_bbscttSn=20261223125444074",
           "posted": "2026-12-23",
           "place": "kids-kc_110",
-          "published": "2026-12-23"
+          "published": "2026-12-23",
+          "detailTags": [],
+          "detailKeywords": [],
+          "detailBasis": "",
+          "detailChecked": "2027-01-01T15:55:05+09:00"
         },
         {
           "candidateOnly": true,
@@ -4725,7 +4731,7 @@
           "published": "2026-12-03",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:59:11+09:00",
+          "detailChecked": "2027-01-01T15:55:05+09:00",
           "detailBasis": ""
         },
         {
@@ -5046,7 +5052,7 @@
             "신체놀이"
           ],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:59:11+09:00",
+          "detailChecked": "2027-01-01T15:55:05+09:00",
           "detailBasis": "poster"
         },
         {
@@ -5061,7 +5067,7 @@
           "published": "2026-12-02",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:59:11+09:00",
+          "detailChecked": "2027-01-01T15:55:05+09:00",
           "detailBasis": ""
         },
         {
@@ -5110,7 +5116,7 @@
           "published": "2026-12-03",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:59:11+09:00",
+          "detailChecked": "2027-01-01T15:55:05+09:00",
           "detailBasis": ""
         },
         {
@@ -5125,7 +5131,7 @@
           "published": "2026-12-02",
           "detailTags": [],
           "detailKeywords": [],
-          "detailChecked": "2026-12-19T13:59:11+09:00",
+          "detailChecked": "2027-01-01T15:55:05+09:00",
           "detailBasis": ""
         },
         {
@@ -8198,7 +8204,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성북구 정릉2동점",
       "district": "성북구",
-      "status": "접수중"
+      "status": "접수중",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12782",
@@ -8401,7 +8411,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성북구 정릉2동점",
       "district": "성북구",
-      "status": "접수중"
+      "status": "접수중",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12445",
@@ -8567,7 +8581,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
       "district": "성동구",
-      "status": "접수중"
+      "status": "접수중",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12808",
@@ -8581,7 +8599,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 송파구 위례동점(하하호호놀이터 송파구3호점)",
       "district": "송파구",
-      "status": "접수중"
+      "status": "접수중",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12448",
@@ -8671,7 +8693,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 송파구 장지동점(하하호호놀이터 송파구5호점)",
       "district": "송파구",
-      "status": "접수중"
+      "status": "접수중",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12709",
@@ -8885,6 +8911,17 @@
       "start": "2027-01-09T14:00:00+09:00",
       "end": "2027-01-09T15:00:00+09:00",
       "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=31&category_idx=0&teach_idx=6395",
+      "provider": "dongjak",
+      "allDay": false
+    },
+    {
+      "id": "dongjak-program-6404",
+      "place": "library-dongjak-saemteo",
+      "title": "[1월]책짝꿍 : 책 읽어주세요",
+      "audience": "유아 및 아동 6명 · 동작샘터도서관 이야기방",
+      "start": "2027-01-09T14:00:00+09:00",
+      "end": "2027-01-23T15:00:00+09:00",
+      "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=33&category_idx=0&teach_idx=6404",
       "provider": "dongjak",
       "allDay": false
     },
@@ -10588,7 +10625,13 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
       "district": "성동구",
-      "status": "접수 전"
+      "status": "접수 전",
+      "detailTags": [
+        "영어"
+      ],
+      "detailKeywords": [],
+      "detailBasis": "poster",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12545",
@@ -11002,6 +11045,17 @@
       "detailChecked": "2027-01-01T02:12:35+09:00"
     },
     {
+      "id": "dongjak-program-6405",
+      "place": "library-dongjak-ys",
+      "title": "생성형 AI로 내일을 그리는 사람들",
+      "audience": "초등 4-6학년 및 청소년 12명 · 김영삼도서관 난쏘공, 대강당",
+      "start": "2027-01-15T14:00:00+09:00",
+      "end": "2027-01-15T15:00:00+09:00",
+      "source": "https://lib.dongjak.go.kr/dj/module/teach/detail.do?menu_idx=32&group_idx=57&category_idx=0&teach_idx=6405",
+      "provider": "dongjak",
+      "allDay": false
+    },
+    {
       "id": "kids-program-12818",
       "place": "kids-kc_105",
       "title": "[오감놀이 프로그램 안내 14개월~22개월] 동글동글 케이크 (케이크 교구와 병아리콩)",
@@ -11261,7 +11315,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
       "district": "성동구",
-      "status": "접수 전"
+      "status": "접수 전",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "kids-program-12542",
@@ -12574,7 +12632,13 @@
       "allDay": false,
       "venue": "서울형 키즈카페 성동구 금호2·3가동점(금호 키즈카페)",
       "district": "성동구",
-      "status": "접수 전"
+      "status": "접수 전",
+      "detailTags": [
+        "영어"
+      ],
+      "detailKeywords": [],
+      "detailBasis": "poster",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "dongjak-program-6389",
@@ -14626,7 +14690,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 송파구 여성문화회관점(하하호호놀이터 송파구2호점)",
       "district": "송파구",
-      "status": "접수 전"
+      "status": "접수 전",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     },
     {
       "id": "yongsan-libraries-52819",
@@ -14668,7 +14736,11 @@
       "allDay": false,
       "venue": "서울형 키즈카페 송파구 여성문화회관점(하하호호놀이터 송파구2호점)",
       "district": "송파구",
-      "status": "접수 전"
+      "status": "접수 전",
+      "detailTags": [],
+      "detailKeywords": [],
+      "detailBasis": "",
+      "detailChecked": "2027-01-01T15:55:05+09:00"
     }
   ],
   "bookRecommendations": {
@@ -15375,20 +15447,20 @@
     },
     "sourceStatus": {
       "english-maru": {
-        "state": "unavailable",
-        "checkedAt": "2027-01-01T02:12:35+09:00",
+        "state": "ok",
+        "checkedAt": "2027-01-01T15:55:05+09:00",
         "new": 0,
         "total": 46
       },
       "kys": {
-        "state": "unavailable",
-        "checkedAt": "2027-01-01T02:12:35+09:00",
+        "state": "ok",
+        "checkedAt": "2027-01-01T15:55:05+09:00",
         "new": 0,
         "total": 19
       },
       "kkamangdol": {
-        "state": "unavailable",
-        "checkedAt": "2027-01-01T02:12:35+09:00",
+        "state": "ok",
+        "checkedAt": "2027-01-01T15:55:05+09:00",
         "new": 0,
         "total": 3
       }
